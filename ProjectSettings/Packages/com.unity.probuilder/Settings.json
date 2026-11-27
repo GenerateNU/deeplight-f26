@@ -99,7 +99,7 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cylinder",
-                "value": "{\"m_Value\":{\"x\":-1.9121894836425782,\"y\":6.715276718139648,\"z\":-2.1864333152770998}}"
+                "value": "{\"m_Value\":{\"x\":0.02222728729248047,\"y\":2.2507705688476564,\"z\":-0.02394711971282959}}"
             },
             {
                 "type": "UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
