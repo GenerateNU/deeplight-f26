@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// This class deals with the behavior of shooting a projectile, for specifically a player.
@@ -10,15 +11,16 @@ using UnityEngine.Audio;
 /// </summary>
 public class PlayerShootProjectile : MonoBehaviour
 {
-    [Header("Projectile Settings")]
-    [SerializeField] public float projectileSpeed = 5f;
-    [SerializeField] public float projectileRange = 20f;
     [Header("Projectile Prefab")]
     [SerializeField] private GameObject projectilePrefab;
 
     [Header("Aiming")]
     [SerializeField] private Camera aimCamera;          // defaults to Camera.main
     [SerializeField] private float spawnDistance = 2f;  // how far along the center ray the projectile appears
+    [Tooltip("Where projectiles spawn. Put an empty child at the player's hand/staff tip. If empty, falls back to spawning along the camera ray.")]
+    [SerializeField] private Transform firePoint;
+    [Tooltip("How far the crosshair ray looks for something to aim at. If nothing is hit, aims at a point this far away.")]
+    [SerializeField] private float maxAimDistance = 100f;
 
     //animation controller
     [SerializeField] private Animator playerAnimator;
@@ -29,6 +31,8 @@ public class PlayerShootProjectile : MonoBehaviour
     /// </summary>
     public event Action OnPlayerShoot;
 
+    private readonly RaycastHit[] aimHits = new RaycastHit[16];
+
     private void Awake()
     {
         if (aimCamera == null)
@@ -37,10 +41,13 @@ public class PlayerShootProjectile : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    /// <summary>
+    /// shoots when player clicks
+    /// </summary>
+    /// <param name="inputValue"> input for attacks </param>
+    private void OnAttack(InputValue inputValue)
     {
-        if (Input.GetButtonDown("Fire1"))
+        if (inputValue.isPressed)
         {
             Shoot();
         }
@@ -63,10 +70,49 @@ public class PlayerShootProjectile : MonoBehaviour
 
             AudioSource.PlayClipAtPoint(shootSFX, transform.position);
 
-            // Center-of-screen ray: no raycast, no target snapping
             Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
             direction = ray.direction;
-            spawnPos = ray.origin + ray.direction * spawnDistance;
+
+            // Spawn from the fire point (hand/staff) if one is set, otherwise use the old camera-ray spawn.
+            if (firePoint != null)
+            {
+                spawnPos = firePoint.position;
+
+                Vector3 targetPoint = ray.origin + ray.direction * maxAimDistance;
+
+                int hitCount = Physics.RaycastNonAlloc(ray, aimHits, maxAimDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                float closestDistance = float.MaxValue;
+
+                for (int i = 0; i < hitCount; i++)
+                {
+                    if (aimHits[i].collider.transform.IsChildOf(transform))
+                    {
+                        continue;
+                    }
+
+                    if (aimHits[i].distance < closestDistance)
+                    {
+                        closestDistance = aimHits[i].distance;
+                        targetPoint = aimHits[i].point;
+                    }
+                }
+
+                Vector3 toTarget = targetPoint - spawnPos;
+
+
+                if (toTarget.sqrMagnitude < 0.01f || Vector3.Dot(toTarget, ray.direction) <= 0f)
+                {
+                    direction = ray.direction;
+                }
+                else
+                {
+                    direction = toTarget.normalized;
+                }
+            }
+            else
+            {
+                spawnPos = ray.origin + ray.direction * spawnDistance;
+            }
 
             projectile.transform.SetPositionAndRotation(spawnPos, Quaternion.LookRotation(direction));
             OnPlayerShoot?.Invoke();
