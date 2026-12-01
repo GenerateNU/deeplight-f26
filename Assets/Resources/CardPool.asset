@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardPool
   excludeFromPlayerDeck: 1
   cardSelectionSize: 3
-  player: {fileID: 0}
-  rngConfig: {fileID: 0}
-  cards: []
+  rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  cards:
+  - {fileID: 11400000, guid: 7b83fa52e99ea4b8b84eb2cb30f1eee6, type: 2}
+  - {fileID: 11400000, guid: 11952a01e5fd44576b813d95bcdd6159, type: 2}
+  - {fileID: 11400000, guid: f1e44abb68c214808bab5717e3485e5d, type: 2}
