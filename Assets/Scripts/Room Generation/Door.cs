@@ -24,7 +24,7 @@ public class Door : MonoBehaviour
     private bool isLocked;
     private Door partner;
     
-    
+
     /// <summary>
     /// Starts every door locked, so no door is open before its room is cleared
     /// </summary>
