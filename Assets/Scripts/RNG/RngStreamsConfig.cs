@@ -20,9 +20,9 @@ public class RngStreamsConfig : ScriptableObject
     {
         Combat,
         Loot,
-        TarotCards,
         LevelGen,
-        Cosmetic
+        Cosmetic,
+        TarotCards
     }
 
     [NonSerialized] private RngStream[] _streams;

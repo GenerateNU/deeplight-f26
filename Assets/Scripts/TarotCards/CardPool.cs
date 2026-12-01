@@ -52,6 +52,12 @@ public class CardPool : ScriptableObject
     {
         List<TarotCard> eligible = new List<TarotCard>();
 
+        if (excludeFromPlayerDeck && playerDeck == null)
+        {
+            Debug.LogError("CardPool.DrawSelection: no PlayerDeck given, so owned cards can't be excluded.");
+            return eligible;
+        }
+
         foreach (TarotCard card in cards)
         {
             if (!excludeFromPlayerDeck || !playerDeck.Owns(card))
