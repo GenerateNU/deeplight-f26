@@ -34,6 +34,7 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected Transform playerLocation;
     [SerializeField] protected float distanceFromPlayer;
     [SerializeField] protected EnemyState currentState = EnemyState.Idle;
+    [SerializeField] protected Transform _desiredTarget;
 
     [Header("Enemy Movement Specifics")]
     [Tooltip("Enemy movement speed during chase phase.")]
@@ -141,6 +142,24 @@ public abstract class EnemyBase : MonoBehaviour
     // Update is called once per frame
     protected virtual void Update()
     {
+
+        if (DecoyDashTarotCard.ActivePlayerDecoy != null)
+        {
+            _desiredTarget = DecoyDashTarotCard.ActivePlayerDecoy.transform; // Target the active decoy if one exists, otherwise the player.
+        }
+        else
+        {
+            _desiredTarget = playerLocation;
+        }
+
+        // Swap only the target. SetContext would also reset BaseDirection, which makes
+        // fixed/rotating patterns snap mid-attack; the pattern's own tick re-aims at the new target.
+        if (attackRuntime.Target != _desiredTarget)
+        {
+            attackRuntime.Target = _desiredTarget;
+            attackRuntime.ResetTargetTracking();
+        }
+
         if (playerLocation == null)
             return;
         distanceFromPlayer = Vector3.Distance(transform.position, playerLocation.position);
