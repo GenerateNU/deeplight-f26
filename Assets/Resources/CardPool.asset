@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ea54ddaad913b40b877a7be2a2bfd5, type: 3}
+  m_Name: CardPool
+  m_EditorClassIdentifier: Assembly-CSharp::CardPool
+  excludeFromPlayerDeck: 1
+  cardSelectionSize: 3
+  rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  cards:
+  - {fileID: 11400000, guid: 7b83fa52e99ea4b8b84eb2cb30f1eee6, type: 2}
+  - {fileID: 11400000, guid: 11952a01e5fd44576b813d95bcdd6159, type: 2}
+  - {fileID: 11400000, guid: f1e44abb68c214808bab5717e3485e5d, type: 2}
