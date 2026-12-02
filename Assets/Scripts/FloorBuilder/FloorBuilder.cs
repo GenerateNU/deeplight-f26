@@ -74,6 +74,7 @@ public class FloorBuilder : MonoBehaviour
             return;
         }
 
+        spawner.DisableAutoSpawn();
         spawner.Spawn();
     }
 
