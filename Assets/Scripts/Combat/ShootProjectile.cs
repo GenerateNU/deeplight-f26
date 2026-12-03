@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// This class deals with the behavior of shooting a projectile.
@@ -11,21 +12,6 @@ public class ShootProjectile : MonoBehaviour
     [SerializeField] public float projectileSpeed = 5f;
     [SerializeField] public float projectileRange = 20f;
     [SerializeField] private GameObject projectilePrefab;
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetButtonDown("Fire1"))
-        {
-            Shoot();
-        }
-
-        // Switch to this if statment for testing: 
-        // if (Input.GetButton("Fire1"))
-        // {
-        //     Shoot();
-        // }
-    }
 
     /// <summary>
     /// This is the primary shoot method that deals with the math of shooting a projectile. It also initializes all necessary information for the
@@ -53,5 +39,11 @@ public class ShootProjectile : MonoBehaviour
             // so no per-shot setup is needed here.
         }
 
+    }
+
+    public void OnAttack(InputValue value)
+    {
+        if (value.isPressed)
+            Shoot();
     }
 }
