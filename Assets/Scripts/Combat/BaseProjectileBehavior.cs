@@ -42,8 +42,8 @@ public class BaseProjectileBehavior : MonoBehaviour
     [Tooltip("Path under a folder named Resources, with no file extension. " +
              "Used only for whichever of the two fields above is left empty. " +
              "The mesh path may point at a model (.fbx) and the mesh inside it will be found.")]
-    [SerializeField] private string _reflectedMeshResourcePath = "ProjectileMeshes/ST_Baseball";
-    [SerializeField] private string _reflectedMaterialResourcePath = "ProjectileMaterials/ReflectedProjectile";
+    [SerializeField] private string _reflectedMeshResourcePath;
+    [SerializeField] private string _reflectedMaterialResourcePath;
 
     // ------------------------------------------ Internal Utilities ------------------------------------------ //
 

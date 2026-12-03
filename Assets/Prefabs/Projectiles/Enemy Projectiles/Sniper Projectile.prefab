@@ -5172,4 +5172,9 @@ MonoBehaviour:
   _baseProjectileLifespan: 5
   _baseProjectilePierce: 1
   _type: 1
+  enemyWhoShotThisProjectile: {fileID: 0}
   _projectileExplosionSFX: {fileID: 181059596584907789}
+  _reflectedMesh: {fileID: 0}
+  _reflectedMaterial: {fileID: 2100000, guid: 302916e40f774f34786ca0e95cb0c11e, type: 2}
+  _reflectedMeshResourcePath: 
+  _reflectedMaterialResourcePath: 
