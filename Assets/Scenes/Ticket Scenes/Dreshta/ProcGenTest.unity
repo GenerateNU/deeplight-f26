@@ -241,18 +241,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorBuilder
   layoutParams:
-    roomCount: 5
-    unitSize: 50
+    roomCount: 3
   roomPrefabs:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 7410315725108096879, guid: 7616d8653489bd44c9aa715041a05096, type: 3}
+  - {fileID: 7410315725108096879, guid: d1ae264586c962145ba555a3b4f065b3, type: 3}
+  - {fileID: 7410315725108096879, guid: 5a36046a27f8d094a8fc3d942d32cd4f, type: 3}
   rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
 --- !u!4 &1159819943
 Transform:
