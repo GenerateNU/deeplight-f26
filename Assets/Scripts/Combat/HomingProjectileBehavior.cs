@@ -108,22 +108,28 @@ public class HomingProjectileBehavior : BaseProjectileBehavior
             Collider candidate = _candidates[i];
 
             HealthComponent hc = candidate.GetComponentInParent<HealthComponent>();
-            if (hc == null) { continue; }
+            if (hc == null)
+            { continue; }
 
-            if (hc.GetCurrentHealth() <= 0) { continue; }
+            if (hc.GetCurrentHealth() <= 0)
+            { continue; }
 
             Vector3 toTarget = candidate.bounds.center - origin;
             float distSqr = toTarget.sqrMagnitude;
-            if (distSqr < 0.0001f) { continue; }
+            if (distSqr < 0.0001f)
+            { continue; }
 
             float dist = Mathf.Sqrt(distSqr);
             Vector3 dir = toTarget / dist;
 
-            if (Vector3.Dot(forward, dir) < cosHalfAngle) { continue; }
+            if (Vector3.Dot(forward, dir) < cosHalfAngle)
+            { continue; }
 
-            if (distSqr >= bestDistSqr) { continue; }
+            if (distSqr >= bestDistSqr)
+            { continue; }
 
-            if (Physics.Raycast(origin, dir, dist, environmentLayer, QueryTriggerInteraction.Ignore)) { continue; }
+            if (Physics.Raycast(origin, dir, dist, environmentLayer, QueryTriggerInteraction.Ignore))
+            { continue; }
 
             bestDistSqr = distSqr;
             bestCollider = candidate;
@@ -141,7 +147,8 @@ public class HomingProjectileBehavior : BaseProjectileBehavior
     {
         ClearTarget();
 
-        if (targetCollider == null || targetHealth == null) { return; }
+        if (targetCollider == null || targetHealth == null)
+        { return; }
 
         currentEnemyTarget = targetCollider;
         currentEnemyHealth = targetHealth;
@@ -184,7 +191,8 @@ public class HomingProjectileBehavior : BaseProjectileBehavior
     /// </Summary>
     private void HomeTowardsTarget()
     {
-        if (_rb == null || currentEnemyTarget == null) { return; }
+        if (_rb == null || currentEnemyTarget == null)
+        { return; }
 
         if (!currentEnemyTarget.gameObject.activeInHierarchy)
         {
@@ -193,12 +201,14 @@ public class HomingProjectileBehavior : BaseProjectileBehavior
         }
 
         float speed = _rb.linearVelocity.magnitude;
-        if (speed < 0.001f) { return; }
+        if (speed < 0.001f)
+        { return; }
 
         Vector3 currentDir = _rb.linearVelocity / speed;
 
         Vector3 toTarget = currentEnemyTarget.bounds.center - transform.position;
-        if (toTarget.sqrMagnitude < 0.0001f) { return; }
+        if (toTarget.sqrMagnitude < 0.0001f)
+        { return; }
 
         Vector3 desiredDir = toTarget.normalized;
 

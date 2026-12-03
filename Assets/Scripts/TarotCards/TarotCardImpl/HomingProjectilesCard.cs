@@ -57,7 +57,7 @@ public class HomingProjectilesTarotCard : TarotCard
             return;
         }
 
-        if(context.Player.TryGetComponent<PlayerShootProjectile>(out PlayerShootProjectile psp))
+        if (context.Player.TryGetComponent<PlayerShootProjectile>(out PlayerShootProjectile psp))
         {
             originalProjectilePrefab = psp.GetPlayerProjectile();
             psp.SetPlayerProjectile(homingProjectilePrefab);
@@ -75,7 +75,7 @@ public class HomingProjectilesTarotCard : TarotCard
             return;
         }
 
-        if(context.Player.TryGetComponent<PlayerShootProjectile>(out PlayerShootProjectile psp))
+        if (context.Player.TryGetComponent<PlayerShootProjectile>(out PlayerShootProjectile psp))
         {
             psp.SetPlayerProjectile(originalProjectilePrefab);
             originalProjectilePrefab = null;

@@ -89,8 +89,9 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// </Summary>
     private void Move()
     {
-        if (_rb == null) { return; }
-    
+        if (_rb == null)
+        { return; }
+
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         _rb.AddForce(transform.forward * _currentProjectileSpeed, ForceMode.VelocityChange);
