@@ -51,7 +51,13 @@ public class StateManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        LoadSceneSingle(mainMenuSceneName);
+
+        // Skip the reload when MainMenu is already open (on boot). Reloading it would spawn a
+        // second Game Manager from the scene, which briefly duplicates its EventSystem.
+        if (SceneManager.GetActiveScene().name != mainMenuSceneName)
+        {
+            LoadSceneSingle(mainMenuSceneName);
+        }
     }
 
     /// <summary>
