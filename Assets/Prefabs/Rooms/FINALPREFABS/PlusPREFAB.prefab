@@ -368,6 +368,7 @@ GameObject:
   - component: {fileID: 929367536958066500}
   - component: {fileID: 3772284429452825939}
   - component: {fileID: 7148356843287618529}
+  - component: {fileID: 3847447276528284975}
   m_Layer: 0
   m_Name: EnemySpawn (9)
   m_TagString: Untagged
@@ -405,7 +406,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 105451774715447560}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -464,7 +465,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -482,6 +483,7 @@ GameObject:
   - component: {fileID: 4408947315523785360}
   - component: {fileID: 9061356557874921191}
   - component: {fileID: 9184217627184257449}
+  - component: {fileID: 6481900283667862139}
   m_Layer: 0
   m_Name: EnemySpawn (2)
   m_TagString: Untagged
@@ -519,7 +521,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225733685978238811}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -578,7 +580,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -7211,6 +7213,7 @@ GameObject:
   - component: {fileID: 8781701774846886533}
   - component: {fileID: 3207115514730801202}
   - component: {fileID: 2162961560559150587}
+  - component: {fileID: 7510213078637933437}
   m_Layer: 0
   m_Name: EnemySpawn (10)
   m_TagString: Untagged
@@ -7248,7 +7251,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1802252864467391056}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -7307,7 +7310,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -17787,6 +17790,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8747265015012937563}
+  - component: {fileID: 6856036985599970442}
   m_Layer: 0
   m_Name: PlusPREFAB
   m_TagString: Untagged
@@ -17969,6 +17973,7 @@ GameObject:
   - component: {fileID: 7837582221063461060}
   - component: {fileID: 5975918942986686642}
   - component: {fileID: 2472145187244855238}
+  - component: {fileID: 4298712504644243561}
   m_Layer: 0
   m_Name: EnemySpawn (8)
   m_TagString: Untagged
@@ -18006,7 +18011,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7131774576569834880}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -18065,7 +18070,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -18083,6 +18088,7 @@ GameObject:
   - component: {fileID: 2957257017130832251}
   - component: {fileID: 5041332978371446934}
   - component: {fileID: 4753391835424290684}
+  - component: {fileID: 8630652299595946919}
   m_Layer: 0
   m_Name: EnemySpawn (3)
   m_TagString: Untagged
@@ -18120,7 +18126,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7400095021873204288}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -18179,7 +18185,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -21558,3 +21564,85 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1382499446663547851, guid: cfde6a1e485559a4db37903fc787a78c, type: 3}
   m_PrefabInstance: {fileID: 4795711432738311157}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6856036985599970442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6104495403834371069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7eb40374bc0a744a942c3fadafee3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawner
+  roomData: {fileID: 11400000, guid: 473a4b186eef4e65b97ae1bf7b7bd2f7, type: 2}
+  rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  debugSpawnKey: 114
+  debugKeyEnabled: 0
+  spawnOnStart: 1
+--- !u!114 &3847447276528284975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105451774715447560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 0
+--- !u!114 &6481900283667862139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225733685978238811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 0
+--- !u!114 &7510213078637933437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802252864467391056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 0
+--- !u!114 &4298712504644243561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7131774576569834880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 0
+--- !u!114 &8630652299595946919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7400095021873204288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 0
