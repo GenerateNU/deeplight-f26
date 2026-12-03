@@ -119,4 +119,11 @@ public class PlayerShootProjectile : MonoBehaviour
             projectile.SetActive(true);
         }
     }
+
+    public GameObject GetPlayerProjectile() => projectilePrefab;
+
+    public void SetPlayerProjectile(GameObject newProjectile)
+    {
+        projectilePrefab = newProjectile;
+    }
 }

@@ -41,12 +41,14 @@ public class BaseProjectileBehavior : MonoBehaviour
     private int BodyDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage));
     private int HeadDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage * _currentHeadshotMultiplier));
 
+    protected Rigidbody _rb;
+
     // ----------------------------------------- Unity Defaults -------------------------------------------- //
 
     /// <summary>
     /// A method that runs once per frame
     /// </summary>
-    void Update()
+    protected virtual void Update()
     {
         _timer -= Time.deltaTime;
 
@@ -61,7 +63,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// <summary>
     /// A method that runs when this GameObject is enabled
     /// </summary>
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         if (TryGetComponent<TrailRenderer>(out TrailRenderer trail))
         {
@@ -75,6 +77,11 @@ public class BaseProjectileBehavior : MonoBehaviour
         Move();
     }
 
+    protected virtual void Awake()
+    {
+        TryGetComponent(out _rb);
+    }
+
     // --------------------------------------- Projectile Motion ------------------------------------------------//
 
     /// <Summary>
@@ -82,13 +89,12 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// </Summary>
     private void Move()
     {
-        if (TryGetComponent<Rigidbody>(out Rigidbody rb))
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            // TODO: current CorePattern attack also adds force meaning 2x force is added !!!
-            rb.AddForce(transform.forward * _currentProjectileSpeed, ForceMode.VelocityChange);
-        }
+        if (_rb == null)
+        { return; }
+
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+        _rb.AddForce(transform.forward * _currentProjectileSpeed, ForceMode.VelocityChange);
     }
 
     // --------------------------------------- Collision Behavior -----------------------------------------------//
