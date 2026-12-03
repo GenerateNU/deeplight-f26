@@ -120,7 +120,7 @@ public class PlayerShootProjectile : MonoBehaviour
         }
     }
 
-    public GameObject GetPlayerProjectile => projectilePrefab;
+    public GameObject GetPlayerProjectile() => projectilePrefab;
 
     public void SetPlayerProjectile(GameObject newProjectile)
     {

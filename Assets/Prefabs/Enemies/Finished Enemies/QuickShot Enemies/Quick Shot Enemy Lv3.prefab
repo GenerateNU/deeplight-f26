@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 5917765682745997928}
   - component: {fileID: 5903510498033981937}
   - component: {fileID: 4642542138227649573}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Quick Shot Enemy Lv3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -138,6 +138,7 @@ MonoBehaviour:
   playerLocation: {fileID: 0}
   distanceFromPlayer: 0
   currentState: 0
+  _desiredTarget: {fileID: 0}
   speed: 6.5
   detectionRange: 50
   attackRange: 10
@@ -226,7 +227,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155783969467508744}
   - component: {fileID: 7535577336712043644}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Head
   m_TagString: EnemyHead
   m_Icon: {fileID: 0}
@@ -278,7 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1171081542388041983}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -311,6 +312,10 @@ PrefabInstance:
     - target: {fileID: 937669615090664486, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
       propertyPath: m_Name
       value: EnemyHealthBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 937669615090664486, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1960685238411403395, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
       propertyPath: m_Pivot.x
@@ -400,6 +405,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3184125844877833418, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4168974339032711402, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4764590557738537544, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7615127290532442466, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -408,6 +425,10 @@ PrefabInstance:
       propertyPath: health
       value: 
       objectReference: {fileID: 5917765682745997928}
+    - target: {fileID: 8326788065045626955, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -34,8 +34,8 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Legendary);
-            return CardRarity.Legendary;
+            Debug.Log(CardRarity.Epic);
+            return CardRarity.Epic;
         }
     }
 
@@ -53,7 +53,7 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         if (homingProjectilePrefab == null)
         {
-            Debug.Log("Homing projectile prefab cannot be null.")
+            Debug.Log("Homing projectile prefab cannot be null.");
             return;
         }
 
@@ -71,7 +71,7 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         if (originalProjectilePrefab == null)
         {
-            Debug.Log("Original projectile prefab was not properly recorded.")
+            Debug.Log("Original projectile prefab was not properly recorded.");
             return;
         }
 
