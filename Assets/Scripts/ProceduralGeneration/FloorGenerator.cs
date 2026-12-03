@@ -108,8 +108,9 @@ public static class FloorGenerator
 
     /// <summary>
     /// Keeps placing units until the layout has roomCount of them. Each round picks one open slot
-    /// at random, places a unit there, drops every slot that pointed at that position, and adds
-    /// the new unit's own empty neighbors
+    /// at random, places a unit there, removes that slot, and adds the new unit's own empty
+    /// neighbors. Each empty position is in the list at most once, so every position has the
+    /// same chance of being picked
     /// </summary>
     /// <param name="layout">The map being built</param>
     /// <param name="roomCount">How many units the finished map should have, counting the start</param>
@@ -129,14 +130,17 @@ public static class FloorGenerator
 
             LayoutNode node = layout.PlaceNode(slot.gridPosition, RoomType.Normal);
 
-            RemoveSlotsAt(openSlots, slot.gridPosition);
+            openSlots.RemoveAt(pick);
             AddOpenSlots(layout, node, openSlots);
         }
     }
 
     /// <summary>
-    /// Adds an open slot for every side of a unit that has nothing next to it. The slots go on the
-    /// end of the list in the fixed order of Directions.All, so picks are repeatable
+    /// Adds an open slot for every side of a unit that has nothing next to it, skipping positions
+    /// that already have a slot. Without the skip, an empty position touching several units would
+    /// be in the list several times and be picked more often, which packs the map into a blob.
+    /// The slots go on the end of the list in the fixed order of Directions.All, so picks are
+    /// repeatable
     /// </summary>
     /// <param name="layout">The map being built</param>
     /// <param name="node">The unit whose empty neighbors become open slots</param>
@@ -146,7 +150,7 @@ public static class FloorGenerator
         foreach (Direction dir in Directions.All)
         {
             Vector2Int neighborPosition = dir.GetNeighbor(node.gridPosition);
-            if (!layout.IsOccupied(neighborPosition))
+            if (!layout.IsOccupied(neighborPosition) && !ContainsSlotAt(openSlots, neighborPosition))
             {
                 openSlots.Add(new OpenSlot(neighborPosition, dir));
             }
@@ -154,20 +158,23 @@ public static class FloorGenerator
     }
 
     /// <summary>
-    /// Removes every open slot that points at a grid position. The remaining slots keep their
-    /// order, which keeps picks repeatable
+    /// Checks whether an open slot already points at a grid position
     /// </summary>
-    /// <param name="openSlots">The list of open slots to remove from</param>
-    /// <param name="gridPosition">The position that is no longer empty</param>
-    private static void RemoveSlotsAt(List<OpenSlot> openSlots, Vector2Int gridPosition)
+    /// <param name="openSlots">The list of open slots to search</param>
+    /// <param name="gridPosition">The position to look for</param>
+    /// <returns>
+    /// (bool) true if a slot in the list points at gridPosition
+    /// </returns>
+    private static bool ContainsSlotAt(List<OpenSlot> openSlots, Vector2Int gridPosition)
     {
-        for (int i = openSlots.Count - 1; i >= 0; i--)
+        foreach (OpenSlot slot in openSlots)
         {
-            if (openSlots[i].gridPosition == gridPosition)
+            if (slot.gridPosition == gridPosition)
             {
-                openSlots.RemoveAt(i);
+                return true;
             }
         }
+        return false;
     }
 
     /// <summary>
@@ -210,6 +217,9 @@ public static class FloorGenerator
     /// <param name="shuffledPool">The room numbers in a random order</param>
     private static void AssignRooms(FloorLayout layout, int[] shuffledPool)
     {
+        // TODO: The start unit is dealt a room from the pool like every other unit, so the
+        // player can spawn in a room with enemies. Give the start its own prefab (or skip
+        // spawning its contents) and only deal pool rooms to Normal units.
         for (int i = 0; i < layout.placementOrder.Count; i++)
         {
             layout.placementOrder[i].roomNum = shuffledPool[i % shuffledPool.Length];
