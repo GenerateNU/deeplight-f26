@@ -12,10 +12,10 @@ using System.Collections.Generic;
 public abstract class AttackPattern : ScriptableObject
 {
     /// <summary>
-    /// AtPlayer       - aim straight at the target.
-    /// Predictive     - lead the target based on its velocity and the projectile speed.
-    /// FixedDirection - ignore the target, fire relative to the facing the enemy had when the attack began.
-    /// Rotating       - sweep around from that starting facing at RotationSpeed degrees per second.
+    /// AtPlayer       - aim straight at the target. Pitches up and down to track height.
+    /// Predictive     - lead the target based on its velocity and the projectile speed. Pitches too.
+    /// FixedDirection - ignore the target, fire relative to the facing the enemy had when the attack began. Always level.
+    /// Rotating       - sweep around from that starting facing at RotationSpeed degrees per second. Always level.
     /// </summary>
     public enum AimMode
     {
@@ -48,6 +48,12 @@ public abstract class AttackPattern : ScriptableObject
     [Tooltip("Rotating aim only: degrees per second the aim sweeps.")]
     [SerializeField] protected float _rotationSpeed = 90f;
 
+    [Header("Vertical Aim (AtPlayer and Predictive only)")]
+    [Tooltip("Height above the target's pivot to aim at. Set this to the target collider's center.y: 0 for a capsule centred on the pivot, ~1 for a pivot at the feet.")]
+    [SerializeField] protected float _targetAimHeightOffset = 0f;
+    [Tooltip("Largest up/down angle in degrees the aim will pitch. 0 keeps this pattern firing level, 60 is a generous arc.")]
+    [SerializeField][Range(0f, 85f)] protected float _maxPitchAngle = 60f;
+
     [Header("Shape")]
     [Tooltip("Offsets in degrees from the aim direction. A single 0 entry is a straight shot.")]
     [SerializeField] protected List<int> _firingAngles = new List<int> { 0 };
@@ -55,6 +61,35 @@ public abstract class AttackPattern : ScriptableObject
     [SerializeField] protected bool _simultaneousShooting;
     [Tooltip("How many times the whole angle set repeats in one attack. 10 with a single angle is a rapid-fire stream.")]
     [SerializeField][Min(1)] protected int _burstCount = 1;
+
+    /// <summary>
+    /// True for the modes that aim at wherever the target actually is. Both the vertical aim
+    /// unlock and the line-of-sight requirement follow from this one fact: a pattern that
+    /// tracks a target needs to know its height and needs a clear shot at it, while fixed
+    /// and rotating patterns fire along a committed direction and care about neither.
+    /// </summary>
+    protected bool IsTargetFollowing
+    {
+        get { return _aimMode == AimMode.AtPlayer || _aimMode == AimMode.Predictive; }
+    }
+
+    /// <summary>
+    /// Whether this aim mode is allowed to pitch off the horizontal.
+    /// </summary>
+    protected bool AllowsVerticalAim
+    {
+        get { return IsTargetFollowing; }
+    }
+
+    /// <summary>
+    /// Whether the enemy should refuse to attack without a clear shot at the target. Read by
+    /// EnemyBase when it picks a position; gating fixed or rotating patterns on this would
+    /// stop them attacking for no reason, since they never claimed to be aiming at anything.
+    /// </summary>
+    public bool RequiresLineOfSight
+    {
+        get { return IsTargetFollowing; }
+    }
 
     /// <summary>
     /// How many times Fire gets called during one attack.
@@ -123,7 +158,7 @@ public abstract class AttackPattern : ScriptableObject
         runtime.Phase = AttackPatternRuntime.AttackPhase.Windup;
 
         // Snapshot the facing the attack is built around, so fixed and rotating patterns
-        // are stable even while the body turns.
+        // are stable even while the body turns. Deliberately flat: those two modes do not pitch.
         if (runtime.Owner != null)
         {
             Vector3 forward = AttackPatternRuntime.Flatten(runtime.Owner.forward);
@@ -193,6 +228,7 @@ public abstract class AttackPattern : ScriptableObject
     /// Moves the runtime's aim toward where this pattern wants to be pointing.
     /// Fixed and rotating aim are set directly; target-following aim eases in at a rate
     /// set by tracking sensitivity, which is what makes an enemy lag behind a strafing player.
+    /// Slerp handles the vertical component on its own, so pitch eases in at the same rate.
     /// </summary>
     protected virtual void UpdateAim(AttackPatternRuntime runtime, float deltaTime)
     {
@@ -248,7 +284,11 @@ public abstract class AttackPattern : ScriptableObject
                     return Vector3.zero;
                 }
 
-                return AttackPatternRuntime.Flatten(runtime.Target.position - runtime.SpawnPosition);
+                Vector3 toTarget = GetTargetAimPoint(runtime) - runtime.SpawnPosition;
+
+                return AllowsVerticalAim
+                    ? ClampPitch(toTarget)
+                    : AttackPatternRuntime.Flatten(toTarget);
         }
     }
 
@@ -263,18 +303,63 @@ public abstract class AttackPattern : ScriptableObject
         }
 
         Vector3 spawn = runtime.SpawnPosition;
-        Vector3 toTarget = runtime.Target.position - spawn;
-        toTarget.y = 0f;
+        Vector3 aimPoint = GetTargetAimPoint(runtime);
 
-        float travelTime = toTarget.magnitude / Mathf.Max(0.01f, _predictiveProjectileSpeed);
-        Vector3 predicted = runtime.Target.position + (runtime.TargetVelocity * travelTime);
+        // Full 3D distance, so the lead is still right for a target well above or below the muzzle.
+        float travelTime = (aimPoint - spawn).magnitude / Mathf.Max(0.01f, _predictiveProjectileSpeed);
 
-        return AttackPatternRuntime.Flatten(predicted - spawn);
+        Vector3 velocity = runtime.TargetVelocity;
+        if (!AllowsVerticalAim)
+        {
+            velocity.y = 0f;
+        }
+        // If leading a jumping player makes enemies fire over their head, zero velocity.y here
+        // unconditionally: horizontal lead only, vertical aim still tracks the target's height.
+
+        Vector3 predicted = aimPoint + (velocity * travelTime);
+        Vector3 toPredicted = predicted - spawn;
+
+        return AllowsVerticalAim
+            ? ClampPitch(toPredicted)
+            : AttackPatternRuntime.Flatten(toPredicted);
+    }
+
+    /// <summary>
+    /// The point on the target this pattern aims at, offset off the target's pivot so pitched
+    /// shots go at the body rather than the feet or the head. Public because the enemy tests
+    /// line of sight against this exact point, not against the target's transform.
+    /// </summary>
+    public Vector3 GetTargetAimPoint(AttackPatternRuntime runtime)
+    {
+        return runtime.Target.position + (Vector3.up * _targetAimHeightOffset);
+    }
+
+    /// <summary>
+    /// Normalises a direction, keeping its pitch but clamping it to the configured maximum.
+    /// Without the clamp an enemy standing on top of the player would fire almost straight
+    /// down, which collapses the horizontal spread and makes LookRotation ambiguous.
+    /// Returns zero if the direction is purely vertical, which callers treat as "keep current aim".
+    /// </summary>
+    protected Vector3 ClampPitch(Vector3 direction)
+    {
+        Vector3 flat = AttackPatternRuntime.Flatten(direction);
+
+        if (flat == Vector3.zero)
+        {
+            return Vector3.zero;
+        }
+
+        float horizontal = new Vector2(direction.x, direction.z).magnitude;
+        float maxRise = Mathf.Tan(_maxPitchAngle * Mathf.Deg2Rad) * horizontal;
+        float rise = Mathf.Clamp(direction.y, -maxRise, maxRise);
+
+        return ((flat * horizontal) + (Vector3.up * rise)).normalized;
     }
 
     /// <summary>
     /// Takes one projectile out of the pool (or instantiates one), places it at the fire
     /// point and points it at the aim direction rotated by angleDegrees around up.
+    /// Rotating around world up keeps the spread fanning horizontally even on a pitched shot.
     /// </summary>
     /// <returns>The spawned projectile, or null if nothing was available.</returns>
     protected GameObject SpawnProjectile(AttackPatternRuntime runtime, float angleDegrees)
