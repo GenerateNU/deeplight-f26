@@ -43,6 +43,7 @@ public class ShootProjectile : MonoBehaviour
 
     public void OnAttack(InputValue value)
     {
-        if (value.isPressed) Shoot();
+        if (value.isPressed)
+            Shoot();
     }
 }

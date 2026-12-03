@@ -219,6 +219,7 @@ public class GameManager : MonoBehaviour
 
     public void OnEscape(InputValue value)
     {
-        if (value.isPressed) TogglePause();
+        if (value.isPressed)
+            TogglePause();
     }
 }
