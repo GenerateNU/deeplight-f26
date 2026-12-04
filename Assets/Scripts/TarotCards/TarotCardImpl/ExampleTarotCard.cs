@@ -3,15 +3,15 @@ using UnityEngine;
 /// <summary>
 /// Example implementation of a tarot card.
 /// </summary>
-[CreateAssetMenu(fileName = "TheFool", menuName = "Tarot/The Fool")]
+[CreateAssetMenu(fileName = "TheExampleCard", menuName = "Tarot/The Example Card")]
 public class ExampleTarotCard : TarotCard
 {
     public override string CardName
     {
         get
         {
-            Debug.Log("The Fool");
-            return "The Fool";
+            Debug.Log("The Example");
+            return "The Example";
         }
     }
 
@@ -28,7 +28,6 @@ public class ExampleTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Common);
             return CardRarity.Common;
         }
     }
