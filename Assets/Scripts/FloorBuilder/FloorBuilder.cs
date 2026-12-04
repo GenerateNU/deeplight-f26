@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 /// <summary>
-/// Builds the floor in the scene from a generated layout: places one room prefab per unit, then
-/// has each room spawn its contents in placement order. Doors and corridors are not built yet
+/// Builds the floor in the scene from a generated layout: places one room prefab per unit, bakes
+/// a NavMesh over the placed rooms, then has each room spawn its contents in placement order.
+/// Doors and corridors are not built yet
 /// </summary>
 public class FloorBuilder : MonoBehaviour
 {
@@ -15,6 +17,11 @@ public class FloorBuilder : MonoBehaviour
 
     [Header("RNG")]
     [SerializeField] private RngStreamsConfig rngConfig;
+
+    [Header("Navigation")]
+    [Tooltip("Baked at runtime after the rooms are placed and before enemies spawn. Set it to " +
+             "collect Children so it only reads the rooms, which are placed under this object.")]
+    [SerializeField] private NavMeshSurface navMeshSurface;
 
     private FloorLayout layout;
 
@@ -31,9 +38,10 @@ public class FloorBuilder : MonoBehaviour
     // ----------------------------------------- BUILDING ---------------------------------------//
 
     /// <summary>
-    /// Generates a layout from the LevelGen stream, then places a room for every unit and spawns
-    /// each room's contents. Rooms are visited in placement order so they draw from the shared
-    /// stream in the same order every run.
+    /// Generates a layout from the LevelGen stream, places a room for every unit, bakes the
+    /// NavMesh, then spawns each room's contents. Spawning waits for the bake because enemies use
+    /// NavMeshAgents, which need a NavMesh under them when they are created. Rooms are visited in
+    /// placement order so they draw from the shared stream in the same order every run.
     /// </summary>
     public void Build()
     {
@@ -52,17 +60,33 @@ public class FloorBuilder : MonoBehaviour
         RngStream rng = rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
         layout = FloorGenerator.Generate(rng, layoutParams, roomPrefabs.Count);
 
+        List<RoomSpawner> spawners = new List<RoomSpawner>();
         foreach (LayoutNode node in layout.placementOrder)
         {
-            BuildRoom(node);
+            RoomSpawner spawner = PlaceRoom(node);
+            if (spawner != null)
+            {
+                spawners.Add(spawner);
+            }
+        }
+
+        BakeNavMesh();
+
+        foreach (RoomSpawner spawner in spawners)
+        {
+            spawner.Spawn();
         }
     }
 
     /// <summary>
-    /// Places the room prefab for one unit at its world position and has it spawn its contents
+    /// Places the room prefab for one unit at its world position and stops it from spawning on
+    /// its own, so its contents can be spawned after the NavMesh is baked
     /// </summary>
-    /// <param name="node">The unit to build</param>
-    private void BuildRoom(LayoutNode node)
+    /// <param name="node">The unit to place</param>
+    /// <returns>
+    /// (RoomSpawner) the room's spawner, or null if the room has none
+    /// </returns>
+    private RoomSpawner PlaceRoom(LayoutNode node)
     {
         GameObject prefab = roomPrefabs[node.roomNum];
         GameObject room = Instantiate(prefab, GridToWorld(node.gridPosition), Quaternion.identity, transform);
@@ -71,11 +95,25 @@ public class FloorBuilder : MonoBehaviour
         if (spawner == null)
         {
             Debug.LogWarning($"{prefab.name} has no RoomSpawner.", room);
-            return;
+            return null;
         }
 
         spawner.DisableAutoSpawn();
-        spawner.Spawn();
+        return spawner;
+    }
+
+    /// <summary>
+    /// Bakes the NavMesh over the placed rooms. Without one, enemies spawn but cannot move
+    /// </summary>
+    private void BakeNavMesh()
+    {
+        if (navMeshSurface == null)
+        {
+            Debug.LogWarning("No NavMeshSurface assigned, so enemies will not be able to move.", this);
+            return;
+        }
+
+        navMeshSurface.BuildNavMesh();
     }
 
     /// <summary>

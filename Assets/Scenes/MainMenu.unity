@@ -1119,6 +1119,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &81064737 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5507751185367100633, guid: 20b9c1a0fbfc6dd4daf6f49bece14686, type: 3}
+  m_PrefabInstance: {fileID: 3936690611088876880}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda2a05312681417aaf34f7f346311ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!4 &120502390 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4246616114617530964, guid: 21d50c979f3d21940b6936763ce21194, type: 3}
@@ -1208,7 +1219,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.9
+  m_fontSize: 26.95
   m_fontSizeBase: 92.3
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -12969,7 +12980,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &814830047
 Light:
   m_ObjectHideFlags: 0
@@ -15566,7 +15577,7 @@ MonoBehaviour:
   cameraTarget: {fileID: 1174240315}
   topClampAngle: 60
   bottomClampAngle: -30
-  lookSensitivity: 3
+  lookSensitivity: 0.2
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 1282925315}
@@ -27895,17 +27906,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139176324}
   m_CullTransparentMesh: 1
---- !u!114 &81064737 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5507751185367100633, guid: 20b9c1a0fbfc6dd4daf6f49bece14686, type: 3}
-  m_PrefabInstance: {fileID: 3936690611088876880}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bda2a05312681417aaf34f7f346311ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1001 &3936690611088876880
 PrefabInstance:
   m_ObjectHideFlags: 0
