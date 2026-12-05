@@ -14,7 +14,6 @@ public class OnKillTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The On Kill");
             return "The On Kill";
         }
     }
@@ -23,7 +22,6 @@ public class OnKillTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player gets a kill, they gain a 1.5x damage boost for 3 seconds with a 5 second cooldown.");
             return "When the player gets a kill, they gain a 1.5x damage boost for 3 seconds with a 5 second cooldown.";
 
         }
@@ -113,13 +111,11 @@ public class OnKillTarotCard : TarotCard
     {
         _buffActive = true;
         _context.StatsHandler.AddModifier(Stat.AttackDamage, Operation.Multiply, _damageBoostPercent, this);
-        Debug.Log("On Kill Tarot Card Applied");
 
         yield return new WaitForSeconds(_boostDuration);
 
         _context.StatsHandler.RemoveModifier(this);
         _buffActive = false;
         _cooldownEndTime = Time.time + _cooldownDuration;
-        Debug.Log("On Kill Tarot Card not applied (cooling down)");
     }
 }

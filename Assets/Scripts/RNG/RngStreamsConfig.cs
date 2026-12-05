@@ -96,7 +96,6 @@ public class RngStreamsConfig : ScriptableObject
             else
                 baseSeed = Environment.TickCount;
             hasSetBaseSeed = true;
-            Debug.Log("Current base seed: " + baseSeed);
         }
     }
 }
