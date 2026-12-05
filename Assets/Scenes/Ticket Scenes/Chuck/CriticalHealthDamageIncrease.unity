@@ -690,6 +690,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 635156048}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &84593872
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 84593874}
+  - component: {fileID: 84593873}
+  m_Layer: 0
+  m_Name: TarotCardTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &84593873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84593872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43b1b941d48645aca701d4e9c425b10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardTester
+  _onKillCard: {fileID: 0}
+  _pierceCard: {fileID: 0}
+  _decoyDashCard: {fileID: 0}
+  _berserkCard: {fileID: 11400000, guid: b9075f10050ac423197ea63d906a8686, type: 2}
+  _statHandler: {fileID: 1487845714}
+  _player: {fileID: 1487845713}
+--- !u!4 &84593874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84593872}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.28861, y: -0, z: -27.2274}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &89281251
 Mesh:
   m_ObjectHideFlags: 0
@@ -16274,7 +16324,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5198529328977189689, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
   m_PrefabInstance: {fileID: 68899042937919124}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1487845713}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cab670339d5e85e43b461073f91c85d4, type: 3}
@@ -19915,6 +19965,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e244985493857074e8eed6e2a5a8b03d, type: 3}
   m_PrefabInstance: {fileID: 1461644483}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1487845713 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1681494135699162726, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+  m_PrefabInstance: {fileID: 68899042937919124}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1487845714 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3916973358770425570, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+  m_PrefabInstance: {fileID: 68899042937919124}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487845713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 912a57f4854defa479d5fb36a8804623, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatHandler
 --- !u!43 &1495317015
 Mesh:
   m_ObjectHideFlags: 0
@@ -37948,6 +38014,10 @@ PrefabInstance:
       propertyPath: aimCamera
       value: 
       objectReference: {fileID: 316863677}
+    - target: {fileID: 5198529328977189689, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+      propertyPath: currentHealth
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5523896085784601678, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.8
@@ -38018,3 +38088,4 @@ SceneRoots:
   - {fileID: 544459171}
   - {fileID: 427685239}
   - {fileID: 603045578}
+  - {fileID: 84593874}

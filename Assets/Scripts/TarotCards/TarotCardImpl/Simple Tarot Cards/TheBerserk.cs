@@ -3,8 +3,7 @@ using UnityEngine;
 /// <summary>
 /// The Bersek Tarot Card in the Attack category.
 /// When equipped, this Tarot Card does the following behavior:
-/// - When the player gets a kill, they gain a 1.5x damage boost for 3 seconds, with a 5 second cooldown.
-/// The goal of this tarot card is to have increase the player's damage to enemies during specific time periods.
+/// - When the player health dips below 10hp, they gain a 2.5x damage boost
 /// </summary>
 [CreateAssetMenu(fileName = "TheBerserk", menuName = "Tarot/The Berserk")]
 public class TheBerserk : TarotCard

@@ -3,7 +3,8 @@ using UnityEngine;
 /// <summary>
 /// TEMPORARY: test class for tarot cards.
 /// Drag in only the card(s) you want to test; empty slots are skipped.
-/// K = simulate an enemy kill (On Kill), L = log current stats.
+/// K = simulate an enemy kill (On Kill), L = log current stats,
+/// H = player takes 5 damage, J = player heals 5 (Berserk).
 /// </summary>
 public class TarotCardTester : MonoBehaviour
 {
@@ -11,16 +12,19 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private OnKillTarotCard _onKillCard;
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
+    [SerializeField] private TheBerserk _berserkCard;
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
     [SerializeField] private GameObject _player;
 
     private TarotContext _context;
+    private HealthComponent _playerHealth;
 
     void Start()
     {
         _context = new TarotContext { Player = _player, StatsHandler = _statHandler };
+        _playerHealth = _player.GetComponent<HealthComponent>();
 
         if (_onKillCard != null)
         {
@@ -38,6 +42,12 @@ public class TarotCardTester : MonoBehaviour
         {
             _decoyDashCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _decoyDashCard.CardName);
+        }
+
+        if (_berserkCard != null)
+        {
+            _berserkCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _berserkCard.CardName);
         }
     }
 
@@ -62,6 +72,13 @@ public class TarotCardTester : MonoBehaviour
                       $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s");
         }
 
+        // Berserk testing: H = take 5 damage, J = heal 5 (must go through HealthComponent so the event fires)
+        if (_playerHealth != null)
+        {
+            if (Input.GetKeyDown(KeyCode.H)) { _playerHealth.Damage(5); }
+            if (Input.GetKeyDown(KeyCode.J)) { _playerHealth.Heal(5); }
+        }
+
         if (Input.GetKeyDown(KeyCode.C))
         {
             Debug.Log("Player Dashed. Decoy should spawn.");
@@ -83,6 +100,11 @@ public class TarotCardTester : MonoBehaviour
         if (_decoyDashCard != null)
         {
             _decoyDashCard.RemoveTarotCard();
+        }
+
+        if (_berserkCard != null)
+        {
+            _berserkCard.RemoveTarotCard();
         }
     }
 }
