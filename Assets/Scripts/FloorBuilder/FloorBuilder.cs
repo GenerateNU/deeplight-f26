@@ -107,6 +107,7 @@ public class FloorBuilder : MonoBehaviour
     /// </summary>
     private void BakeNavMesh()
     {
+        // TODO: Consider the performance of this bake once dynamic loading is added
         if (navMeshSurface == null)
         {
             Debug.LogWarning("No NavMeshSurface assigned, so enemies will not be able to move.", this);
