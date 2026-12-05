@@ -211,17 +211,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2058108019}
   m_SourcePrefab: {fileID: 100100000, guid: 2c4d99c0cb8d94a5fa74b0b896dab9b7, type: 3}
---- !u!114 &216485419 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3449369726097825148, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
-  m_PrefabInstance: {fileID: 332538940}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &220141135
 GameObject:
   m_ObjectHideFlags: 0
@@ -353,7 +342,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 10
   currentHealth: 10
-  healthBar: {fileID: 1916529280}
 --- !u!4 &267710476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8188763245972921801, guid: 2c4d99c0cb8d94a5fa74b0b896dab9b7, type: 3}
@@ -409,6 +397,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5601060778366888780, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601060778366888780, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601060778366888780, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601060778366888780, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
+      propertyPath: m_LocalScale.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5601060778366888780, guid: 5e9ac8634f4e36649bae0c94c110d67c, type: 3}
@@ -1191,17 +1191,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1071010922}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1113142134 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1454109316914941447, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
-  m_PrefabInstance: {fileID: 899180704}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1220828143
 GameObject:
   m_ObjectHideFlags: 0
@@ -1403,7 +1392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
   startingCapacity: 50
   maxSize: 500
-  objectPrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
+  objectPrefabs: []
 --- !u!4 &1419262686
 Transform:
   m_ObjectHideFlags: 0
@@ -1662,7 +1651,6 @@ GameObject:
   - component: {fileID: 1693862596}
   - component: {fileID: 1693862595}
   - component: {fileID: 1693862597}
-  - component: {fileID: 1693862598}
   - component: {fileID: 1693862599}
   m_Layer: 0
   m_Name: Player
@@ -1842,7 +1830,11 @@ MonoBehaviour:
   moveSpeed: 5
   jumpHeight: 5
   jumpCooldown: 0.1
-  sprintMultiplier: 5
+  fallGravityMultiplier: 2
+  lowJumpGravityMultiplier: 2.5
+  dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 1754069454}
   groundCheckRadius: 0.1
   groundLayer:
@@ -1852,21 +1844,24 @@ MonoBehaviour:
   topClampAngle: 60
   bottomClampAngle: -30
   lookSensitivity: 10
+  wallCheckDistance: 0.1
+  maxWalkableNormalY: 0.7
   rb: {fileID: 1693862596}
---- !u!114 &1693862598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693862589}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0848f7fd99cd4580944132aaf20f11d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootProjectile
-  projectileSpeed: 5
-  projectileRange: 20
+  animatorSpeed: 1
+  playerAnimator: {fileID: 0}
+  dashPower: 20
+  dashUpwardPower: 0
+  dashDuration: 0.3
+  dashCooldown: 0.7
+  dashSpeedIncrease: 10
+  orientation: {fileID: 0}
+  dashTrail: {fileID: 0}
+  allowAllDirections: 1
+  disableGravity: 1
+  resetVel: 1
+  dashCooldownBar: {fileID: 0}
+  cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  readyColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &1693862599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1881,7 +1876,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 100
   currentHealth: 100
-  healthBar: {fileID: 216485419}
 --- !u!1 &1754069453
 GameObject:
   m_ObjectHideFlags: 0
@@ -1913,17 +1907,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1693862590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1916529280 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1454109316914941447, guid: 4c16a5daaceeb404884ca59eb9374975, type: 3}
-  m_PrefabInstance: {fileID: 1919950667}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &1919950667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2048,7 +2031,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 20
   currentHealth: 20
-  healthBar: {fileID: 1113142134}
 --- !u!4 &2058108024 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8188763245972921801, guid: 2c4d99c0cb8d94a5fa74b0b896dab9b7, type: 3}
