@@ -8,7 +8,8 @@ public static class RemoveMissingScripts
     [MenuItem("Tools/Remove Missing Scripts In All Scenes")]
     static void Run()
     {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
 
         int total = 0;
         foreach (var guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets" }))
