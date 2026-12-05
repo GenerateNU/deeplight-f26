@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
@@ -82,6 +83,10 @@ public class ThirdPersonController : MonoBehaviour
     private bool parrying = false;
     private int invincibilityFramesRemaining = 0;
     private bool canParry = true;
+
+    // Event-related Variables //
+    // Event for when the dash has just started. The inputs are the position and rotation of the player.
+    public static event Action<Vector3, Quaternion> OnDashStarted;
 
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
@@ -351,6 +356,9 @@ public class ThirdPersonController : MonoBehaviour
         {
             return;
         }
+
+        OnDashStarted?.Invoke(transform.position, transform.rotation);
+
         rb.linearDamping = 0;
 
         Transform forwardT;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum ProjectileType
 {
@@ -14,11 +15,13 @@ public class BaseProjectileBehavior : MonoBehaviour
     [SerializeField] private float _baseProjectileSpeed = 5f;
     [SerializeField] private float _baseProjectileLifespan = 3f;
     [SerializeField] private int _baseProjectilePierce = 1;
+    [SerializeField] private int _baseHeadshotMultiplier = 2;
 
     private float _currentProjectileDamage;
     private float _currentProjectileSpeed;
     private float _currentProjectileLifespan;
     private float _currentProjectilePierce;
+    private float _currentHeadshotMultiplier;
 
     [Header("Projectile Settings")]
 
@@ -49,6 +52,10 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     private float _timer;
     private int _currentRemainingPierce;
+    private readonly Dictionary<HealthComponent, bool> _alreadyHit = new Dictionary<HealthComponent, bool>();
+
+    private int BodyDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage));
+    private int HeadDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage * _currentHeadshotMultiplier));
 
     private Mesh _originalMesh;
     private Material _originalMaterial;
@@ -98,8 +105,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        // Pooled projectiles keep their old trail points; clear them so the trail doesn't streak from the last impact.
-        if (TryGetComponent(out TrailRenderer trail))
+        if (TryGetComponent<TrailRenderer>(out TrailRenderer trail))
         {
             trail.Clear();
         }
@@ -114,6 +120,7 @@ public class BaseProjectileBehavior : MonoBehaviour
 
         // Use the stat-modified pierce, not the base value, or pierce upgrades do nothing.
         _currentRemainingPierce = Mathf.Max(1, Mathf.RoundToInt(_currentProjectilePierce));
+        _alreadyHit.Clear();
 
         Move();
     }
@@ -153,23 +160,34 @@ public class BaseProjectileBehavior : MonoBehaviour
     {
         GameObject objectHit = otherCollider.gameObject;
 
-        // Ignore our own team: player shots pass through the player,
-        // enemy shots pass through enemies. Nothing is used up.
-        if ((_type == ProjectileType.Player && objectHit.CompareTag("Player")) ||
-            (_type == ProjectileType.Enemy && objectHit.CompareTag("Enemy")))
-        {
-            return;
-        }
-
-        // Hit something solid with no health (wall, floor, prop): stop here.
-        if (!otherCollider.isTrigger &&
-            !objectHit.TryGetComponent<HealthComponent>(out _))
+        if (otherCollider.CompareTag("Environment"))
         {
             DisableProjectile();
             return;
         }
 
-        if (objectHit.TryGetComponent<HealthComponent>(out HealthComponent hc))
+        bool isHead = otherCollider.CompareTag("EnemyHead");
+        bool isPlayer = objectHit.CompareTag("Player");
+        bool isEnemy = objectHit.CompareTag("Enemy") || isHead;
+
+        // Ignore our own team: player shots pass through the player,
+        // enemy shots pass through enemies. Nothing is used up.
+        if ((_type == ProjectileType.Player && isPlayer) ||
+            (_type == ProjectileType.Enemy && isEnemy))
+        {
+            return;
+        }
+
+        HealthComponent hc = otherCollider.GetComponentInParent<HealthComponent>();
+
+        // Hit something solid with no health (wall, floor, prop): stop here.
+        if (!otherCollider.isTrigger && hc == null)
+        {
+            DisableProjectile();
+            return;
+        }
+
+        if (hc != null)
         {
             if (hc.gameObject.CompareTag("Player") && PlayerIsParrying())
             {
@@ -177,11 +195,21 @@ public class BaseProjectileBehavior : MonoBehaviour
                 return;
             }
 
-            // Same-team hits were filtered out above, so anything left is a valid target.
-            hc.Damage((int)_currentProjectileDamage);
+            if (_alreadyHit.TryGetValue(hc, out bool wasHead))
+            {
+                // Already hit this target. Only upgrade body -> head, never double-dip.
+                if (wasHead || !isHead)
+                    return;
+
+                hc.Damage(HeadDamage() - BodyDamage());
+                _alreadyHit[hc] = true;
+                return;
+            }
+
+            _alreadyHit[hc] = isHead;
+            hc.Damage(isHead ? HeadDamage() : BodyDamage());
 
             _currentRemainingPierce -= 1;
-
             if (_currentRemainingPierce <= 0)
             {
                 DisableProjectile();
@@ -344,6 +372,7 @@ public class BaseProjectileBehavior : MonoBehaviour
         _currentProjectileSpeed = _baseProjectileSpeed;
         _currentProjectileLifespan = _baseProjectileLifespan;
         _currentProjectilePierce = _baseProjectilePierce;
+        _currentHeadshotMultiplier = _baseHeadshotMultiplier;
 
         if (_type == ProjectileType.Enemy)
         {
@@ -364,6 +393,7 @@ public class BaseProjectileBehavior : MonoBehaviour
         _currentProjectileSpeed = (_statHandler.GetStat(Stat.ProjectileSpeed) != 0f) ? _statHandler.GetStat(Stat.ProjectileSpeed) * _baseProjectileSpeed : _baseProjectileSpeed;
         _currentProjectileLifespan = (_statHandler.GetStat(Stat.ProjectileLifespan) != 0f) ? _statHandler.GetStat(Stat.ProjectileLifespan) * _baseProjectileLifespan : _baseProjectileLifespan;
         _currentProjectilePierce = (_statHandler.GetStat(Stat.ProjectilePierce) != 0f) ? _statHandler.GetStat(Stat.ProjectilePierce) * _baseProjectilePierce : _baseProjectilePierce;
+        _currentHeadshotMultiplier = (_statHandler.GetStat(Stat.HeadshotMultiplier) != 0f) ? _statHandler.GetStat(Stat.HeadshotMultiplier) * _baseHeadshotMultiplier : _baseHeadshotMultiplier;
     }
 
     /// <Summary>
