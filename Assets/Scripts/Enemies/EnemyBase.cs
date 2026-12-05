@@ -70,6 +70,12 @@ public abstract class EnemyBase : MonoBehaviour
     protected bool hasRoamDestination;
     protected float roamTimer;
 
+    [Header("Line of Sight")]
+    [Tooltip("Layers that block a shot: walls, floors, static props. MUST be set or every position counts as a clear shot. Leave the Player and Enemy layers out of this.")]
+    [SerializeField] protected LayerMask sightBlockingLayers;
+    [Tooltip("Abort an attack partway through if the shot gets blocked. Off commits to the whole volley once it has started, which is the original behaviour.")]
+    [SerializeField] protected bool abortAttackWhenSightLost;
+
     [Header("Core Attack Pattern")]
     [SerializeField] protected AttackPattern coreAttackPattern;
     [Tooltip("Where projectiles spawn from. Falls back to this transform if empty.")]
@@ -184,6 +190,101 @@ public abstract class EnemyBase : MonoBehaviour
         }
     }
 
+    // ------------------------------- Line of sight -------------------------------- //
+
+    /// <summary>
+    /// What attacks are actually aimed at: normally the player, or the active decoy. Line of
+    /// sight is tested against this rather than playerLocation, so an enemy shooting a decoy
+    /// needs a clear shot at the decoy.
+    /// </summary>
+    protected Transform GetAimTarget()
+    {
+        if (attackRuntime != null && attackRuntime.Target != null)
+        {
+            return attackRuntime.Target;
+        }
+
+        return playerLocation;
+    }
+
+    /// <summary>
+    /// Whether this enemy's pattern needs a clear shot before it is worth attacking.
+    /// </summary>
+    protected bool NeedsLineOfSight()
+    {
+        return coreAttackPattern != null && coreAttackPattern.RequiresLineOfSight;
+    }
+
+    /// <summary>
+    /// Height of the muzzle above the enemy's root. Used to test line of sight from where the
+    /// muzzle *would* sit at a candidate position. The muzzle's horizontal offset is ignored
+    /// deliberately: it is small, and it depends on a facing the enemy has not adopted yet.
+    /// </summary>
+    protected float GetMuzzleHeight()
+    {
+        if (firePoint == null)
+        {
+            return 0f;
+        }
+
+        return firePoint.position.y - transform.position.y;
+    }
+
+    /// <summary>
+    /// Whether a shot fired with this enemy's root at rootPosition would reach the target's
+    /// aim point, or whether level geometry is in the way.
+    /// </summary>
+    protected bool HasLineOfSightFrom(Vector3 rootPosition)
+    {
+        if (!NeedsLineOfSight())
+        {
+            return true;
+        }
+
+        Transform target = GetAimTarget();
+        if (target == null || attackRuntime == null)
+        {
+            return false;
+        }
+
+        // Nothing configured to block shots: behave exactly as before rather than
+        // silently refusing to ever attack.
+        if (sightBlockingLayers.value == 0)
+        {
+            WarnMissingSightLayers();
+            return true;
+        }
+
+        Vector3 muzzle = rootPosition + (Vector3.up * GetMuzzleHeight());
+        Vector3 aimPoint = coreAttackPattern.GetTargetAimPoint(attackRuntime);
+
+        // Triggers are ignored: projectiles and hitboxes are triggers and must not count as cover.
+        return !Physics.Linecast(muzzle, aimPoint, sightBlockingLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Whether this enemy has a clear shot from where it currently stands.
+    /// </summary>
+    protected bool HasLineOfSight()
+    {
+        return HasLineOfSightFrom(transform.position);
+    }
+
+    private static bool _warnedAboutSightLayers;
+
+    private void WarnMissingSightLayers()
+    {
+        if (_warnedAboutSightLayers)
+        {
+            return;
+        }
+
+        _warnedAboutSightLayers = true;
+        Debug.LogWarning(
+            $"{name}: attack pattern requires line of sight but Sight Blocking Layers is empty, " +
+            "so every position counts as a clear shot. Set it to your environment layer(s).", this);
+    }
+
     /// <summary>
     /// Handles enemy Idle state
     /// </summary>
@@ -224,8 +325,10 @@ public abstract class EnemyBase : MonoBehaviour
             pathUpdateTimer = 0f;
         }
 
-        // Player is close enough to attack, go to attack state
-        if (distanceFromPlayer <= attackRange)
+        // Player is close enough to attack, go to attack state. Euclidean range on its own
+        // would let an enemy open fire through a wall it happens to be standing 4m from, so a
+        // clear shot is part of the condition. Chase keeps re-pathing, which walks it around.
+        if (distanceFromPlayer <= attackRange && HasLineOfSight())
         {
             SetState(EnemyState.Attack);
         }
@@ -249,6 +352,13 @@ public abstract class EnemyBase : MonoBehaviour
                 hasRoamDestination = true;
                 roamTimer = 0f;
             }
+            else if (NeedsLineOfSight())
+            {
+                // No sampled point had a clear shot. Closing on the target is the reliable
+                // way back around cover, so advance instead of attacking blind.
+                AdvanceOnTargetForSight();
+                return;
+            }
             else
             {
                 // Nowhere reachable to go, attack from where we stand.
@@ -267,6 +377,44 @@ public abstract class EnemyBase : MonoBehaviour
         {
             agent.ResetPath();
             hasRoamDestination = false;
+
+            // The target may have moved behind cover during the walk over. Bailing out here
+            // with no destination makes the next frame sample a fresh point.
+            if (NeedsLineOfSight() && !HasLineOfSight())
+            {
+                return;
+            }
+
+            SetState(EnemyState.Attack);
+        }
+    }
+
+    /// <summary>
+    /// Walks at the target until a shot opens up, for when no roam point had one. Attacks as
+    /// soon as line of sight is clear, matching how the roam modes attack on arrival without
+    /// a range check of their own.
+    /// </summary>
+    protected virtual void AdvanceOnTargetForSight()
+    {
+        hasRoamDestination = false;
+
+        Transform target = GetAimTarget();
+        if (target == null)
+        {
+            SetState(EnemyState.Idle);
+            return;
+        }
+
+        pathUpdateTimer += Time.deltaTime;
+        if (pathUpdateTimer >= pathUpdateInterval)
+        {
+            agent.SetDestination(target.position);
+            pathUpdateTimer = 0f;
+        }
+
+        if (HasLineOfSight())
+        {
+            agent.ResetPath();
             SetState(EnemyState.Attack);
         }
     }
@@ -282,6 +430,12 @@ public abstract class EnemyBase : MonoBehaviour
 
             if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             {
+                // Checked before pathing: a linecast is far cheaper than CalculatePath.
+                if (NeedsLineOfSight() && !HasLineOfSightFrom(hit.position))
+                {
+                    continue;
+                }
+
                 NavMeshPath path = new NavMeshPath();
                 if (agent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
                 {
@@ -336,6 +490,11 @@ public abstract class EnemyBase : MonoBehaviour
 
             if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             {
+                if (NeedsLineOfSight() && !HasLineOfSightFrom(hit.position))
+                {
+                    continue;
+                }
+
                 NavMeshPath path = new NavMeshPath();
                 if (agent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
                 {
@@ -383,6 +542,14 @@ public abstract class EnemyBase : MonoBehaviour
 
         if (attackInProgress)
         {
+            // Opt-in: off by default so a volley is still never cut off halfway through.
+            if (abortAttackWhenSightLost && NeedsLineOfSight() && !HasLineOfSight())
+            {
+                attackInProgress = false;
+                SetState(EnemyState.Chase);
+                return;
+            }
+
             attackInProgress = coreAttackPattern.Tick(attackRuntime, Time.deltaTime);
             return;
         }
@@ -404,6 +571,12 @@ public abstract class EnemyBase : MonoBehaviour
         }
         else if (distanceFromPlayer > attackRange * exitAttackRangeMultiplier)
         {
+            SetState(EnemyState.Chase);
+        }
+        else if (NeedsLineOfSight() && !HasLineOfSight())
+        {
+            // In range but the shot has been blocked since the last cycle: reposition
+            // rather than firing another volley into cover.
             SetState(EnemyState.Chase);
         }
         else

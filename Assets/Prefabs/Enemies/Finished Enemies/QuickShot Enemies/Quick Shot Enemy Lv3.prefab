@@ -138,6 +138,7 @@ MonoBehaviour:
   playerLocation: {fileID: 0}
   distanceFromPlayer: 0
   currentState: 0
+  _desiredTarget: {fileID: 0}
   speed: 6.5
   detectionRange: 50
   attackRange: 10
@@ -151,6 +152,10 @@ MonoBehaviour:
   minRoamAngle: 50
   maxRoamAngle: 100
   roamTimeout: 5
+  sightBlockingLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  abortAttackWhenSightLost: 0
   coreAttackPattern: {fileID: 11400000, guid: 2a1f997ab09546d4fb2cd3f641515451, type: 2}
   firePoint: {fileID: 1171081542388041983}
   windupMultiplier: 1
