@@ -565,6 +565,7 @@ public class ThirdPersonController : MonoBehaviour
             canParry = false;
             StartCoroutine(ParryCooldown());
         }
-        else { Debug.Log("Parry still on cooldown!"); }
+        else
+        { Debug.Log("Parry still on cooldown!"); }
     }
 }
