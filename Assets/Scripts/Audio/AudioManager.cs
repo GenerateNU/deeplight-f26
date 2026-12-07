@@ -67,7 +67,8 @@ public class AudioManager : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
-        if (Instance != null) return;
+        if (Instance != null)
+            return;
 
         AudioManager prefab = Resources.Load<AudioManager>(ResourcePath);
         if (prefab == null)
@@ -102,7 +103,8 @@ public class AudioManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance != this) return;
+        if (Instance != this)
+            return;
 
         SceneManager.sceneLoaded -= HandleSceneLoaded;
         Instance = null;
@@ -116,7 +118,8 @@ public class AudioManager : MonoBehaviour
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         // additive scenes (e.g. extra rooms) load on top of the current one; keep its music
-        if (mode == LoadSceneMode.Additive) return;
+        if (mode == LoadSceneMode.Additive)
+            return;
 
         if (scene.name == menuSceneName)
         {
@@ -149,7 +152,8 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public void PlaySFX(AudioClip clip, float volume = 1f, bool randomizePitch = true)
     {
-        if (clip == null) return;
+        if (clip == null)
+            return;
 
         AudioSource voice = NextVoice();
         voice.spatialBlend = 0f;
@@ -164,7 +168,8 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public void PlaySFXAt(AudioClip clip, Vector3 position, float volume = 1f, bool randomizePitch = true)
     {
-        if (clip == null) return;
+        if (clip == null)
+            return;
 
         AudioSource voice = NextVoice();
         voice.spatialBlend = 1f;
@@ -211,14 +216,16 @@ public class AudioManager : MonoBehaviour
     public void SetMusicVolume(float volume)
     {
         _musicVolume = Mathf.Clamp01(volume);
-        if (_musicSource != null) _musicSource.volume = musicClipVolume * _musicVolume;
+        if (_musicSource != null)
+            _musicSource.volume = musicClipVolume * _musicVolume;
     }
 
     /// <summary>Sets the ambience category volume (0-1). Applies immediately.</summary>
     public void SetAmbienceVolume(float volume)
     {
         _ambienceVolume = Mathf.Clamp01(volume);
-        if (_ambienceSource != null) _ambienceSource.volume = ambienceClipVolume * _ambienceVolume;
+        if (_ambienceSource != null)
+            _ambienceSource.volume = ambienceClipVolume * _ambienceVolume;
     }
 
     // ------------------------------------- Helpers -------------------------------------------//
@@ -234,10 +241,12 @@ public class AudioManager : MonoBehaviour
 
     private static void PlayLoop(AudioSource source, AudioClip clip, float volume)
     {
-        if (source == null || clip == null) return;
+        if (source == null || clip == null)
+            return;
 
         source.volume = volume;
-        if (source.clip == clip && source.isPlaying) return;
+        if (source.clip == clip && source.isPlaying)
+            return;
 
         source.clip = clip;
         source.Play();
@@ -266,7 +275,8 @@ public class AudioManager : MonoBehaviour
 
     private static AudioClip PickRandom(AudioClip[] clips)
     {
-        if (clips == null || clips.Length == 0) return null;
+        if (clips == null || clips.Length == 0)
+            return null;
         return clips[Random.Range(0, clips.Length)];
     }
 
