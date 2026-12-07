@@ -26,10 +26,11 @@ public class LayoutNode
     }
 
     /// <summary>
-    /// Unlocks doors for this node in the directions where there is a connection
+    /// Gets the sides of this unit that connect to a neighboring unit
     /// </summary>
-    /// <param name="gridPosition">Where the unit sits on the map</param>
-    /// <param name="type">The role of the unit</param>
+    /// <returns>
+    /// (List&lt;Direction&gt;) every side whose door is connected, in Directions.All order
+    /// </returns>
     public List<Direction> GetConnectedDirections()
     {
         List<Direction> connectedDirections = new List<Direction>();
