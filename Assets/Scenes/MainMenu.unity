@@ -1161,16 +1161,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 125930461}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00039056595}
   m_LocalScale: {x: 4.96, y: 4.96, z: 4.96}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 600635024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -66.5, y: 2.000122}
-  m_SizeDelta: {x: -1587.0001, y: -1026}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1770, y: 897.80426}
+  m_SizeDelta: {x: 692.9999, y: -116}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &125930463
 MonoBehaviour:
@@ -1219,7 +1219,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.95
+  m_fontSize: 18
   m_fontSizeBase: 92.3
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1258,7 +1258,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 5.2182426}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -15569,6 +15569,8 @@ MonoBehaviour:
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 140706293}
   groundCheckRadius: 0.1
   groundLayer:
