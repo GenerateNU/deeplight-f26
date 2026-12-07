@@ -8,6 +8,8 @@ public class TestEnemy : EnemyBase
 {
     // >>> NEW: cached hash of general enemy attack trigger (must match the Animator parameter name)
     static readonly int AttackHash = Animator.StringToHash("Attack");
+
+    [SerializeField] Animator gunAnimator;
     // <<< NEW
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,5 +28,7 @@ public class TestEnemy : EnemyBase
     {
         if (animator != null)
             animator.SetTrigger(AttackHash);
+        if (gunAnimator != null)
+            gunAnimator.SetTrigger(AttackHash);
     }
 }

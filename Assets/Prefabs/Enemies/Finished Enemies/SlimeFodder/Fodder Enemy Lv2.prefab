@@ -159,6 +159,8 @@ MonoBehaviour:
   windupMultiplier: 2
   attackRepeatDelay: 0.75
   turnSpeed: 540
+  animator: {fileID: 0}
+  gunAnimator: {fileID: 0}
 --- !u!195 &5570864243812024259
 NavMeshAgent:
   m_ObjectHideFlags: 0

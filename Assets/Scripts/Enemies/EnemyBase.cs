@@ -86,7 +86,10 @@ public abstract class EnemyBase : MonoBehaviour
     protected bool attackInProgress;
 
     protected NavMeshAgent agent;
-    protected Animator animator;   //SAM 
+
+    [Header("Animation")]
+    [Tooltip("Body animator. If empty, the first Animator found in children is used.")]
+    [SerializeField] protected Animator animator;
 
     /// <summary>
     /// Update enemy state machine
@@ -135,7 +138,9 @@ public abstract class EnemyBase : MonoBehaviour
         playerLocation = GameObject.FindGameObjectWithTag("Player")?.transform;
         agent = GetComponent<NavMeshAgent>();
         agent.speed = speed;
-        animator = GetComponentInChildren<Animator>();   // new: model is often a child SAM
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
 
         attackRuntime = new AttackPatternRuntime();
         attackRuntime.SetContext(transform, firePoint, playerLocation);
