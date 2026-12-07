@@ -19751,6 +19751,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7032882276746240739}
   - component: {fileID: 7154128077047219909}
+  - component: {fileID: 8424327503532874608}
   m_Layer: 0
   m_Name: EntryTrigger
   m_TagString: Untagged
@@ -19794,6 +19795,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 30, y: 4, z: 30}
   m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &8424327503532874608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7424770443472320337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727be7d2f7ace4c4f86acf3711bbaf15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomEntryTrigger
+  roomDoors: {fileID: 6144332631708766669}
 --- !u!1 &7731506512704989102
 GameObject:
   m_ObjectHideFlags: 0
