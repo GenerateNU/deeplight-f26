@@ -57,15 +57,12 @@ public class GameSettings
     // ----------------------------------- Controls ----------------------------------- //
 
     /// <summary>
-    /// Mouse look multiplier applied to the raw mouse delta. Unitless - it is whatever
-    /// ThirdPersonController's old lookSensitivity was, so 5 reproduces the current feel.
+    /// Mouse look multiplier applied to the raw mouse delta.
     /// </summary>
     public float mouseSensitivity = 5f;
 
     /// <summary>
-    /// Controller look speed in degrees per second at full stick deflection. Separate from the
-    /// mouse value because stick input is a position (needs delta time) and mouse input is a
-    /// delta (must not be scaled by delta time).
+    /// Controller look speed in degrees per second at full stick deflection.
     /// </summary>
     public float controllerSensitivity = 200f;
 
@@ -94,8 +91,7 @@ public class GameSettings
     // ------------------------------------ Audio ------------------------------------- //
 
     /// <summary>
-    /// One overall volume. The balance between music and SFX is the sound designer's job and
-    /// lives in the AudioMixer; this only scales the whole output.
+    /// One overall volume.
     /// </summary>
     public float volume = 0.8f;
 
@@ -112,12 +108,11 @@ public class GameSettings
     public const float MaxMouseSensitivity = 20f;
     public const float MinControllerSensitivity = 50f;
     public const float MaxControllerSensitivity = 500f;
-    public const float MinBrightness = 0.5f;
-    public const float MaxBrightness = 1.5f;
+    public const float MinBrightness = 0.25f;
+    public const float MaxBrightness = 2.0f;
 
     /// <summary>
-    /// Forces every value back into a legal range. Called after loading, because a hand-edited
-    /// or half-written settings file should not be able to put the game in a broken state.
+    /// Forces every value back into a legal range. Called after loading.
     /// </summary>
     public void Clamp()
     {

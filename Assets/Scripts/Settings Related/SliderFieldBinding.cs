@@ -4,11 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// A slider paired with a number input field, kept in sync in both directions. Assign both in
-/// the inspector, then call Init once from the settings menu.
-///
-/// Not a MonoBehaviour - it is a serialisable field inside SettingsMenu, so one inspector entry
-/// covers both controls.
+/// A slider paired with a number input field, kept in sync in both directions.
 /// </summary>
 [Serializable]
 public class SliderFieldBinding
@@ -29,7 +25,7 @@ public class SliderFieldBinding
     private bool suppressCallbacks;
 
     /// <summary>
-    /// Wires up both controls. Safe to call more than once; listeners are cleared first.
+    /// Wires up both controls. Listeners are cleared first.
     /// </summary>
     /// <param name="minValue">Lowest allowed value.</param>
     /// <param name="maxValue">Highest allowed value.</param>
@@ -89,7 +85,7 @@ public class SliderFieldBinding
     {
         if (field == null)
             return;
-    
+
         suppressCallbacks = true;
         // Labels are not numbers, and a numeric content type can strip the text.
         field.contentType = TMP_InputField.ContentType.Standard;

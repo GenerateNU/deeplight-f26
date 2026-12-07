@@ -65,6 +65,7 @@ public class ThirdPersonController : MonoBehaviour
     [Tooltip("Controller look speed in degrees per second at full stick deflection.")]
     [SerializeField] private float controllerSensitivity = 200f;
     [SerializeField] private UnityEngine.InputSystem.PlayerInput playerInput;
+    [SerializeField] private float mouseDegreesPerPixel = 0.02f;
 
     // Movement and Look Vectors //
     private Vector2 move;
@@ -87,6 +88,7 @@ public class ThirdPersonController : MonoBehaviour
     private float currentSpeed = 0f;
     private float acceleration = 3f;
     private bool MovementLocked = false;
+    private bool gameplayInputEnabled = true;
 
     // Parry Internal Variables //
     private bool parrying = false;
@@ -342,8 +344,15 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Look()
     {
-        yaw += pendingMouseDelta.x * mouseSensitivity;
-        pitch -= pendingMouseDelta.y * mouseSensitivity;
+        if (!gameplayInputEnabled)
+        {
+            // Discard movement made while paused, or it all applies at once on resume.
+            pendingMouseDelta = Vector2.zero;
+            return;
+        }
+
+        yaw += pendingMouseDelta.x * mouseSensitivity * mouseDegreesPerPixel;
+        pitch -= pendingMouseDelta.y * mouseSensitivity * mouseDegreesPerPixel;
         pendingMouseDelta = Vector2.zero;
 
         // Stick is a held position, so it needs delta time. Deadzone belongs here.
@@ -525,6 +534,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Move input action (a Vector2)
     private void OnMove(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         move = inputValue.Get<Vector2>();
     }
 
@@ -534,6 +546,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Jump input action (a button press or release)
     private void OnJump(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         isJumpHeld = inputValue.isPressed;
 
         if (inputValue.isPressed)
@@ -548,6 +563,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Look input action (a mouse's displacement/delta)
     private void OnLook(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         Vector2 value = inputValue.Get<Vector2>();
         bool usingGamepad = playerInput != null && playerInput.currentControlScheme == "Gamepad";
 
@@ -563,6 +581,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Dash input action (a button press or release)
     private void OnDash(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         isDashHeld = inputValue.isPressed;
 
         if (inputValue.isPressed)
@@ -577,6 +598,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Parry input action (a button press or release)
     private void OnParry(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         if (inputValue.isPressed && canParry)
         {
             Debug.Log("Player Parried!");
@@ -592,14 +616,36 @@ public class ThirdPersonController : MonoBehaviour
     private void OnEnable()
     {
         SettingsManager.OnSettingsChanged += ApplySettings;
+        StateManager.OnStateChanged += HandleStateChanged;
 
         if (SettingsManager.Instance != null)
         { ApplySettings(SettingsManager.Instance.Current); }
+        if (StateManager.Instance != null)
+        { HandleStateChanged(StateManager.Instance.GetCurrentState()); }
     }
 
     private void OnDisable()
     {
         SettingsManager.OnSettingsChanged -= ApplySettings;
+        StateManager.OnStateChanged -= HandleStateChanged;
+    }
+
+    /// <summary>
+    /// Gameplay input only applies while a run is actually running. LateUpdate and Update still
+    /// tick at timeScale 0, so pausing alone does not stop mouse look.
+    /// </summary>
+    private void HandleStateChanged(GameState state)
+    {
+        gameplayInputEnabled = state == GameState.inPlay || state == GameState.tutorial;
+
+        if (!gameplayInputEnabled)
+        {
+            // Drop anything in flight so nothing fires or snaps when play resumes.
+            move = Vector2.zero;
+            pendingMouseDelta = Vector2.zero;
+            stickLook = Vector2.zero;
+            isJumpHeld = false;
+        }
     }
 
     private void ApplySettings(GameSettings settings)

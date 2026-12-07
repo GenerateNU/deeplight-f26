@@ -179,6 +179,9 @@ public class SettingsManager : MonoBehaviour
 
     private void MarkChanged()
     {
+        Debug.Log($"[Settings] vol={working.volume:F2} mouse={working.mouseSensitivity:F1} " +
+              $"hold={working.holdToShoot} quality={working.qualityPreset}");
+
         HasUnsavedChanges = true;
         OnSettingsChanged?.Invoke(working);
     }
@@ -204,7 +207,6 @@ public class SettingsManager : MonoBehaviour
 
     /// <summary>
     /// Throws away unsaved changes and re-applies whatever was last written to disk.
-    /// Call this when the player closes the settings screen without saving.
     /// </summary>
     public void RevertUnsaved()
     {
@@ -242,8 +244,6 @@ public class SettingsManager : MonoBehaviour
             {
                 GameSettings loaded = JsonUtility.FromJson<GameSettings>(File.ReadAllText(SavePath));
 
-                // A file from an older schema is read on a best-effort basis: unknown fields are
-                // ignored by JsonUtility and missing ones keep their defaults.
                 if (loaded != null)
                 { working = loaded; }
             }
@@ -329,8 +329,6 @@ public class SettingsManager : MonoBehaviour
 
     private void ApplyAudio()
     {
-        // When background audio is off, losing focus mutes rather than pauses: AudioListener.pause
-        // belongs to StateManager, and fighting it here would break pause/unpause.
         bool audible = isFocused || working.backgroundAudio;
         float level = audible ? working.volume : 0f;
 

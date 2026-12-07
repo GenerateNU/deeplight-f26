@@ -151,7 +151,8 @@ public class SettingsMenu : MonoBehaviour
                 {
                     Settings.RevertUnsaved();
                     Close();
-                });
+                },
+                confirmButtonLabel: "Discard");
             return;
         }
 
@@ -170,8 +171,7 @@ public class SettingsMenu : MonoBehaviour
     // -------------------------------------- Bindings -------------------------------------- //
 
     /// <summary>
-    /// Wires every control to its setter once, at Awake. The settings manager owns validation,
-    /// so these just forward values.
+    /// Wires every control to its setter once, at Awake.
     /// </summary>
     private void BuildBindings()
     {
@@ -186,11 +186,12 @@ public class SettingsMenu : MonoBehaviour
         colorblindStrength.Init(0, 10, s.colorblindStrength, true,
             v => Settings?.SetColorblindStrength(Mathf.RoundToInt(v)));
 
-        brightness.Init(GameSettings.MinBrightness, GameSettings.MaxBrightness,
-            s.brightness, false, v => Settings?.SetBrightness(v));
+        // Shown as a percentage in the UI (40-250), stored as a multiplier (0.4-2.5).
+        brightness.Init(GameSettings.MinBrightness * 100f, GameSettings.MaxBrightness * 100f,
+            s.brightness * 100f, true, v => Settings?.SetBrightness(v / 100f));
 
         // The frame cap slider holds an index, not an fps value, so the options stay evenly
-        // spaced and "Unlimited" sits at one end. The field is read-only for the same reason.
+        // spaced and "Unlimited" sits at one end. The field is read-only.
         frameCap.Init(0, GameSettings.FrameCapOptions.Length - 1, s.frameCapIndex, true, v =>
         {
             int index = Mathf.RoundToInt(v);
@@ -240,7 +241,7 @@ public class SettingsMenu : MonoBehaviour
         mouseSensitivity.SetValue(s.mouseSensitivity);
         controllerSensitivity.SetValue(s.controllerSensitivity);
         colorblindStrength.SetValue(s.colorblindStrength);
-        brightness.SetValue(s.brightness);
+        brightness.SetValue(s.brightness * 100f);
         frameCap.SetValue(s.frameCapIndex);
         volume.SetValue(s.volume * 100f);
 
@@ -320,7 +321,8 @@ public class SettingsMenu : MonoBehaviour
             {
                 Settings?.Save();
                 UpdateUnsavedIndicator();
-            });
+            },
+            confirmButtonLabel: "Save");
     }
 
     private void OnResetToDefaultsPressed()
@@ -341,7 +343,7 @@ public class SettingsMenu : MonoBehaviour
                 Settings?.ResetToDefaults();
                 RefreshAll();
             },
-            holdToConfirm: true);
+            confirmButtonLabel: "Reset");
     }
 
     private void OnResetMetaPressed()
@@ -363,7 +365,7 @@ public class SettingsMenu : MonoBehaviour
             "Erase all progress?",
             "Your run history and totals will be permanently deleted. This cannot be undone.",
             () => metaProgression.ResetAll(),
-            holdToConfirm: true);
+            confirmButtonLabel: "Erase");
     }
 
 #if UNITY_EDITOR
