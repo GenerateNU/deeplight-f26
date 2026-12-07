@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
@@ -17,6 +18,8 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField] private float fallGravityMultiplier = 2f;
     [SerializeField] private float lowJumpGravityMultiplier = 2.5f;
     [SerializeField] private float dragForce = 3f;
+    [SerializeField] private int parryInvincibilityFrames = 15;
+    [SerializeField] private float parryCooldown = 3f;
 
     [Header("Grounded")]
     [SerializeField] private Transform groundCheckPoint;
@@ -77,6 +80,15 @@ public class ThirdPersonController : MonoBehaviour
     private float acceleration = 3f;
     private bool MovementLocked = false;
 
+    // Parry Internal Variables //
+    private bool parrying = false;
+    private int invincibilityFramesRemaining = 0;
+    private bool canParry = true;
+
+    // Event-related Variables //
+    // Event for when the dash has just started. The inputs are the position and rotation of the player.
+    public static event Action<Vector3, Quaternion> OnDashStarted;
+
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
     /// <summary>
@@ -127,6 +139,15 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
+
+        if (invincibilityFramesRemaining > 0)
+        {
+            invincibilityFramesRemaining--;
+        }
+        else
+        {
+            parrying = false;
+        }
     }
 
     /// <summary>
@@ -336,6 +357,9 @@ public class ThirdPersonController : MonoBehaviour
         {
             return;
         }
+
+        OnDashStarted?.Invoke(transform.position, transform.rotation);
+
         rb.linearDamping = 0;
 
         Transform forwardT;
@@ -467,6 +491,19 @@ public class ThirdPersonController : MonoBehaviour
         return direction.normalized;
     }
 
+    ///////////////////////// PARRY-RELATED METHODS /////////////////////////
+
+    private IEnumerator ParryCooldown()
+    {
+        yield return new WaitForSeconds(parryCooldown);
+        canParry = true;
+    }
+
+    public bool ParryActive()
+    {
+        return parrying;
+    }
+
     ///////////////////////////////// ON METHODS FOR RECOGNIZING UNITY'S INPUT SYSTEM /////////////////////////////////////
 
     /// <summary>
@@ -513,5 +550,23 @@ public class ThirdPersonController : MonoBehaviour
         {
             Dash();
         }
+    }
+
+    /// <summary>
+    /// Retrieves the input from the Parry input action in Unity's InputSystem
+    /// </summary>
+    /// <param name="inputValue"></param> the value of the Parry input action (a button press or release)
+    private void OnParry(InputValue inputValue)
+    {
+        if (inputValue.isPressed && canParry)
+        {
+            Debug.Log("Player Parried!");
+            invincibilityFramesRemaining = parryInvincibilityFrames;
+            parrying = true;
+            canParry = false;
+            StartCoroutine(ParryCooldown());
+        }
+        else
+        { Debug.Log("Parry still on cooldown!"); }
     }
 }

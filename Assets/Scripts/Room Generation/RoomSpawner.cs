@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 /// <summary>
 /// Functionality for spawning entities in rooms using a roomData file
@@ -15,19 +16,32 @@ public class RoomSpawner : MonoBehaviour
     [Header("Spawning")]
     [SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
     [SerializeField] private bool debugKeyEnabled = false;
+    [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
+    [SerializeField] private bool spawnOnStart = true;
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
     private RngStream Rng => rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
 
+    private int enemyCount = 0;
+
+    /// <summary>
+    /// Called when all enemies in the room die
+    /// </summary>
+    public event Action OnRoomCleared;
+
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
 
     /// <summary>
-    /// Runs at the start of the scene.
+    /// Runs at the start of the scene. Spawns the room's contents unless auto spawning was turned
+    /// off, which FloorBuilder does so it can spawn rooms itself in a fixed order.
     /// </summary>
     void Start()
     {
-        Spawn();
+        if (spawnOnStart)
+        {
+            Spawn();
+        }
     }
 
     /// <summary>
@@ -42,6 +56,16 @@ public class RoomSpawner : MonoBehaviour
     }
 
     // ---------------------------------------- ENEMY SPAWNING -----------------------------------//
+
+    /// <summary>
+    /// Stops this room from spawning its contents on Start. Call this right after instantiating
+    /// the room (before its Start runs) when something else will call Spawn, so the room does
+    /// not spawn twice or draw from the RNG out of order.
+    /// </summary>
+    public void DisableAutoSpawn()
+    {
+        spawnOnStart = false;
+    }
 
     /// <summary>
     /// Checks if there is room data, an rng. Then Despawns any entities still in
@@ -69,6 +93,11 @@ public class RoomSpawner : MonoBehaviour
 
         SpawnCategory(points, SpawnType.Enemy, roomData.RollEnemyCount(rng), roomData.PickEnemyPrefab, rng);
         SpawnCategory(points, SpawnType.Item, roomData.RollItemCount(rng), roomData.PickItemPrefab, rng);
+
+        if (enemyCount == 0)
+        {
+            OnRoomCleared?.Invoke();
+        }
     }
 
     /// <summary>
@@ -84,6 +113,7 @@ public class RoomSpawner : MonoBehaviour
             }
         }
         spawnedObjects.Clear();
+        enemyCount = 0;
     }
 
     /// <summary>
@@ -132,7 +162,31 @@ public class RoomSpawner : MonoBehaviour
 
             Transform point = candidates[i].transform;
             GameObject instance = Instantiate(prefab, point.position, point.rotation, transform);
+            HealthComponent hp = instance.GetComponent<HealthComponent>();
+            if (hp != null)
+            {
+                if (type == SpawnType.Enemy)
+                {
+                    enemyCount++;
+                    hp.OnDeath += HandleEnemyDeath;
+                }
+            }
             spawnedObjects.Add(instance);
         }
     }
+
+    /// <summary>
+    /// When an enemy dies, subtracts from the enemy count and triggers OnRoomCleared
+    /// when there are no more enemies.
+    /// </summary>
+    private void HandleEnemyDeath()
+    {
+        enemyCount--;
+        if (enemyCount <= 0)
+        {
+            OnRoomCleared?.Invoke();
+            Debug.Log("Room cleared");
+        }
+    }
+
 }
