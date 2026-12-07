@@ -44,9 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06c2ece4aac29cf43bd70d72911e1e87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  sfxGroup: {fileID: 0}
-  musicGroup: {fileID: 0}
-  ambienceGroup: {fileID: 0}
   sfxVoiceCount: 16
   pitchVariation: {x: 0.95, y: 1.05}
   spatialMinDistance: 2
@@ -57,6 +54,6 @@ MonoBehaviour:
   gameplayAmbience: {fileID: 0}
   ambienceClipVolume: 0.4
   shootSFX:
-  - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
-  projectileImpactSFX:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
+  projectileImpactSFX:
+  - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}

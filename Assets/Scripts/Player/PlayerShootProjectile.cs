@@ -24,7 +24,6 @@ public class PlayerShootProjectile : MonoBehaviour
 
     //animation controller
     [SerializeField] private Animator playerAnimator;
-    [SerializeField] AudioClip shootSFX;
 
     /// <summary>
     /// event that raises when the player fires a projectile.
@@ -68,7 +67,7 @@ public class PlayerShootProjectile : MonoBehaviour
             //FOR ANIMATOR
             playerAnimator.SetTrigger("attack");
 
-            AudioSource.PlayClipAtPoint(shootSFX, transform.position);
+            AudioManager.Instance?.PlayShoot();
 
             Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
             direction = ray.direction;
