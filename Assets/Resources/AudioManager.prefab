@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7821437245594386556
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4440510618234931339}
+  - component: {fileID: 5989472095657681180}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4440510618234931339
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7821437245594386556}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.31135, y: -0, z: 4.1637}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5989472095657681180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7821437245594386556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06c2ece4aac29cf43bd70d72911e1e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sfxGroup: {fileID: 0}
+  musicGroup: {fileID: 0}
+  ambienceGroup: {fileID: 0}
+  sfxVoiceCount: 16
+  pitchVariation: {x: 0.95, y: 1.05}
+  spatialMinDistance: 2
+  spatialMaxDistance: 40
+  menuMusic: {fileID: 8300000, guid: f5c1c3ed7619abd4aa58634da83e8fe8, type: 3}
+  gameplayMusic: {fileID: 8300000, guid: 97bfe86d6282ec24c8e8346ec6371c94, type: 3}
+  musicClipVolume: 0.5
+  gameplayAmbience: {fileID: 0}
+  ambienceClipVolume: 0.4
+  shootSFX:
+  - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
+  projectileImpactSFX:
+  - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
