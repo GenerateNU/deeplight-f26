@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Central place for every sound in the game. Gameplay code never holds AudioClips or AudioSources;
@@ -31,6 +32,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private float spatialMaxDistance = 40f;
 
     [Header("MUSIC")]
+    [Tooltip("Scene that plays menu music. Every other scene plays gameplay music. Must match the scene's name exactly.")]
+    [SerializeField] private string menuSceneName = "MainMenu";
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip gameplayMusic;
     [SerializeField, Range(0f, 1f)] private float musicClipVolume = 0.5f;
@@ -93,11 +96,36 @@ public class AudioManager : MonoBehaviour
         {
             _sfxVoices[i] = CreateSource($"SFX Voice {i}");
         }
+
+        SceneManager.sceneLoaded += HandleSceneLoaded;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (Instance != this) return;
+
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        Instance = null;
+    }
+
+    /// <summary>
+    /// Picks the music for each newly loaded scene: menu music in the menu scene, gameplay music
+    /// everywhere else. Runs for the first scene too. PlayMusic ignores a track that is already
+    /// playing, so moving between gameplay scenes doesn't restart the song.
+    /// </summary>
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // additive scenes (e.g. extra rooms) load on top of the current one; keep its music
+        if (mode == LoadSceneMode.Additive) return;
+
+        if (scene.name == menuSceneName)
+        {
+            PlayMenuMusic();
+        }
+        else
+        {
+            PlayGameplayMusic();
+        }
     }
 
     // ------------------------------------- MACROS -------------------------------------------//
