@@ -270,7 +270,8 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Move()
     {
-        float targetSpeed = moveSpeed * move.magnitude * stathandler.GetStat(Stat.MovementSpeed);
+        float speedMultiplier = stathandler != null ? stathandler.GetStat(Stat.MovementSpeed) : 1f;
+        float targetSpeed = moveSpeed * move.magnitude * speedMultiplier;
 
         playerAnimator.speed = animatorSpeed;
 
