@@ -114,7 +114,4 @@ public class RoomDoors : MonoBehaviour
             door.Lock();
         }
     }
-
-    
-
 }

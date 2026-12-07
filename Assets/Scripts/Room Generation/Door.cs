@@ -20,10 +20,9 @@ public class Door : MonoBehaviour
     [SerializeField] private Renderer doorRenderer;
     [SerializeField] private Color lockedColor = Color.red;
     [SerializeField] private Color unlockedColor = Color.green;
-        
+
     private bool isLocked;
     private Door partner;
-    
 
     /// <summary>
     /// Starts every door locked, so no door is open before its room is cleared
