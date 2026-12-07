@@ -33,7 +33,6 @@ public class PierceEffectTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Rare);
             return CardRarity.Rare;
         }
     }
