@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 4948640480292844357}
   - component: {fileID: 5991456363328462815}
   - component: {fileID: 3916973358770425570}
+  - component: {fileID: 2620671083406906571}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -200,6 +201,8 @@ MonoBehaviour:
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 3138587746211613604}
   groundCheckRadius: 0.1
   groundLayer:
@@ -369,7 +372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 912a57f4854defa479d5fb36a8804623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatHandler
-  stats:
+  _stats:
   - stat: 0
     baseValue: 1
     currentValue: 0
@@ -400,7 +403,20 @@ MonoBehaviour:
   - stat: 9
     baseValue: 1
     currentValue: 0
-  potionsAcquired: []
+  _potionsAcquired: []
+--- !u!114 &2620671083406906571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681494135699162726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0a44087f8743a489b8b78e4d5a8eb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeck
+  playerCards: []
 --- !u!1 &4004769094048296445
 GameObject:
   m_ObjectHideFlags: 0
