@@ -57,6 +57,8 @@ public class PlayerShootProjectile : MonoBehaviour
     /// </summary>
     private void Shoot()
     {
+        // TODO: null-check ObjectPool.instance. Scenes with a Player but no ObjectPool (e.g. MainMenu)
+        // throw a NullReferenceException here on every click.
         GameObject projectile = ObjectPool.instance.GetPooledObject(projectilePrefab);
 
         if (projectile)
