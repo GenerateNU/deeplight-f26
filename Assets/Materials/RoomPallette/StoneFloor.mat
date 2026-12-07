@@ -22,7 +22,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: StoneFloor
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
-  m_Parent: {fileID: 2100000, guid: 20934a435dcac9d4a88303e2efad93ab, type: 2}
+  m_Parent: {fileID: 2100000, guid: e9824bd62dd6b494cbe2ecc5e357b6ce, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _NORMALMAP

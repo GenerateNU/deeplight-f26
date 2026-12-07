@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ec9480d37ea6754f91d7ed43d206926, type: 3}
+  m_Name: ProcGen Room Datafile
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  minEnemyCount: 2
+  maxEnemyCount: 4
+  enemySpawnTable:
+  - prefab: {fileID: 1159142834840146799, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+    weight: 3
+  - prefab: {fileID: 1159142834840146799, guid: 58fc1c21638117f40ae17a3eb18b1f59, type: 3}
+    weight: 2
+  - prefab: {fileID: 1159142834840146799, guid: 330f298e18843954ea2db8b8be4a18f9, type: 3}
+    weight: 1
+  - prefab: {fileID: 2875769043942976329, guid: 921348240173f444db7eafa2d8a71c63, type: 3}
+    weight: 3
+  - prefab: {fileID: 2875769043942976329, guid: 372ec4021d116344db8213d96e464ed1, type: 3}
+    weight: 2
+  - prefab: {fileID: 2875769043942976329, guid: e6d3bd77a5af03942814a497f0dd294f, type: 3}
+    weight: 1
+  - prefab: {fileID: 2222228886592840521, guid: 3d420c41c168f6c40aceabc06ead64ff, type: 3}
+    weight: 3
+  - prefab: {fileID: 2222228886592840521, guid: 382eb65e164985f40bb9e0dd94868b97, type: 3}
+    weight: 2
+  - prefab: {fileID: 2222228886592840521, guid: b9bbd41b6303a2941b1c5e851e545679, type: 3}
+    weight: 1
+  minItemCount: 0
+  maxItemCount: 0
+  itemSpawnTable: []
