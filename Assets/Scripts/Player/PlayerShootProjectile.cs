@@ -22,6 +22,18 @@ public class PlayerShootProjectile : MonoBehaviour
     [Tooltip("How far the crosshair ray looks for something to aim at. If nothing is hit, aims at a point this far away.")]
     [SerializeField] private float maxAimDistance = 100f;
 
+    [Header("Fire mode")]
+    [Tooltip("Overwritten by the player's setting at runtime.")]
+    [SerializeField] private bool holdToShoot = false;
+    [Tooltip("Used when no StatHandler is found. Seconds between shots.")]
+    [SerializeField] private float fallbackFireInterval = 0.25f;
+    [Tooltip("Also rate-limit single clicks. Off reproduces the current click-spam behaviour.")]
+    [SerializeField] private bool enforceFireRateOnClick = true;
+    [SerializeField] private StatHandler statHandler;
+
+    private bool attackHeld;
+    private float nextShotTime;
+
     //animation controller
     [SerializeField] private Animator playerAnimator;
     [SerializeField] AudioClip shootSFX;
@@ -41,15 +53,39 @@ public class PlayerShootProjectile : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// shoots when player clicks
-    /// </summary>
-    /// <param name="inputValue"> input for attacks </param>
     private void OnAttack(InputValue inputValue)
     {
-        if (inputValue.isPressed)
+        attackHeld = inputValue.isPressed;
+
+        if (inputValue.isPressed && !holdToShoot)
+        { TryShoot(ignoreCooldown: !enforceFireRateOnClick); }
+    }
+
+    private void Update()
+    {
+        if (holdToShoot && attackHeld)
+        { TryShoot(ignoreCooldown: false); }
+    }
+
+    private void TryShoot(bool ignoreCooldown)
+    {
+        if (!ignoreCooldown && Time.time < nextShotTime)
+            return;
+
+        nextShotTime = Time.time + FireInterval;
+        Shoot();
+    }
+
+    /// <summary>Seconds between shots, from the player's AttackRate stat (shots per second).</summary>
+    private float FireInterval
+    {
+        get
         {
-            Shoot();
+            if (statHandler == null)
+                return fallbackFireInterval;
+
+            float rate = statHandler.GetStat(Stat.AttackRate);
+            return rate <= 0.01f ? fallbackFireInterval : 1f / rate;
         }
     }
 
@@ -58,6 +94,11 @@ public class PlayerShootProjectile : MonoBehaviour
     /// </summary>
     private void Shoot()
     {
+        if(ObjectPool.instance == null)
+        {
+            return;
+        }
+
         GameObject projectile = ObjectPool.instance.GetPooledObject(projectilePrefab);
 
         if (projectile)

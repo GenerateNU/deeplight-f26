@@ -199,6 +199,8 @@ MonoBehaviour:
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 3138587746211613604}
   groundCheckRadius: 0.1
   groundLayer:
@@ -207,7 +209,6 @@ MonoBehaviour:
   cameraTarget: {fileID: 6121719731086876696}
   topClampAngle: 60
   bottomClampAngle: -30
-  lookSensitivity: 0.1
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 3699960463129099563}
@@ -226,6 +227,9 @@ MonoBehaviour:
   dashCooldownBar: {fileID: 0}
   cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   readyColor: {r: 0, g: 1, b: 1, a: 1}
+  mouseSensitivity: 2
+  controllerSensitivity: 200
+  playerInput: {fileID: 0}
 --- !u!114 &5198529328977189689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,6 +261,10 @@ MonoBehaviour:
   spawnDistance: 2
   firePoint: {fileID: 3430827136436487073}
   maxAimDistance: 100
+  holdToShoot: 0
+  fallbackFireInterval: 0.25
+  enforceFireRateOnClick: 1
+  statHandler: {fileID: 0}
   playerAnimator: {fileID: 7306184424217668231}
   shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!82 &5991456363328462815
@@ -368,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 912a57f4854defa479d5fb36a8804623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatHandler
-  stats:
+  _stats:
   - stat: 0
     baseValue: 1
     currentValue: 0
@@ -399,7 +407,7 @@ MonoBehaviour:
   - stat: 9
     baseValue: 1
     currentValue: 0
-  potionsAcquired: []
+  _potionsAcquired: []
 --- !u!1 &4004769094048296445
 GameObject:
   m_ObjectHideFlags: 0

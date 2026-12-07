@@ -27,6 +27,25 @@ public class MetaProgression : MonoBehaviour
         public int totalEnemiesKilled;
     }
 
+    /// <summary>Raised after progress is wiped, so any UI showing totals can refresh.</summary>
+    public static event Action OnProgressReset;
+    
+    /// <summary>
+    /// Zeroes every stat and overwrites the save file. Used by the settings screen's
+    /// Reset Meta Progression button.
+    /// </summary>
+    public void ResetAll()
+    {
+        totalRunsPlayed = 0;
+        totalRunsWon = 0;
+        totalRunsLost = 0;
+        totalEnemiesKilled = 0;
+        isDirty = false;
+    
+        Save();
+        OnProgressReset?.Invoke();
+    }
+
     private const string FileName = "meta_progression.json";
     private string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 

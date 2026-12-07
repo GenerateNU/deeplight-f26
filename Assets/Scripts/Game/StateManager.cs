@@ -52,6 +52,9 @@ public class StateManager : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         // Skip the reload when MainMenu is already open (on boot). Reloading it would spawn a
         // second Game Manager from the scene, which briefly duplicates its EventSystem.
         if (SceneManager.GetActiveScene().name != mainMenuSceneName)
@@ -67,6 +70,9 @@ public class StateManager : MonoBehaviour
     {
         Time.timeScale = 0f;
         AudioListener.pause = true;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
 
@@ -77,6 +83,9 @@ public class StateManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
 
         if (!resuming)
         {
@@ -129,6 +138,9 @@ public class StateManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     /// <summary>

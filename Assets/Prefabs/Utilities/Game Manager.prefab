@@ -48,6 +48,8 @@ GameObject:
   - component: {fileID: 5507751185367100633}
   - component: {fileID: 7264531042674929102}
   - component: {fileID: 3820029232347297285}
+  - component: {fileID: 7240724823842765787}
+  - component: {fileID: 6202909740279686479}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -120,6 +122,39 @@ MonoBehaviour:
   progressBar: {fileID: 3203985707487457675}
   loadingText: {fileID: 1207162146174636377}
   dotInterval: 0.3
+--- !u!114 &7240724823842765787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476835669368502632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de3e7c9bcd31a4156ae237dad3bccbfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetaProgression
+--- !u!114 &6202909740279686479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476835669368502632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141c8878f18adf64a876b9852cc7fdda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
+  audioMixer: {fileID: 0}
+  masterVolumeParam: MasterVolume
+  musicVolumeParam: MusicVolume
+  sfxVolumeParam: SFXVolume
+  lowQualityLevel: 0
+  mediumQualityLevel: 1
+  highQualityLevel: 2
+  windowedResolution: {x: 1600, y: 900}
+  screenFilter: {fileID: 0}
 --- !u!1 &1439647142959790430
 GameObject:
   m_ObjectHideFlags: 0
