@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76640d124578d41a1b931fe4314e39ba, type: 3}
   m_Name: TheOnKillTarot
   m_EditorClassIdentifier: Assembly-CSharp::OnKillTarotCard
+  cardArt: {fileID: 21300000, guid: b5219cf11b53c474db8b91870c073a9f, type: 3}
   _damageBoostPercent: 0.5
   _boostDuration: 3
   _cooldownDuration: 5
