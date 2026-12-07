@@ -10,7 +10,6 @@ public class ExampleTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Example");
             return "The Example";
         }
     }
@@ -19,7 +18,6 @@ public class ExampleTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("A new beginning. Affects the game objects it is applied to.");
             return "A new beginning. Affects the game objects it is applied to.";
         }
     }
