@@ -96,6 +96,11 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        if (stathandler == null)
+        {
+            stathandler = GetComponent<StatHandler>();
+        }
+
         if (rb == null)
         {
             Debug.LogError("No Rigidbody found, disabling ThirdPersonController.");
