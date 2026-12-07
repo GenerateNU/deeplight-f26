@@ -11,6 +11,7 @@ using UnityEngine.UI;
 public class ThirdPersonController : MonoBehaviour
 {
     [Header("Stats")]
+    [SerializeField] private StatHandler stathandler;
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpHeight = 6.2f;
     [SerializeField] private float jumpCooldown = .1f;
@@ -95,6 +96,11 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        if (stathandler == null)
+        {
+            stathandler = GetComponent<StatHandler>();
+        }
+
         if (rb == null)
         {
             Debug.LogError("No Rigidbody found, disabling ThirdPersonController.");
@@ -264,7 +270,8 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Move()
     {
-        float targetSpeed = moveSpeed * move.magnitude;
+        float speedMultiplier = stathandler != null ? stathandler.GetStat(Stat.MovementSpeed) : 1f;
+        float targetSpeed = moveSpeed * move.magnitude * speedMultiplier;
 
         playerAnimator.speed = animatorSpeed;
 
