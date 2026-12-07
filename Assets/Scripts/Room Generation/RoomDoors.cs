@@ -11,6 +11,7 @@ public class RoomDoors : MonoBehaviour
     private RoomSpawner spawner;
     private List<Direction> connectedDirections = new List<Direction>();
     private Door[] doors = new Door[0];
+    private bool isCleared;
 
     /// <summary>
     /// Remembers which sides lead somewhere, finds this room's doors, and subscribes to the room's
@@ -77,6 +78,7 @@ public class RoomDoors : MonoBehaviour
     /// </summary>
     private void HandleRoomCleared()
     {
+        isCleared = true;
         foreach (Door door in doors)
         {
             if (connectedDirections.Contains(door.GetSide()))
@@ -96,4 +98,23 @@ public class RoomDoors : MonoBehaviour
             spawner.OnRoomCleared -= HandleRoomCleared;
         }
     }
+
+    /// <summary>
+    /// Locks every door in this room, unless the room is already cleared
+    /// </summary>
+    public void LockAll()
+    {
+        if (isCleared)
+        {
+            return;
+        }
+
+        foreach (Door door in doors)
+        {
+            door.Lock();
+        }
+    }
+
+    
+
 }
