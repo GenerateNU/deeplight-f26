@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Listens for its room being cleared and unlocks the doors that lead to another room. Doors on
+/// sides with no neighbor stay locked. Goes on the root of a room prefab. FloorBuilder sets this
+/// up with Init before the room spawns its enemies
+/// </summary>
+public class RoomDoors : MonoBehaviour
+{
+    private RoomSpawner spawner;
+    private List<Direction> connectedDirections = new List<Direction>();
+    private Door[] doors = new Door[0];
+    private bool isCleared;
+
+    /// <summary>
+    /// Remembers which sides lead somewhere, finds this room's doors, and subscribes to the room's
+    /// cleared event. Must be called before spawner.Spawn(), because a room with no enemies is
+    /// cleared during Spawn and the event would be missed
+    /// </summary>
+    /// <param name="roomSpawner">The spawner for this room</param>
+    /// <param name="connected">The sides of this room that have a neighboring room</param>
+    public void Init(RoomSpawner roomSpawner, List<Direction> connected)
+    {
+        if (roomSpawner == null)
+        {
+            Debug.LogWarning($"{name}: RoomDoors was given no RoomSpawner.", this);
+            return;
+        }
+
+        // Stop listening to an old spawner if Init is called again
+        if (spawner != null)
+        {
+            spawner.OnRoomCleared -= HandleRoomCleared;
+        }
+
+        spawner = roomSpawner;
+        connectedDirections = connected;
+        doors = GetComponentsInChildren<Door>(true);
+
+        spawner.OnRoomCleared += HandleRoomCleared;
+    }
+
+    /// <summary>
+    /// Gets every door in this room
+    /// </summary>
+    /// <returns>
+    /// (Door[]) the doors found by Init, or an empty array before Init runs
+    /// </returns>
+    public Door[] GetDoors()
+    {
+        return doors;
+    }
+
+    /// <summary>
+    /// Finds the door in this room that faces a side
+    /// </summary>
+    /// <param name="side">The side to look for</param>
+    /// <returns>
+    /// (Door) the first door facing that side, or null if this room has none
+    /// </returns>
+    public Door GetDoor(Direction side)
+    {
+        foreach (Door door in doors)
+        {
+            if (door.GetSide() == side)
+            {
+                return door;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Runs when every enemy in the room is dead. Unlocks each door that faces a connected side.
+    /// Each door also unlocks its partner in the neighboring room
+    /// </summary>
+    private void HandleRoomCleared()
+    {
+        isCleared = true;
+        foreach (Door door in doors)
+        {
+            if (connectedDirections.Contains(door.GetSide()))
+            {
+                door.Unlock();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Stops listening to the spawner when this room is destroyed
+    /// </summary>
+    void OnDestroy()
+    {
+        if (spawner != null)
+        {
+            spawner.OnRoomCleared -= HandleRoomCleared;
+        }
+    }
+
+    /// <summary>
+    /// Locks every door in this room, unless the room is already cleared
+    /// </summary>
+    public void LockAll()
+    {
+        if (isCleared)
+        {
+            return;
+        }
+
+        foreach (Door door in doors)
+        {
+            door.Lock();
+        }
+    }
+}
