@@ -6785,7 +6785,6 @@ MonoBehaviour:
   firePoint: {fileID: 0}
   maxAimDistance: 100
   playerAnimator: {fileID: 2136781744}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!1 &519536554
 GameObject:
   m_ObjectHideFlags: 0

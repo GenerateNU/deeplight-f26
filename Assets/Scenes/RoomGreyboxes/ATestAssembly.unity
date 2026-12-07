@@ -26246,7 +26246,6 @@ MonoBehaviour:
   aimCamera: {fileID: 780596569}
   spawnDistance: 2
   playerAnimator: {fileID: 2136781744}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!1 &502373674
 GameObject:
   m_ObjectHideFlags: 0
@@ -53307,7 +53306,6 @@ MonoBehaviour:
   aimCamera: {fileID: 58867779}
   spawnDistance: 2
   playerAnimator: {fileID: 491974578}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &951308975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78919,7 +78917,6 @@ MonoBehaviour:
   aimCamera: {fileID: 1078203674}
   spawnDistance: 2
   playerAnimator: {fileID: 1045436506}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &1570345230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82362,7 +82359,6 @@ MonoBehaviour:
   aimCamera: {fileID: 1972309562}
   spawnDistance: 2
   playerAnimator: {fileID: 918548233}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &1674552101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83153,7 +83149,6 @@ MonoBehaviour:
   aimCamera: {fileID: 747592807}
   spawnDistance: 2
   playerAnimator: {fileID: 132250808}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &1685699142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95792,7 +95787,6 @@ MonoBehaviour:
   aimCamera: {fileID: 1593524637}
   spawnDistance: 2
   playerAnimator: {fileID: 948144804}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &2021723136
 MonoBehaviour:
   m_ObjectHideFlags: 0

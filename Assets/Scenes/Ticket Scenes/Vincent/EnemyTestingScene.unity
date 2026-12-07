@@ -1578,7 +1578,6 @@ MonoBehaviour:
   aimCamera: {fileID: 316863677}
   spawnDistance: 2
   playerAnimator: {fileID: 364027264}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &1702274734
 MonoBehaviour:
   m_ObjectHideFlags: 0
