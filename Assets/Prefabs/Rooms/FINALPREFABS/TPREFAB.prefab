@@ -9908,7 +9908,7 @@ MonoBehaviour:
   side: 2
   blocker: {fileID: 8873801157927697653}
   doorRenderer: {fileID: 237904726972294900}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &3009801620592546582
 GameObject:
@@ -11526,7 +11526,7 @@ MonoBehaviour:
   side: 3
   blocker: {fileID: 2977333151558761590}
   doorRenderer: {fileID: 3444110141382047440}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &3660692054533174280
 GameObject:
@@ -11900,7 +11900,7 @@ MonoBehaviour:
   side: 1
   blocker: {fileID: 5467613158997297939}
   doorRenderer: {fileID: 6589050659372946174}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &3712469811378429394
 GameObject:
@@ -20739,7 +20739,7 @@ MonoBehaviour:
   side: 0
   blocker: {fileID: 2891544958517898237}
   doorRenderer: {fileID: 5679842899328320837}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &8935949091051850990
 GameObject:
