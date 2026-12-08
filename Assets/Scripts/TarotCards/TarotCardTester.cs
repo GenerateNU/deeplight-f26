@@ -196,21 +196,6 @@ public class TarotCardTester : MonoBehaviour
             _healOnParryCard.RemoveTarotCard();
         }
 
-        if (_homingProjectilesCard != null)
-        {
-            _homingProjectilesCard.RemoveTarotCard();
-        }
-
-        if (_riposteCard != null)
-        {
-            _riposteCard.RemoveTarotCard();
-        }
-
-        if (_healOnParryCard != null)
-        {
-            _healOnParryCard.RemoveTarotCard();
-        }
-
         if (_explodingProjectilesCard != null)
         {
             _explodingProjectilesCard.RemoveTarotCard();

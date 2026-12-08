@@ -5192,7 +5192,6 @@ MonoBehaviour:
   _reflectedMaterial: {fileID: 0}
   _reflectedMeshResourcePath: 
   _reflectedMaterialResourcePath: 
-  isExplodingProjectile: 0
   homingTurnRate: 120
   lockOnTime: 0.2
   lockOnRange: 20
