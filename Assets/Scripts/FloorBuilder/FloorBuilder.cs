@@ -69,7 +69,7 @@ public class FloorBuilder : MonoBehaviour
         // place every room
         foreach (LayoutNode node in layout.placementOrder)
         {
-            BuildRoom(node);
+            BuildRoom(node, rng);
         }
 
         // link doors that are connected through corridors for locking mechanic
@@ -86,8 +86,13 @@ public class FloorBuilder : MonoBehaviour
     /// own, and sets up its doors. Its contents are spawned later, when the player first enters it
     /// </summary>
     /// <param name="node">The unit to build</param>
-    private void BuildRoom(LayoutNode node)
+    /// <param name="rng">The LevelGen stream, used to give the room its own seed</param>
+    private void BuildRoom(LayoutNode node, RngStream rng)
     {
+        // Drawn before anything can fail, so every room takes exactly one value from the stream
+        // in placement order and the seeds stay the same for a given floor seed
+        int roomSeed = rng.Range(int.MinValue, int.MaxValue);
+
         GameObject prefab = roomPrefabs[node.roomNum];
         GameObject room = Instantiate(prefab, GridToWorld(node.gridPosition), Quaternion.identity, transform);
 
@@ -101,6 +106,7 @@ public class FloorBuilder : MonoBehaviour
         }
 
         spawner.DisableAutoSpawn();
+        spawner.SetSeed(roomSeed);
         roomDoorsListener.Init(spawner, node.GetConnectedDirections());
         roomDoorsByPosition[node.gridPosition] = roomDoorsListener;
         spawnersByPosition[node.gridPosition] = spawner;
