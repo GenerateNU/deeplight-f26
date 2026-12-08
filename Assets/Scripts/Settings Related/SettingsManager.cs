@@ -179,9 +179,6 @@ public class SettingsManager : MonoBehaviour
 
     private void MarkChanged()
     {
-        Debug.Log($"[Settings] vol={working.volume:F2} mouse={working.mouseSensitivity:F1} " +
-              $"hold={working.holdToShoot} quality={working.qualityPreset}");
-
         HasUnsavedChanges = true;
         OnSettingsChanged?.Invoke(working);
     }

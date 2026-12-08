@@ -51,6 +51,12 @@ public class ScreenFilter : MonoBehaviour
 
         IsIdentity = strength01 <= 0.001f && Mathf.Abs(brightness - 1f) <= 0.001f;
 
+        // TODO: The URP Full Screen Pass still runs every frame when IsIdentity is true (an extra
+        // full-screen copy + draw for nothing). Add a [SerializeField] ScriptableRendererFeature
+        // pointing at PC_Renderer's FullScreenPassRendererFeature and call
+        // filterFeature.SetActive(!IsIdentity) here. Caveat: in the editor this writes m_Active
+        // into PC_Renderer.asset during Play mode, so discard that diff before committing.
+
         if (filterMaterial != null)
         {
             filterMaterial.SetMatrix(MatrixId, correction);

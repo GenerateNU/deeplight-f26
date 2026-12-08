@@ -112,6 +112,9 @@ public class ThirdPersonController : MonoBehaviour
             stathandler = GetComponent<StatHandler>();
         }
 
+        if (playerInput == null)
+        { playerInput = GetComponent<PlayerInput>(); }
+
         if (rb == null)
         {
             Debug.LogError("No Rigidbody found, disabling ThirdPersonController.");
@@ -676,7 +679,7 @@ public class ThirdPersonController : MonoBehaviour
         if (value.isPressed)
         {
             if (SettingsMenu.Instance != null && SettingsMenu.Instance.IsOpen)
-            { Debug.Log("Settings menu open"); SettingsMenu.Instance.RequestClose(); }
+            { SettingsMenu.Instance.RequestClose(); }
             else
             { GameManager.Instance.TogglePause(); }
         }
