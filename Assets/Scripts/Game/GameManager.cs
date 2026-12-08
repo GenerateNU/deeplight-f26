@@ -72,6 +72,7 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
+        // Direct SetState on boot: there is nothing to show a loading screen over yet.
         stateManager.SetState(GameState.mainMenu);
     }
 
@@ -96,7 +97,7 @@ public class GameManager : MonoBehaviour
         if (stateManager.GetCurrentState() != GameState.mainMenu)
             return;
         Debug.Log("Starting new run");
-        stateManager.SetState(GameState.loading);
+        stateManager.LoadGameplay();
     }
 
     /// <summary>
@@ -111,11 +112,12 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Called when loading has finished.
+    /// Called when loading has finished. The destination comes from the load request, so going
+    /// back to the menu lands in the menu instead of dropping into play.
     /// </summary>
     public void FinishedLoading()
     {
-        stateManager.SetState(GameState.inPlay);
+        stateManager.SetState(stateManager.StateAfterLoad);
     }
 
     /// <summary>
@@ -201,10 +203,13 @@ public class GameManager : MonoBehaviour
 
     /// <summary>
     /// A method that is called when the player dies/wins the game and goes back to the menu.
+    /// Goes through the loading state so the loading screen covers the scene swap.
     /// </summary>
     public void ReturnToMainMenu()
     {
-        stateManager.SetState(GameState.mainMenu);
+        if (stateManager.GetCurrentState() == GameState.mainMenu)
+            return;
+        stateManager.LoadMainMenu();
     }
 
     /// <summary>
