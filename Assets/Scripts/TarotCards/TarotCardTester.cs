@@ -3,7 +3,8 @@ using UnityEngine;
 /// <summary>
 /// TEMPORARY: test class for tarot cards.
 /// Drag in only the card(s) you want to test; empty slots are skipped.
-/// K = simulate an enemy kill (On Kill), L = log current stats.
+/// K = simulate an enemy kill (On Kill), L = log current stats,
+/// H = player takes 5 damage, J = player heals 5 (Berserk).
 /// </summary>
 public class TarotCardTester : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private OnKillTarotCard _onKillCard;
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
+    [SerializeField] private TheBerserk _berserkCard;
     [SerializeField] private LifestealShotTarotCard _lifestealShotTarotCard;
     [SerializeField] private HealOnDashTarotCard _healOnDashTarotCard;
     [SerializeField] private LastResortDefenceTarotCard _lastResortDefenceTarotCard;
@@ -20,10 +22,12 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private GameObject _player;
 
     private TarotContext _context;
+    private HealthComponent _playerHealth;
 
     void Start()
     {
         _context = new TarotContext { Player = _player, StatsHandler = _statHandler };
+        _playerHealth = _player.GetComponent<HealthComponent>();
 
         if (_onKillCard != null)
         {
@@ -43,86 +47,102 @@ public class TarotCardTester : MonoBehaviour
             Debug.Log("Applied " + _decoyDashCard.CardName);
         }
 
-        if (_lifestealShotTarotCard != null)
+        if (_berserkCard != null)
         {
-            _lifestealShotTarotCard.ApplyTarotCard(_context);
-            Debug.Log("Applied " + _lifestealShotTarotCard.CardName);
+            _berserkCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _berserkCard.CardName);
+            if (_lifestealShotTarotCard != null)
+            {
+                _lifestealShotTarotCard.ApplyTarotCard(_context);
+                Debug.Log("Applied " + _lifestealShotTarotCard.CardName);
+            }
+
+            if (_healOnDashTarotCard != null)
+            {
+                _healOnDashTarotCard.ApplyTarotCard(_context);
+                Debug.Log("Applied " + _healOnDashTarotCard.CardName);
+            }
+
+            if (_lastResortDefenceTarotCard != null)
+            {
+                _lastResortDefenceTarotCard.ApplyTarotCard(_context);
+                Debug.Log("Applied " + _lastResortDefenceTarotCard.CardName);
+            }
         }
 
-        if (_healOnDashTarotCard != null)
+        void Update()
         {
-            _healOnDashTarotCard.ApplyTarotCard(_context);
-            Debug.Log("Applied " + _healOnDashTarotCard.CardName);
+            if (Input.GetKeyDown(KeyCode.K))
+            {
+                if (_onKillCard != null)
+                {
+                    _onKillCard.HandleEnemyKilled();
+                    Debug.Log("Simulated kill");
+                }
+                else
+                {
+                    Debug.Log("No On Kill card assigned, K does nothing.");
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
+                          $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s");
+
+                Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
+                          $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s " +
+                          $"PlayerHealth = {_player.GetComponent<HealthComponent>().GetCurrentHealth()}");
+            }
+
+            // Berserk testing: H = take 5 damage, J = heal 5 (must go through HealthComponent so the event fires)
+            if (_playerHealth != null)
+            {
+                if (Input.GetKeyDown(KeyCode.H))
+                { _playerHealth.Damage(5); }
+                if (Input.GetKeyDown(KeyCode.J))
+                { _playerHealth.Heal(5); }
+            }
+
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                Debug.Log("Player Dashed. Decoy should spawn.");
+            }
         }
 
-        if (_lastResortDefenceTarotCard != null)
-        {
-            _lastResortDefenceTarotCard.ApplyTarotCard(_context);
-            Debug.Log("Applied " + _lastResortDefenceTarotCard.CardName);
-        }
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.K))
+        void OnDestroy()
         {
             if (_onKillCard != null)
             {
-                _onKillCard.HandleEnemyKilled();
-                Debug.Log("Simulated kill");
+                _onKillCard.RemoveTarotCard();
             }
-            else
+
+            if (_pierceCard != null)
             {
-                Debug.Log("No On Kill card assigned, K does nothing.");
+                _pierceCard.RemoveTarotCard();
+            }
+
+            if (_decoyDashCard != null)
+            {
+                _decoyDashCard.RemoveTarotCard();
+            }
+
+            if (_berserkCard != null)
+            {
+                _berserkCard.RemoveTarotCard();
+                if (_lifestealShotTarotCard != null)
+                {
+                    _lifestealShotTarotCard.RemoveTarotCard();
+                }
+
+                if (_healOnDashTarotCard != null)
+                {
+                    _healOnDashTarotCard.RemoveTarotCard();
+                }
+
+                if (_lastResortDefenceTarotCard != null)
+                {
+                    _lastResortDefenceTarotCard.RemoveTarotCard();
+                }
             }
         }
-
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
-                      $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s");
-
-            Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
-                      $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s " +
-                      $"PlayerHealth = {_player.GetComponent<HealthComponent>().GetCurrentHealth()}");
-        }
-
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            Debug.Log("Player Dashed. Decoy should spawn.");
-        }
-    }
-
-    void OnDestroy()
-    {
-        if (_onKillCard != null)
-        {
-            _onKillCard.RemoveTarotCard();
-        }
-
-        if (_pierceCard != null)
-        {
-            _pierceCard.RemoveTarotCard();
-        }
-
-        if (_decoyDashCard != null)
-        {
-            _decoyDashCard.RemoveTarotCard();
-        }
-
-        if (_lifestealShotTarotCard != null)
-        {
-            _lifestealShotTarotCard.RemoveTarotCard();
-        }
-
-        if (_healOnDashTarotCard != null)
-        {
-            _healOnDashTarotCard.RemoveTarotCard();
-        }
-
-        if (_lastResortDefenceTarotCard != null)
-        {
-            _lastResortDefenceTarotCard.RemoveTarotCard();
-        }
-    }
-}
