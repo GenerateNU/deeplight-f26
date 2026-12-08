@@ -17,12 +17,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/PlaceholderGameplayScene.unity
     guid: 76c0a74f86810224ba68d480b60bf2ac
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/PlaceholderTutorialScene.unity
     guid: 33adc0046a0613646b9ba44f3141526a
   - enabled: 0
     path: Assets/Scenes/ALLHANDS/ALLHANDS.unity
-    guid: b50eb725fb16873458bcc5bc4808252d
+    guid: 40ecc3aa007ddc183aea939260b573ec
   - enabled: 0
     path: Assets/Scenes/Ticket Scenes/Dreshta/ProcGenTest.unity
     guid: 4cb9ea26548592944bb2dfae12a7ffe8

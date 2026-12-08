@@ -14853,6 +14853,7 @@ MonoBehaviour:
   rb: {fileID: 1282925315}
   animatorSpeed: 1
   playerAnimator: {fileID: 1406359261}
+  parryIcon: {fileID: 0}
   dashPower: 20
   dashUpwardPower: 0
   dashDuration: 0.3
@@ -14867,7 +14868,6 @@ MonoBehaviour:
   cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   readyColor: {r: 0, g: 1, b: 1, a: 1}
   dashAudio: {fileID: 0}
-  walkAudio: {fileID: 0}
   jumpAudio: {fileID: 0}
   parryAudio: {fileID: 0}
   mouseSensitivity: 2
@@ -27715,13 +27715,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 441912302517384413, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_fontColor.a
+      value: 0.77254903
+      objectReference: {fileID: 0}
+    - target: {fileID: 441912302517384413, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 3305111552
+      objectReference: {fileID: 0}
     - target: {fileID: 1014657617162424093, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_fontSize
-      value: 26.75
+      value: 26.95
       objectReference: {fileID: 0}
     - target: {fileID: 1370448501226346957, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Name
       value: MenuCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 3397747116968861569, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3397747116968861569, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0.38679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 3397747116968861569, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0.38679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 3397747116968861569, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 0.38679248
       objectReference: {fileID: 0}
     - target: {fileID: 5768952272614253331, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Pivot.x
