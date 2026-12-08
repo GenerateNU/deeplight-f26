@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4208661136488005652}
   - component: {fileID: 8982587630299909042}
   - component: {fileID: 6382459302191033165}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: pSphere1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 5027149762892690203}
   - component: {fileID: 2470413018377181347}
   - component: {fileID: 5606479289176618300}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sniper Enemy Lv3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -319,7 +319,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7275578978796616657}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -352,7 +352,7 @@ GameObject:
   - component: {fileID: 4309727634609052022}
   - component: {fileID: 7559975643730402539}
   - component: {fileID: 7023757648686941742}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: pSphere1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -442,7 +442,7 @@ GameObject:
   - component: {fileID: 912513262532949855}
   - component: {fileID: 6090766980477673574}
   - component: {fileID: 3083099361206728065}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Helmet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -531,7 +531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6373611610734503382}
   - component: {fileID: 5627431806631220548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Head
   m_TagString: EnemyHead
   m_Icon: {fileID: 0}

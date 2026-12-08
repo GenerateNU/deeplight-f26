@@ -16,6 +16,7 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private LifestealShotTarotCard _lifestealShotTarotCard;
     [SerializeField] private HealOnDashTarotCard _healOnDashTarotCard;
     [SerializeField] private LastResortDefenceTarotCard _lastResortDefenceTarotCard;
+    [SerializeField] private HomingProjectilesTarotCard _homingProjectilesCard;
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
@@ -51,23 +52,30 @@ public class TarotCardTester : MonoBehaviour
         {
             _berserkCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _berserkCard.CardName);
-            if (_lifestealShotTarotCard != null)
-            {
-                _lifestealShotTarotCard.ApplyTarotCard(_context);
-                Debug.Log("Applied " + _lifestealShotTarotCard.CardName);
-            }
+        }
 
-            if (_healOnDashTarotCard != null)
-            {
-                _healOnDashTarotCard.ApplyTarotCard(_context);
-                Debug.Log("Applied " + _healOnDashTarotCard.CardName);
-            }
+        if (_lifestealShotTarotCard != null)
+        {
+            _lifestealShotTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _lifestealShotTarotCard.CardName);
+        }
 
-            if (_lastResortDefenceTarotCard != null)
-            {
-                _lastResortDefenceTarotCard.ApplyTarotCard(_context);
-                Debug.Log("Applied " + _lastResortDefenceTarotCard.CardName);
-            }
+        if (_healOnDashTarotCard != null)
+        {
+            _healOnDashTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _healOnDashTarotCard.CardName);
+        }
+
+        if (_lastResortDefenceTarotCard != null)
+        {
+            _lastResortDefenceTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _lastResortDefenceTarotCard.CardName);
+        }
+
+        if (_homingProjectilesCard != null)
+        {
+            _homingProjectilesCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _homingProjectilesCard.CardName);
         }
     }
 
