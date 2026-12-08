@@ -13,6 +13,9 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
     [SerializeField] private TheBerserk _berserkCard;
+    [SerializeField] private LifestealShotTarotCard _lifestealShotTarotCard;
+    [SerializeField] private HealOnDashTarotCard _healOnDashTarotCard;
+    [SerializeField] private LastResortDefenceTarotCard _lastResortDefenceTarotCard;
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
@@ -48,6 +51,22 @@ public class TarotCardTester : MonoBehaviour
         {
             _berserkCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _berserkCard.CardName);
+        if (_lifestealShotTarotCard != null)
+        {
+            _lifestealShotTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _lifestealShotTarotCard.CardName);
+        }
+
+        if (_healOnDashTarotCard != null)
+        {
+            _healOnDashTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _healOnDashTarotCard.CardName);
+        }
+
+        if (_lastResortDefenceTarotCard != null)
+        {
+            _lastResortDefenceTarotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _lastResortDefenceTarotCard.CardName);
         }
     }
 
@@ -70,6 +89,10 @@ public class TarotCardTester : MonoBehaviour
         {
             Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
                       $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s");
+
+            Debug.Log($"AttackDamage = {_statHandler.GetStat(Stat.AttackDamage)}, " +
+                      $"ProjectilePierce = {_statHandler.GetStat(Stat.ProjectilePierce)} at {Time.time:F1}s " +
+                      $"PlayerHealth = {_player.GetComponent<HealthComponent>().GetCurrentHealth()}");
         }
 
         // Berserk testing: H = take 5 damage, J = heal 5 (must go through HealthComponent so the event fires)
@@ -105,6 +128,19 @@ public class TarotCardTester : MonoBehaviour
         if (_berserkCard != null)
         {
             _berserkCard.RemoveTarotCard();
+        if (_lifestealShotTarotCard != null)
+        {
+            _lifestealShotTarotCard.RemoveTarotCard();
+        }
+
+        if (_healOnDashTarotCard != null)
+        {
+            _healOnDashTarotCard.RemoveTarotCard();
+        }
+
+        if (_lastResortDefenceTarotCard != null)
+        {
+            _lastResortDefenceTarotCard.RemoveTarotCard();
         }
     }
 }

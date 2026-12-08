@@ -9,7 +9,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: LatticeWall
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
-  m_Parent: {fileID: 2100000, guid: d92b7ec9986bd464a9ef33fd75e49fe2, type: 2}
+  m_Parent: {fileID: 2100000, guid: 5314774f4cda9c145b3e4666022fe65f, type: 2}
   m_ModifiedSerializedProperties: 16
   m_ValidKeywords:
   - _NORMALMAP

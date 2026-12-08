@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     public static event Action<bool> OnRunEnded;
     public static event Action OnEnemyKilled;
+    public static event Action OnRoomEntered;
 
     // May need to adjust this for pausing on window close / alt-tab
     private GameState stateBeforePause;
@@ -125,6 +126,7 @@ public class GameManager : MonoBehaviour
     {
         currentRoom = from;
         nextRoom = to;
+        OnRoomEntered?.Invoke();
     }
 
     /// <summary>

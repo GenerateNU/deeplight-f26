@@ -16,6 +16,7 @@ public enum Stat
     DashCooldown,
     DashInvincibilityTime,
     HeadshotMultiplier
+    DamageTaken
 }
 
 /// <summary>
