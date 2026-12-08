@@ -152,14 +152,12 @@ public abstract class EnemyBase : MonoBehaviour
             _desiredTarget = playerLocation;
         }
 
+        // Swap only the target. SetContext would also reset BaseDirection, which makes
+        // fixed/rotating patterns snap mid-attack; the pattern's own tick re-aims at the new target.
         if (attackRuntime.Target != _desiredTarget)
         {
-            attackRuntime.SetContext(transform, firePoint, _desiredTarget);
-
-            if (_desiredTarget != null)
-            {
-                attackRuntime.AimDirection = AttackPatternRuntime.Flatten(_desiredTarget.position - attackRuntime.SpawnPosition);
-            }
+            attackRuntime.Target = _desiredTarget;
+            attackRuntime.ResetTargetTracking();
         }
 
         if (playerLocation == null)

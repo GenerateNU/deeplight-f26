@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// The Lifesteal Shot Tarot Card which is under the Attack category.
-/// When equipped, this Tarot Card does the following behavior: 
+/// When equipped, this Tarot Card does the following behavior:
 /// - Every third projectile that hits an enemy restores 5 HP.
 /// - Cooldown for 5 seconds.
 /// The goal of this tarot card is to heal the player on every 3rd projectile that hits an enemy.
@@ -25,7 +25,6 @@ public class LifestealShotTarotCard : TarotCard
         {
             Debug.Log("For every third projectile that hits an enemy, the player restores 5 HP with a cooldown for 5 seconds.");
             return "For every third projectile that hits an enemy, the player restores 5 HP with a cooldown for 5 seconds.";
-
         }
     }
 
@@ -47,7 +46,7 @@ public class LifestealShotTarotCard : TarotCard
     private float _cooldownEndTime;
 
     /// <summary>
-    /// To apply tarot card, subscribes to the OnPlayerProjectileHitEnemy event and get's the players HealthComponent.
+    /// To apply tarot card, subscribes to the OnPlayerProjectileHitEnemy event and gets the players HealthComponent.
     /// It takes in TarotContext which holds objects needed for each tarot card to apply their changes.
     /// </summary>
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
@@ -79,7 +78,7 @@ public class LifestealShotTarotCard : TarotCard
     }
 
     /// <summary>
-    /// A method that gets called after this class subscribed to BaseProjectileBehavior's HandlePlayerProjectileHitEnemy event. 
+    /// A method that gets called after this class subscribed to BaseProjectileBehavior's HandlePlayerProjectileHitEnemy event.
     /// Adds health to the player for every 3 projectiles.
     /// </summary>
     private void HandlePlayerProjectileHitEnemy()

@@ -49,19 +49,8 @@ public class ShootProjectile : MonoBehaviour
                 rb.AddForce(transform.forward * projectileSpeed, ForceMode.VelocityChange);
             }
 
-            // setting the base attributes of the projectile on the object itself so that information can be used and tampered with
-            // after the projectile is spawned, if necessary
-            if (projectile.TryGetComponent<ProjectileBehavior>(out ProjectileBehavior pb))
-            {
-                if (this.gameObject.CompareTag("Player"))
-                {
-                    pb.SetType("playerProjectile");
-                }
-                else if (this.gameObject.CompareTag("Enemy"))
-                {
-                    pb.SetType("enemyProjectile");
-                }
-            }
+            // Projectile type (player vs. enemy) is now set on the prefab's BaseProjectileBehavior,
+            // so no per-shot setup is needed here.
         }
 
     }

@@ -51,10 +51,16 @@ public class StateManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        LoadSceneSingle(mainMenuSceneName);
+
+        // Skip the reload when MainMenu is already open (on boot). Reloading it would spawn a
+        // second Game Manager from the scene, which briefly duplicates its EventSystem.
+        if (SceneManager.GetActiveScene().name != mainMenuSceneName)
+        {
+            LoadSceneSingle(mainMenuSceneName);
+        }
     }
 
-    /// <summary>   
+    /// <summary>
     /// Sets the game to the pause state.
     /// </summary>
     private void PauseState()
@@ -67,11 +73,15 @@ public class StateManager : MonoBehaviour
     /// <summary>
     /// Sets the game to the tutorial state.
     /// </summary>
-    private void TutorialState()
+    private void TutorialState(bool resuming)
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        LoadSceneSingle(tutorialSceneName);
+
+        if (!resuming)
+        {
+            LoadSceneSingle(tutorialSceneName);
+        }
     }
 
     /// <summary>
@@ -142,12 +152,14 @@ public class StateManager : MonoBehaviour
     /// </summary>
     private void RestartState()
     {
+        if (state == GameState.loading)
+            return;
         OnRunReset?.Invoke();
         SetState(GameState.loading);
     }
 
     /// <summary>
-    /// Gets the current state of the game.     
+    /// Gets the current state of the game.
     /// </summary>
     public GameState GetCurrentState()
     {
@@ -178,6 +190,7 @@ public class StateManager : MonoBehaviour
         }
 
         hasEnteredAState = true;
+        GameState from = state;
         state = newState;
 
         // Add HandleStateChange(state) funtions to scripts that need reduced functionality in specific cases and
@@ -202,7 +215,7 @@ public class StateManager : MonoBehaviour
                 PauseState();
                 break;
             case GameState.tutorial:
-                TutorialState();
+                TutorialState(from == GameState.pause);
                 break;
             case GameState.loading:
                 LoadingState();

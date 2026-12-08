@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
 
     public StateManager stateManager;
 
+    public PauseMenu pauseMenu;
+
     [SerializeField] private GameObject currentRoom;
     [SerializeField] private GameObject nextRoom;
 
@@ -20,6 +22,7 @@ public class GameManager : MonoBehaviour
     public static event Action OnEnemyKilled;
     public static event Action OnRoomEntered;
 
+    // May need to adjust this for pausing on window close / alt-tab
     private GameState stateBeforePause;
 
     private void Awake()
@@ -36,6 +39,11 @@ public class GameManager : MonoBehaviour
         { stateManager = GetComponent<StateManager>(); }
         if (stateManager == null)
         { Debug.LogError("[GameManager] StateManager must be on the same GameObject.", this); }
+
+        if (pauseMenu == null)
+        { pauseMenu = GetComponentInChildren<PauseMenu>(true); }
+        if (pauseMenu == null)
+        { Debug.LogError("[GameManager] PauseMenu must be on a child object of the GameManager.", this); }
     }
 
     private void OnEnable()
@@ -53,6 +61,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        if (Instance != this)
+        {
+            return;
+        }
         stateManager.SetState(GameState.mainMenu);
     }
 
@@ -61,6 +73,11 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void Update()
     {
+        if (Instance != this)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             TogglePause();
@@ -74,6 +91,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void StartRun()
     {
+        if (stateManager.GetCurrentState() != GameState.mainMenu)
+            return;
         Debug.Log("Starting new run");
         stateManager.SetState(GameState.loading);
     }
@@ -83,6 +102,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void StartTutorial()
     {
+        if (stateManager.GetCurrentState() != GameState.mainMenu)
+            return;
         Debug.Log("Starting tutorial");
         stateManager.SetState(GameState.tutorial);
     }
@@ -114,8 +135,17 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void PlayerDied()
     {
-        OnRunEnded?.Invoke(false);
+        GameState s = stateManager.GetCurrentState();
+        if (s != GameState.inPlay && s != GameState.tutorial)
+        {
+            return;
+        }
+        bool countsTowardMeta = s == GameState.inPlay;
         stateManager.SetState(GameState.death);
+        if (countsTowardMeta)
+        {
+            OnRunEnded?.Invoke(false);
+        }
     }
 
     /// <summary>
@@ -124,8 +154,12 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void PlayerWonGame()
     {
-        OnRunEnded?.Invoke(true);
+        if (stateManager.GetCurrentState() != GameState.inPlay)
+        {
+            return;
+        }
         stateManager.SetState(GameState.win);
+        OnRunEnded?.Invoke(true);
     }
 
     /// <summary>
@@ -144,11 +178,18 @@ public class GameManager : MonoBehaviour
         stateManager.SetState(GameState.restart);
     }
 
+    // TODO: Nothing calls this method yet, so OnEnemyKilled never fires. Until it does, the On Kill
+    // tarot card and MetaProgression's kill tracking won't work. Fix: have enemy death call
+    // GameManager.Instance?.EnemyKilled() (e.g. subscribe to HealthComponent.OnDeath in EnemyBase).
     /// <summary>
     /// A method that is called when an enemy dies.
     /// </summary>
     public void EnemyKilled()
     {
+        if (stateManager.GetCurrentState() != GameState.inPlay)
+        {
+            return;
+        }
         OnEnemyKilled?.Invoke();
     }
 
@@ -180,5 +221,5 @@ public class GameManager : MonoBehaviour
         OnRunEnded = null;
         OnEnemyKilled = null;
     }
-#endif  
+#endif
 }

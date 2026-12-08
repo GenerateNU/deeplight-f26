@@ -46,7 +46,6 @@ public class OnKillTarotCard : TarotCard
     private bool _buffActive;
     private float _cooldownEndTime;
     private Coroutine _damageBoostRoutine; // tracked so we can stop the coroutine when removing the tarot card.
-    private bool _isSubscribed;
 
     /// <summary>
     /// To apply tarot card, subscribes to the OnEnemyKilled event and sets needed variables.
@@ -59,11 +58,11 @@ public class OnKillTarotCard : TarotCard
         _buffActive = false;
         _cooldownEndTime = 0f;
 
-        if (!_isSubscribed)
-        {
-            GameManager.OnEnemyKilled += HandleEnemyKilled; // add tarot card as listener for this method
-            _isSubscribed = true;
-        }
+        // Unsubscribe first so applying twice never double-subscribes. No "is subscribed" flag:
+        // with domain reload disabled, a flag on this ScriptableObject survives between play
+        // sessions while GameManager.ResetStatics() clears the event, so the card would go dead.
+        GameManager.OnEnemyKilled -= HandleEnemyKilled;
+        GameManager.OnEnemyKilled += HandleEnemyKilled;
     }
 
     /// <summary>
@@ -71,14 +70,11 @@ public class OnKillTarotCard : TarotCard
     /// </summary>
     public override void RemoveTarotCard()
     {
+        GameManager.OnEnemyKilled -= HandleEnemyKilled;
+
         if (_context == null)
         { return; }
 
-        if (_isSubscribed)
-        {
-            GameManager.OnEnemyKilled -= HandleEnemyKilled;
-            _isSubscribed = false;
-        }
         _context.StatsHandler.RemoveModifier(this);
         _buffActive = false;
 
