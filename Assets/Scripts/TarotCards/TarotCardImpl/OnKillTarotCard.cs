@@ -14,7 +14,6 @@ public class OnKillTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The On Kill");
             return "The On Kill";
         }
     }
@@ -23,7 +22,6 @@ public class OnKillTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player gets a kill, they gain a 1.5x damage boost for 3 seconds with a 5 second cooldown.");
             return "When the player gets a kill, they gain a 1.5x damage boost for 3 seconds with a 5 second cooldown.";
 
         }
