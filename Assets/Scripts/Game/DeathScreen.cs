@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,12 +8,19 @@ using UnityEngine.InputSystem;
 public class DeathScreen : MonoBehaviour
 {
     [SerializeField] private Canvas deathScreenCanvas;
-
-    [Tooltip("Child object holding the actual menu (buttons, dimmer, etc). Toggled on pause.")]
     [SerializeField] private GameObject deathScreenPanel;
+
+    [Tooltip("CanvasGroup on the panel, used to fade it in. Leave empty for no fade.")]
+    [SerializeField] private CanvasGroup deathScreenGroup;
+
+    [Tooltip("Seconds the panel takes to fade in. Uses unscaled time because the game is frozen on death.")]
+    [SerializeField] private float fadeInDuration = 0.75f;
 
     [Tooltip("The Restart action from InputSystem_Actions (keyboard + gamepad).")]
     [SerializeField] private InputActionReference restartAction;
+
+    private Coroutine fadeRoutine;
+    private bool fadeFinished;
 
     private void Awake()
     {
@@ -45,6 +53,8 @@ public class DeathScreen : MonoBehaviour
     {
         StateManager.OnStateChanged -= HandleStateChanged;
 
+        StopFade();
+
         if (restartAction != null)
         { restartAction.action.Disable(); }
     }
@@ -53,6 +63,10 @@ public class DeathScreen : MonoBehaviour
     {
         if (StateManager.Instance == null
             || StateManager.Instance.GetCurrentState() != GameState.death)
+        { return; }
+
+        // Ignore restart until the panel has fully faded in, so a mashed key can't skip it.
+        if (!fadeFinished)
         { return; }
 
         if (restartAction != null && restartAction.action.WasPressedThisFrame())
@@ -66,8 +80,54 @@ public class DeathScreen : MonoBehaviour
 
     private void SetVisible(bool visible)
     {
+        StopFade();
+
         if (deathScreenPanel != null)
         { deathScreenPanel.SetActive(visible); }
+
+        if (deathScreenGroup != null)
+        { deathScreenGroup.alpha = 0f; }
+
+        if (!visible)
+        { return; }
+
+        if (deathScreenGroup == null || fadeInDuration <= 0f)
+        {
+            if (deathScreenGroup != null)
+            { deathScreenGroup.alpha = 1f; }
+            fadeFinished = true;
+            return;
+        }
+
+        fadeRoutine = StartCoroutine(FadeIn());
+    }
+
+    private void StopFade()
+    {
+        if (fadeRoutine != null)
+        {
+            StopCoroutine(fadeRoutine);
+            fadeRoutine = null;
+        }
+        fadeFinished = false;
+    }
+
+    /// <summary>
+    /// Fades the panel from transparent to opaque. Unscaled time, since timeScale is 0 on death.
+    /// </summary>
+    private IEnumerator FadeIn()
+    {
+        float elapsed = 0f;
+        while (elapsed < fadeInDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            deathScreenGroup.alpha = Mathf.Clamp01(elapsed / fadeInDuration);
+            yield return null;
+        }
+
+        deathScreenGroup.alpha = 1f;
+        fadeRoutine = null;
+        fadeFinished = true;
     }
 
   // ---------------------------------------- Restart ------------------------------------------ //

@@ -117,7 +117,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathScreen
   deathScreenCanvas: {fileID: 6931633295484767250}
-  deathScreenPanel: {fileID: 0}
+  deathScreenPanel: {fileID: 4020612851941339432}
+  deathScreenGroup: {fileID: 8010147807138065461}
+  fadeInDuration: 0.75
   restartAction: {fileID: 6933077405425448163, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &4020612851941339432
 GameObject:
@@ -130,6 +132,7 @@ GameObject:
   - component: {fileID: 6643233940116971348}
   - component: {fileID: 8058702162316931592}
   - component: {fileID: 2838270496010675069}
+  - component: {fileID: 8010147807138065461}
   m_Layer: 5
   m_Name: DeathPanel
   m_TagString: Untagged
@@ -194,3 +197,15 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &8010147807138065461
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4020612851941339432}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
