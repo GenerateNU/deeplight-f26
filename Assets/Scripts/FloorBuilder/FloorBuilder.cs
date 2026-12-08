@@ -4,8 +4,9 @@ using UnityEngine;
 
 /// <summary>
 /// Builds the floor in the scene from a generated layout: places one room prefab per unit, links
-/// the doors between neighboring rooms, bakes a NavMesh over the placed rooms, then has each room
-/// spawn its contents in placement order. Corridors are not built yet
+/// the doors between neighboring rooms, and bakes a NavMesh over the placed rooms. Rooms do not
+/// spawn their contents here: each room spawns when the player first enters it. Corridors are
+/// not built yet
 /// </summary>
 public class FloorBuilder : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class FloorBuilder : MonoBehaviour
     [SerializeField] private NavMeshSurface navMeshSurface;
 
     private FloorLayout layout;
-    private List<RoomSpawner> spawners = new List<RoomSpawner>();
+    private Dictionary<Vector2Int, RoomSpawner> spawnersByPosition = new Dictionary<Vector2Int, RoomSpawner>();
     private Dictionary<Vector2Int, RoomDoors> roomDoorsByPosition = new Dictionary<Vector2Int, RoomDoors>();
 
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
@@ -41,10 +42,9 @@ public class FloorBuilder : MonoBehaviour
 
     /// <summary>
     /// Generates a layout from the LevelGen stream, places a room for every unit, links the doors
-    /// between neighbors, bakes the NavMesh, then spawns each room's contents. Spawning waits for
-    /// the bake because enemies use NavMeshAgents, which need a NavMesh under them when they are
-    /// created. Rooms are visited in placement order so they draw from the shared stream in the
-    /// same order every run.
+    /// between neighbors, and bakes the NavMesh. Room contents are not spawned here; each room
+    /// spawns when the player first enters it, which is always after this bake, so enemies'
+    /// NavMeshAgents have a NavMesh under them when they are created.
     /// </summary>
     public void Build()
     {
@@ -60,7 +60,7 @@ public class FloorBuilder : MonoBehaviour
             return;
         }
 
-        spawners.Clear();
+        spawnersByPosition.Clear();
         roomDoorsByPosition.Clear();
 
         RngStream rng = rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
@@ -79,17 +79,11 @@ public class FloorBuilder : MonoBehaviour
         }
 
         BakeNavMesh();
-
-        // spawn spawners last
-        foreach (RoomSpawner spawner in spawners)
-        {
-            spawner.Spawn();
-        }
     }
 
     /// <summary>
     /// Places the room prefab for one unit at its world position, stops it from spawning on its
-    /// own, and sets up its doors. Its contents are spawned later, after the NavMesh is baked
+    /// own, and sets up its doors. Its contents are spawned later, when the player first enters it
     /// </summary>
     /// <param name="node">The unit to build</param>
     private void BuildRoom(LayoutNode node)
@@ -109,20 +103,32 @@ public class FloorBuilder : MonoBehaviour
         spawner.DisableAutoSpawn();
         roomDoorsListener.Init(spawner, node.GetConnectedDirections());
         roomDoorsByPosition[node.gridPosition] = roomDoorsListener;
-        spawners.Add(spawner);
+        spawnersByPosition[node.gridPosition] = spawner;
     }
 
     /// <summary>
-    /// Links doors that are connected by corridors together.
+    /// Links doors that are connected by corridors together. Rooms that failed to build (e.g. a
+    /// prefab missing its RoomSpawner or RoomDoors) are skipped with a warning instead of throwing
     /// </summary>
     /// <param name="node">The unit whose doors to link to its neighbors</param>
     private void LinkDoors(LayoutNode node)
     {
-        RoomDoors thisRoom = roomDoorsByPosition[node.gridPosition];
+        if (!roomDoorsByPosition.TryGetValue(node.gridPosition, out RoomDoors thisRoom))
+        {
+            Debug.LogWarning($"No RoomDoors at {node.gridPosition}, so its doors were not linked.", this);
+            return;
+        }
 
         foreach (Direction dir in node.GetConnectedDirections())
         {
-            RoomDoors otherRoom = roomDoorsByPosition[dir.GetNeighbor(node.gridPosition)];
+            Vector2Int neighborPosition = dir.GetNeighbor(node.gridPosition);
+            if (!roomDoorsByPosition.TryGetValue(neighborPosition, out RoomDoors otherRoom))
+            {
+                Debug.LogWarning($"No RoomDoors at {neighborPosition}, so the {dir} door of " +
+                                 $"{node.gridPosition} was not linked.", this);
+                continue;
+            }
+
             Door.LinkPartners(thisRoom.GetDoor(dir), otherRoom.GetDoor(dir.Opposite()));
         }
     }
@@ -132,7 +138,6 @@ public class FloorBuilder : MonoBehaviour
     /// </summary>
     private void BakeNavMesh()
     {
-        // TODO: Consider the performance of this bake once dynamic loading is added
         if (navMeshSurface == null)
         {
             Debug.LogWarning("No NavMeshSurface assigned, so enemies will not be able to move.", this);
