@@ -58,6 +58,9 @@ public class BaseProjectileBehavior : MonoBehaviour
     private Mesh _originalMesh;
     private Material _originalMaterial;
 
+    private Vector3 _originalScale;
+    private bool _scaleCached;
+
     private Mesh _resolvedReflectedMesh;
     private Material _resolvedReflectedMaterial;
 
@@ -147,6 +150,19 @@ public class BaseProjectileBehavior : MonoBehaviour
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         _rb.AddForce(transform.forward * _currentProjectileSpeed, ForceMode.VelocityChange);
+    }
+
+    /// <Summary>
+    /// Scales this projectile's damage and size by the given multipliers. Used by the Split Shot tarot card to
+    /// make the smaller split pieces. Must be called after the projectile is active, since OnEnable resets
+    /// damage and scale back to their normal values.
+    /// </Summary>
+    /// <param name="damageMultiplier">Multiplied into the projectile's current damage (0.75 = 75%).</param>
+    /// <param name="scaleMultiplier">Multiplied into the projectile's original size (0.6 = 60%).</param>
+    public void MakeSplitShard(float damageMultiplier, float scaleMultiplier)
+    {
+        _currentProjectileDamage *= damageMultiplier;
+        transform.localScale = _originalScale * scaleMultiplier;
     }
 
     // --------------------------------------- Collision Behavior -----------------------------------------------//
@@ -306,10 +322,19 @@ public class BaseProjectileBehavior : MonoBehaviour
     }
 
     /// <summary>
-    /// Resets the projectile's mesh and material to the original ones it had when it was first created. This is useful for pooled projectiles that may have been reflected and had their visuals changed.
+    /// Resets the projectile's mesh, material and size to the original ones it had when it was first created. This is useful for pooled projectiles that may have been reflected or split and had their visuals changed.
     /// </summary>
     private void ResetProjectileMeshAndMaterial()
     {
+        // The original size is remembered the first time this runs, before anything can shrink the projectile.
+        if (!_scaleCached)
+        {
+            _originalScale = transform.localScale;
+            _scaleCached = true;
+        }
+
+        transform.localScale = _originalScale;
+
         if (meshFilter == null || meshRenderer == null)
         {
             return;
