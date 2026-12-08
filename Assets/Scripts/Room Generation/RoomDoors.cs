@@ -99,7 +99,9 @@ public class RoomDoors : MonoBehaviour
 
     /// <summary>
     /// Unlocks each door that faces a connected side. Each door also unlocks its partner in the
-    /// neighboring room. Does nothing if this room was destroyed while a reward was pending
+    /// neighboring room. Plays the unlock sound if the room was fought through and a door actually
+    /// opened (a room that spawns empty unlocks silently the moment it's entered). Does nothing if
+    /// this room was destroyed while a reward was pending
     /// </summary>
     private void UnlockConnectedDoors()
     {
@@ -108,12 +110,19 @@ public class RoomDoors : MonoBehaviour
             return;
         }
 
+        bool unlockedAny = false;
         foreach (Door door in doors)
         {
             if (connectedDirections.Contains(door.GetSide()))
             {
+                unlockedAny |= door.IsLocked();
                 door.Unlock();
             }
+        }
+
+        if (unlockedAny && spawner.HadEnemies)
+        {
+            AudioManager.Instance?.PlayRoomUnlock();
         }
     }
 

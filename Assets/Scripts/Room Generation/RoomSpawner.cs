@@ -17,8 +17,6 @@ public class RoomSpawner : MonoBehaviour
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
 
-    [SerializeField] private AudioSource roomClearSFX;
-
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
     // Set by FloorBuilder so this room's contents don't depend on the order rooms are entered in
@@ -231,11 +229,8 @@ public class RoomSpawner : MonoBehaviour
         enemyCount--;
         if (enemyCount <= 0)
         {
+            // The clear sound plays when the doors unlock (RoomDoors), after the tarot card reward
             MarkCleared();
-            if (roomClearSFX != null)
-            {
-                roomClearSFX.Play();
-            }
         }
     }
 

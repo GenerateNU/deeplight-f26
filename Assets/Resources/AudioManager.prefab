@@ -58,4 +58,5 @@ MonoBehaviour:
   projectileImpactSFX:
   - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
   roomLockSFX: {fileID: 8300000, guid: 951af227431a2cb4c9e7a46d22898c06, type: 3}
+  roomUnlockSFX: {fileID: 8300000, guid: e06e8cba00024f11805a1f8d2ca49968, type: 3}
   cardRewardSFX: {fileID: 8300000, guid: 7fda78169d344c4fb61acb73eb6dc413, type: 3}

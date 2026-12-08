@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 /// Relays pointer hover and UI selection on one card reward slot, so CardRewardController can show
 /// that card's tooltip. Added to each slot at runtime by CardRewardController.
 /// </summary>
-public class CardSlotHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+public class CardSlotHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler, IMoveHandler
 {
     /// <summary>The slot's index in CardRewardController's card slots</summary>
     public int Index { get; set; }
@@ -30,4 +30,12 @@ public class CardSlotHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public void OnSelect(BaseEventData eventData) => Selected?.Invoke(Index);
 
     public void OnDeselect(BaseEventData eventData) => Deselected?.Invoke(Index);
+
+    /// <summary>
+    /// Raised when a gamepad / keyboard navigation input arrives while this slot is selected,
+    /// just before the selection moves on
+    /// </summary>
+    public event Action<int> Navigated;
+
+    public void OnMove(AxisEventData eventData) => Navigated?.Invoke(Index);
 }

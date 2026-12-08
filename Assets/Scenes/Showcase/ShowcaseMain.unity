@@ -729,7 +729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2620671083406906571, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
       propertyPath: playerCards.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2620671083406906571, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
       propertyPath: 'playerCards.Array.data[0]'

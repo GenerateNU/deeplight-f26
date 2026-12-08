@@ -34,10 +34,9 @@ public class CardRewardController : MonoBehaviour
     [SerializeField, Min(0f)] private float revealDelay = 2f;
 
     [Header("Tooltip")]
-    [Tooltip("Panel showing the hovered/selected card's name and description. Must not be a " +
-             "raycast target, or it would steal the hover from the card under it")]
+    [Tooltip("Panel showing the hovered/selected card's description (the name is already on the " +
+             "card). Must not be a raycast target, or it would steal the hover from the card under it")]
     [SerializeField] private RectTransform tooltip;
-    [SerializeField] private TMP_Text tooltipTitle;
     [SerializeField] private TMP_Text tooltipDescription;
     [Tooltip("Offset from the cursor, in reference pixels (x right, y up)")]
     [SerializeField] private Vector2 tooltipCursorOffset = new Vector2(24f, -24f);
@@ -55,6 +54,12 @@ public class CardRewardController : MonoBehaviour
     // Which slot the mouse is over / which is selected, or -1. Hover wins over selection
     private int hoveredSlot = -1;
     private int selectedSlot = -1;
+
+    // True once the player navigates with a gamepad/keyboard; only then does the selected card
+    // show its tooltip. The selection made when the screen opens (or by a click) doesn't count,
+    // so mouse players only ever see the tooltip while hovering. Moving onto a card with the
+    // mouse switches back to hover-only
+    private bool usingNavigation;
 
     private List<TarotCard> currentSelection = new List<TarotCard>();
 
@@ -266,6 +271,7 @@ public class CardRewardController : MonoBehaviour
 
         hoveredSlot = -1;
         selectedSlot = -1;
+        usingNavigation = false;
         RefreshTooltip();
     }
 
@@ -301,6 +307,13 @@ public class CardRewardController : MonoBehaviour
     private void HandleSlotPointerEntered(int index)
     {
         hoveredSlot = index;
+        usingNavigation = false;
+        RefreshTooltip();
+    }
+
+    private void HandleSlotNavigated(int index)
+    {
+        usingNavigation = true;
         RefreshTooltip();
     }
 
@@ -329,8 +342,8 @@ public class CardRewardController : MonoBehaviour
     }
 
     /// <summary>
-    /// Shows the tooltip for the hovered card (on the cursor), else the selected card (under it),
-    /// else hides it
+    /// Shows the tooltip for the hovered card (on the cursor), else, while navigating with a
+    /// gamepad/keyboard, the selected card (under it), else hides it
     /// </summary>
     private void RefreshTooltip()
     {
@@ -339,7 +352,7 @@ public class CardRewardController : MonoBehaviour
             return;
         }
 
-        int slot = hoveredSlot >= 0 ? hoveredSlot : selectedSlot;
+        int slot = hoveredSlot >= 0 ? hoveredSlot : (usingNavigation ? selectedSlot : -1);
         bool show = isOpen && slot >= 0 && slot < currentSelection.Count;
         tooltip.gameObject.SetActive(show);
         if (!show)
@@ -348,10 +361,6 @@ public class CardRewardController : MonoBehaviour
         }
 
         TarotCard card = currentSelection[slot];
-        if (tooltipTitle != null)
-        {
-            tooltipTitle.SetText(card.CardName);
-        }
         if (tooltipDescription != null)
         {
             tooltipDescription.SetText(card.CardDescription);
@@ -442,6 +451,7 @@ public class CardRewardController : MonoBehaviour
             hover.PointerExited += HandleSlotPointerExited;
             hover.Selected += HandleSlotSelected;
             hover.Deselected += HandleSlotDeselected;
+            hover.Navigated += HandleSlotNavigated;
 
             if (slotButtons[i] == null)
             {
