@@ -62,7 +62,6 @@ public class ThirdPersonController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource dashAudio;
-    [SerializeField] private AudioSource walkAudio;
     [SerializeField] private AudioSource jumpAudio;
     [SerializeField] private AudioSource parryAudio;
 
@@ -90,6 +89,10 @@ public class ThirdPersonController : MonoBehaviour
 
     // Movement-Related Variables //
     private bool isGrounded = true;
+    // seconds spent off the ground; a landing sound only plays after a real fall/jump, not when
+    // the ground check flickers on uneven floors
+    private float airTime;
+    private const float minAirTimeForLandSound = 0.2f;
     private bool canJump = true;
     private bool isJumpHeld;
     private float currentSpeed = 0f;
@@ -105,6 +108,11 @@ public class ThirdPersonController : MonoBehaviour
     // Event-related Variables //
     // Event for when the dash has just started. The inputs are the position and rotation of the player.
     public static event Action<Vector3, Quaternion> OnDashStarted;
+    // Event for when the dash has just ended.
+    public static event Action OnDashEnded;
+
+    // Event for when a parry is successful
+    public static event Action OnParrySuccess;
 
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
@@ -136,11 +144,6 @@ public class ThirdPersonController : MonoBehaviour
             dashTrail.emitting = false;
 
         SetDashBar(1f);
-
-        if (walkAudio != null)
-        {
-            walkAudio.loop = true;
-        }
     }
 
     /// <summary>
@@ -169,7 +172,6 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
-        UpdateWalkAudio();
 
         if (invincibilityFramesRemaining > 0)
         {
@@ -212,7 +214,21 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void GroundedCheck()
     {
+        bool wasGrounded = isGrounded;
         isGrounded = Physics.CheckSphere(groundCheckPoint.position, groundCheckRadius, groundLayer);
+
+        if (!isGrounded)
+        {
+            airTime += Time.deltaTime;
+        }
+        else
+        {
+            if (!wasGrounded && airTime >= minAirTimeForLandSound)
+            {
+                AudioManager.Instance?.PlayLand();
+            }
+            airTime = 0f;
+        }
 
         //PLACEHOLDER - USED FOR ANIMATOR, edge cases with falling so doing it the dumb dumb way
         //playerAnimator.SetBool("isJumping", false);
@@ -367,29 +383,6 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     /// <summary>
-    /// Plays the looping walk sound only while the player is grounded, moving, and not mid-dash.
-    /// </summary>
-    private void UpdateWalkAudio()
-    {
-        if (walkAudio == null)
-        {
-            return;
-        }
-
-        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        bool shouldPlay = isGrounded && !MovementLocked && flatVelocity.magnitude > 0.1f;
-
-        if (shouldPlay && !walkAudio.isPlaying)
-        {
-            walkAudio.Play();
-        }
-        else if (!shouldPlay && walkAudio.isPlaying)
-        {
-            walkAudio.Stop();
-        }
-    }
-
-    /// <summary>
     /// Rotates the camera around the player based on the displacement of the mouse's position and the lookSensitivity.
     /// </summary>
     private void Look()
@@ -470,8 +463,9 @@ public class ThirdPersonController : MonoBehaviour
         Invoke(nameof(ResetDash), dashDuration);
 
         canDash = false;
-        StartCoroutine(DashCooldown());
-        StartCoroutine(AnimateDashBar());
+        float cooldown = CurrentDashCooldown();
+        StartCoroutine(DashCooldown(cooldown));
+        StartCoroutine(AnimateDashBar(cooldown));
     }
 
     /// <summary>
@@ -507,6 +501,7 @@ public class ThirdPersonController : MonoBehaviour
         {
             dashTrail.emitting = false;
         }
+        OnDashEnded?.Invoke();
     }
 
     /// <summary>
@@ -516,18 +511,28 @@ public class ThirdPersonController : MonoBehaviour
     /// <returns>
     /// An <see cref="System.Collections.IEnumerator"/> object that can be used to iterate through the collection.
     /// </returns>
-    private IEnumerator DashCooldown()
+    private IEnumerator DashCooldown(float cooldown)
     {
         yield return new WaitForSeconds(dashDuration);
 
-        yield return new WaitForSeconds(dashCooldown);
+        yield return new WaitForSeconds(cooldown);
         canDash = true;
     }
 
-    //coroutine that tracks the dash cooldown and applies value to DashbarFill
-    private IEnumerator AnimateDashBar()
+    /// <summary>
+    /// The dash cooldown after potions/tarot cards, from the DashCooldown stat (a multiplier on dashCooldown)
+    /// </summary>
+    /// <returns> Seconds to wait after a dash ends before the player can dash again </returns>
+    private float CurrentDashCooldown()
     {
-        float totalTime = dashDuration + dashCooldown;
+        float multiplier = stathandler != null ? stathandler.GetStat(Stat.DashCooldown) : 1f;
+        return dashCooldown * Mathf.Max(0f, multiplier);
+    }
+
+    //coroutine that tracks the dash cooldown and applies value to DashbarFill
+    private IEnumerator AnimateDashBar(float cooldown)
+    {
+        float totalTime = dashDuration + cooldown;
         float elapsed = 0f;
 
         SetDashBar(0f);
@@ -578,6 +583,25 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     ///////////////////////// PARRY-RELATED METHODS /////////////////////////
+
+    /// <summary>
+    /// invokes the OnParrySuccess event so that other classes, especially
+    /// BaseProjectileBehavior can call this instead
+    /// </summary>
+    public void NotifyParrySuccess()
+    {
+        OnParrySuccess?.Invoke();
+    }
+
+    /// <summary>
+    /// The parry window after potions/tarot cards, from the ParryWindow stat (a multiplier on parryInvincibilityFrames)
+    /// </summary>
+    /// <returns> Number of physics ticks the parry lasts, at least 1 </returns>
+    private int CurrentParryFrames()
+    {
+        float multiplier = stathandler != null ? stathandler.GetStat(Stat.ParryWindow) : 1f;
+        return Mathf.Max(1, Mathf.RoundToInt(parryInvincibilityFrames * multiplier));
+    }
 
     private IEnumerator ParryCooldown()
     {
@@ -667,19 +691,16 @@ public class ThirdPersonController : MonoBehaviour
 
         if (inputValue.isPressed && canParry)
         {
-            Debug.Log("Player Parried!");
-
             if (parryAudio != null)
             {
                 parryAudio.Play();
             }
-            invincibilityFramesRemaining = parryInvincibilityFrames;
+
+            invincibilityFramesRemaining = CurrentParryFrames();
             parrying = true;
             canParry = false;
             StartCoroutine(ParryCooldown());
         }
-        else
-        { Debug.Log("Parry still on cooldown!"); }
     }
 
     private void OnEnable()
@@ -697,6 +718,15 @@ public class ThirdPersonController : MonoBehaviour
     {
         SettingsManager.OnSettingsChanged -= ApplySettings;
         StateManager.OnStateChanged -= HandleStateChanged;
+
+        // A pending Invoke is dropped if this object is destroyed, so a dash cut short here would
+        // never end: speed stays boosted and OnDashEnded never fires (Heal on Dash would keep the
+        // player immune). Finish the dash now instead.
+        if (IsInvoking(nameof(ResetDash)))
+        {
+            CancelInvoke(nameof(ResetDash));
+            ResetDash();
+        }
     }
 
     /// <summary>

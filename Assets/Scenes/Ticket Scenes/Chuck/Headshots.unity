@@ -6000,7 +6000,6 @@ GameObject:
   - component: {fileID: 501705140}
   - component: {fileID: 501705139}
   - component: {fileID: 501705138}
-  - component: {fileID: 501705137}
   - component: {fileID: 501705136}
   - component: {fileID: 501705145}
   m_Layer: 6
@@ -6024,21 +6023,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 100
   currentHealth: 100
---- !u!114 &501705137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 501705135}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0848f7fd99cd4580944132aaf20f11d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootProjectile
-  projectileSpeed: 10
-  projectileRange: 20
-  projectilePrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
 --- !u!114 &501705138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6054,7 +6038,11 @@ MonoBehaviour:
   moveSpeed: 5
   jumpHeight: 5
   jumpCooldown: 0.1
-  sprintMultiplier: 2
+  fallGravityMultiplier: 2
+  lowJumpGravityMultiplier: 2.5
+  dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 917406007}
   groundCheckRadius: 0.1
   groundLayer:
@@ -6067,9 +6055,21 @@ MonoBehaviour:
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 501705140}
-  animatorRunningSpeed: 2
-  animatorWalkingSpeed: 1
+  animatorSpeed: 1
   playerAnimator: {fileID: 2136781744}
+  dashPower: 20
+  dashUpwardPower: 0
+  dashDuration: 0.3
+  dashCooldown: 0.7
+  dashSpeedIncrease: 10
+  orientation: {fileID: 0}
+  dashTrail: {fileID: 0}
+  allowAllDirections: 1
+  disableGravity: 1
+  resetVel: 1
+  dashCooldownBar: {fileID: 0}
+  cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  readyColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &501705139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6240,6 +6240,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
   aimCamera: {fileID: 780596569}
   spawnDistance: 2
+  firePoint: {fileID: 0}
+  maxAimDistance: 100
   playerAnimator: {fileID: 2136781744}
 --- !u!1 &506182356
 GameObject:

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using System;
 
@@ -14,18 +15,38 @@ public class RoomSpawner : MonoBehaviour
     [SerializeField] private RngStreamsConfig rngConfig;
 
     [Header("Spawning")]
-    [SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
-    [SerializeField] private bool debugKeyEnabled = false;
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
 
-    [SerializeField] private AudioSource roomClearSFX;
+    [Header("Enemy Appear Effect")]
+    [Tooltip("Dust gathers where each enemy spawns (the door effect), then the enemy appears with a poof. Enemies are inactive until then")]
+    [SerializeField] private bool enemiesAppearWithDust = true;
+    [Tooltip("World size of the dust cloud if the enemy has no renderers to measure")]
+    [SerializeField] private Vector3 fallbackEnemyDustSize = new Vector3(1f, 2f, 1f);
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
-    private RngStream Rng => rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
+    // Set by FloorBuilder so this room's contents don't depend on the order rooms are entered in
+    private bool hasSeed;
+    private int seed;
 
     private int enemyCount = 0;
+
+    /// <summary>
+    /// True once Spawn has run. Spawn does nothing while this is true
+    /// </summary>
+    public bool HasSpawned { get; private set; }
+
+    /// <summary>
+    /// True once every enemy spawned in this room is dead (or the room spawned with none)
+    /// </summary>
+    public bool IsCleared { get; private set; }
+
+    /// <summary>
+    /// True if this room spawned at least one enemy. Only rooms that were fought through earn a
+    /// tarot card reward; a room that spawns empty is cleared during Spawn and gives nothing
+    /// </summary>
+    public bool HadEnemies { get; private set; }
 
     /// <summary>
     /// Called when all enemies in the room die
@@ -46,17 +67,6 @@ public class RoomSpawner : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Runs once per frame.
-    /// </summary>
-    void Update()
-    {
-        if (debugKeyEnabled && Input.GetKeyDown(debugSpawnKey))
-        {
-            Spawn();
-        }
-    }
-
     // ---------------------------------------- ENEMY SPAWNING -----------------------------------//
 
     /// <summary>
@@ -70,40 +80,77 @@ public class RoomSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Checks if there is room data, an rng. Then Despawns any entities still in
-    /// the spawn pool, and spawns new entities of each respective category (Enemy, Item) at their randomly
-    /// selected spawn points.
+    /// Gives this room its own seed, so its contents are the same no matter when or in what order
+    /// the player enters rooms. Without a seed the room draws from the shared LevelGen stream
+    /// </summary>
+    /// <param name="roomSeed">The seed for this room's contents</param>
+    public void SetSeed(int roomSeed)
+    {
+        seed = roomSeed;
+        hasSeed = true;
+    }
+
+    /// <summary>
+    /// Spawns entities of each category (Enemy, Item) at randomly selected spawn points. Only
+    /// spawns once: later calls do nothing until Despawn resets the room
     /// </summary>
     public void Spawn()
     {
+        if (HasSpawned)
+        {
+            return;
+        }
+
         if (roomData == null)
         {
             Debug.LogWarning("No RoomData assigned.", this);
             return;
         }
 
-        if (rngConfig == null)
+        RngStream rng = GetRng();
+        if (rng == null)
         {
-            Debug.LogWarning("No RngStreamsConfig assigned.", this);
+            Debug.LogWarning("No seed set and no RngStreamsConfig assigned.", this);
             return;
         }
 
         Despawn();
+        HasSpawned = true;
 
         SpawnPoint[] points = GetComponentsInChildren<SpawnPoint>();
-        RngStream rng = Rng;
 
         SpawnCategory(points, SpawnType.Enemy, roomData.RollEnemyCount(rng), roomData.PickEnemyPrefab, rng);
         SpawnCategory(points, SpawnType.Item, roomData.RollItemCount(rng), roomData.PickItemPrefab, rng);
 
+        HadEnemies = enemyCount > 0;
+
         if (enemyCount == 0)
         {
-            OnRoomCleared?.Invoke();
+            MarkCleared();
         }
     }
 
     /// <summary>
-    /// Despawns all enemies left in spawnedObjects.
+    /// Gets the stream to spawn from. A seeded room gets a fresh stream from its seed every
+    /// time, so a respawn rolls the same contents
+    /// </summary>
+    /// <returns>
+    /// (RngStream) this room's stream, the shared LevelGen stream, or null if neither is available
+    /// </returns>
+    private RngStream GetRng()
+    {
+        if (hasSeed)
+        {
+            RngStream stream = new RngStream();
+            stream.Init(seed);
+            return stream;
+        }
+
+        return rngConfig != null ? rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen) : null;
+    }
+
+    /// <summary>
+    /// Despawns all enemies left in spawnedObjects and resets the room so it can spawn again
     /// </summary>
     public void Despawn()
     {
@@ -116,6 +163,9 @@ public class RoomSpawner : MonoBehaviour
         }
         spawnedObjects.Clear();
         enemyCount = 0;
+        HasSpawned = false;
+        IsCleared = false;
+        HadEnemies = false;
     }
 
     /// <summary>
@@ -174,7 +224,74 @@ public class RoomSpawner : MonoBehaviour
                 }
             }
             spawnedObjects.Add(instance);
+
+            if (type == SpawnType.Enemy && enemiesAppearWithDust)
+            {
+                StartCoroutine(AppearWithDust(instance));
+            }
         }
+    }
+
+    /// <summary>
+    /// Hides a just-spawned enemy while dust gathers where it stands, then turns it on with a poof.
+    /// It is already counted for the room, so the room can't count as cleared while it is hidden.
+    /// While inactive it can't move, shoot or be hit
+    /// </summary>
+    /// <param name="enemy">The enemy that was just spawned</param>
+    private IEnumerator AppearWithDust(GameObject enemy)
+    {
+        Bounds bounds = GetDustBounds(enemy);
+        enemy.SetActive(false);
+
+        float gatherTime = DoorPoofEffect.PlayGather(bounds);
+        if (gatherTime > 0f)
+        {
+            yield return new WaitForSeconds(gatherTime);
+        }
+
+        // The room may have been despawned while the dust gathered
+        if (enemy == null)
+        {
+            yield break;
+        }
+
+        enemy.SetActive(true);
+        DoorPoofEffect.PlayPoof(bounds);
+    }
+
+    /// <summary>
+    /// The space an enemy fills, from its renderers, for sizing the dust cloud
+    /// </summary>
+    /// <param name="enemy">The spawned enemy</param>
+    /// <returns>
+    /// (Bounds) the combined bounds of its renderers, or fallbackEnemyDustSize around its position
+    /// </returns>
+    private Bounds GetDustBounds(GameObject enemy)
+    {
+        Renderer[] renderers = enemy.GetComponentsInChildren<Renderer>();
+        Bounds bounds = new Bounds(enemy.transform.position + Vector3.up * fallbackEnemyDustSize.y * 0.5f, fallbackEnemyDustSize);
+        bool found = false;
+
+        foreach (Renderer rend in renderers)
+        {
+            // Particles and trails have unreliable bounds before they've played
+            if (rend is ParticleSystemRenderer || rend is TrailRenderer)
+            {
+                continue;
+            }
+
+            if (!found)
+            {
+                bounds = rend.bounds;
+                found = true;
+            }
+            else
+            {
+                bounds.Encapsulate(rend.bounds);
+            }
+        }
+
+        return bounds;
     }
 
     /// <summary>
@@ -186,13 +303,26 @@ public class RoomSpawner : MonoBehaviour
         enemyCount--;
         if (enemyCount <= 0)
         {
-            OnRoomCleared?.Invoke();
-            roomClearSFX.Play();
-            Debug.Log("Room cleared");
+            // The clear sound plays when the doors unlock (RoomDoors), after the tarot card reward
+            MarkCleared();
         }
     }
 
-    // FOR TESTING PURPOSES CAN BE DELETED LATER
+    /// <summary>
+    /// Marks the room cleared and raises OnRoomCleared, once per spawn
+    /// </summary>
+    private void MarkCleared()
+    {
+        if (IsCleared)
+        {
+            return;
+        }
+
+        IsCleared = true;
+        OnRoomCleared?.Invoke();
+    }
+
+#if UNITY_EDITOR
     [ContextMenu("Debug: Kill All Enemies")]
     private void DebugKillAll()
     {
@@ -210,4 +340,5 @@ public class RoomSpawner : MonoBehaviour
             }
         }
     }
+#endif
 }

@@ -3,31 +3,42 @@ using System;
 
 /// <summary>
 /// Enum that handles all of the possible Stats
-/// </sumamry>
+/// </summary>
+/// <remarks>
+/// Unity saves enums as numbers, so every value is pinned. Never renumber or reuse a number:
+/// add new stats at the end. 6 (DashDistance) and 8 (DashInvincibilityTime) were removed.
+/// </remarks>
 public enum Stat
 {
-    AttackDamage,
-    AttackRate,
-    ProjectileSpeed,
-    ProjectilePierce,
-    ProjectileLifespan,
-    MovementSpeed,
-    DashDistance,
-    DashCooldown,
-    DashInvincibilityTime,
-    HeadshotMultiplier
+    AttackDamage = 0,
+    AttackRate = 1,
+    ProjectileSpeed = 2,
+    ProjectilePierce = 3,
+    ProjectileLifespan = 4,
+    MovementSpeed = 5,
+    DashCooldown = 7,
+    HeadshotMultiplier = 9,
+    DamageTaken = 10,
+    ParryWindow = 11,
+    MaxHealth = 12
 }
 
 /// <summary>
 /// Serializable class for a StatEntry, which holds fields for the Stat, its base value (usually 1), and the current value
 /// after potion modifications have been applied.
-/// </sumamry>
+/// </summary>
 [Serializable]
 public class StatEntry
 {
     public Stat stat;
     public float baseValue = 1f;
     public float currentValue;
+
+    [Tooltip("Lowest the combined potion multiplier can go (e.g. 0.5 = potions can at most halve this stat). Tarot cards ignore this.")]
+    public float minPotionMultiplier = 0f;
+
+    [Tooltip("Highest the combined potion multiplier can go (e.g. 2 = potions can at most double this stat). Tarot cards ignore this.")]
+    public float maxPotionMultiplier = 100f;
 }
 
 /// <summary>

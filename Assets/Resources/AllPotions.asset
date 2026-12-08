@@ -13,15 +13,105 @@ MonoBehaviour:
   m_Name: AllPotions
   m_EditorClassIdentifier: Assembly-CSharp::AllPotions
   allPotions:
-  - stat: 5
+  - stat: 0
     ranges:
-    - min: 1
-      max: 1
-    - min: 1
-      max: 1
-    - min: 1
-      max: 1
-    - min: 1
-      max: 1
+    - min: 0.06
+      max: 0.1
+    - min: 0.1
+      max: 0.15
+    - min: 0.15
+      max: 0.22
+    - min: 0.25
+      max: 0.35
     operation: 1
     rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 9
+    ranges:
+    - min: 0.08
+      max: 0.12
+    - min: 0.12
+      max: 0.18
+    - min: 0.18
+      max: 0.25
+    - min: 0.3
+      max: 0.4
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 2
+    ranges:
+    - min: 0.06
+      max: 0.1
+    - min: 0.1
+      max: 0.15
+    - min: 0.15
+      max: 0.22
+    - min: 0.25
+      max: 0.35
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 5
+    ranges:
+    - min: 0.04
+      max: 0.07
+    - min: 0.07
+      max: 0.1
+    - min: 0.1
+      max: 0.14
+    - min: 0.15
+      max: 0.2
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 7
+    ranges:
+    - min: -0.05
+      max: -0.08
+    - min: -0.08
+      max: -0.12
+    - min: -0.12
+      max: -0.16
+    - min: -0.2
+      max: -0.25
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 10
+    ranges:
+    - min: -0.04
+      max: -0.06
+    - min: -0.06
+      max: -0.09
+    - min: -0.09
+      max: -0.12
+    - min: -0.15
+      max: -0.2
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 11
+    ranges:
+    - min: 0.08
+      max: 0.12
+    - min: 0.12
+      max: 0.18
+    - min: 0.18
+      max: 0.25
+    - min: 0.3
+      max: 0.4
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  - stat: 12
+    ranges:
+    - min: 0.05
+      max: 0.08
+    - min: 0.08
+      max: 0.12
+    - min: 0.12
+      max: 0.16
+    - min: 0.2
+      max: 0.25
+    operation: 1
+    rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  rngStreamsConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
+  rarityWeights:
+  - 70
+  - 20
+  - 8
+  - 2

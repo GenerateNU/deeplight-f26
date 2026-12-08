@@ -3,24 +3,34 @@ using UnityEngine;
 /// <summary>
 /// A script for a prefab that heals the player on collision
 /// </summary>
+/// <remarks>
+/// If the player is at full health the vial stays where it is, so it can be picked up later.
+/// The pickup sound comes from AudioManager, so it isn't cut off when the vial is destroyed.
+/// </remarks>
 public class HealthPickup : MonoBehaviour
 {
     [SerializeField] private int healAmount = 20;
 
-    [SerializeField] private AudioSource pickupAudio;
+    private bool consumed;
 
+    /// <summary>
+    /// Heals the player if they touched the vial and are missing health, then removes the vial
+    /// </summary>
+    /// <param name="other"> collider that touched the vial </param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        // Destroy waits until the end of the frame, so a second player collider could heal twice
+        if (consumed || !other.CompareTag("Player"))
         {
-            if (other.TryGetComponent<HealthComponent>(out HealthComponent hc))
-            {
-                if (hc.Heal(healAmount) > 0)
-                {
-                    pickupAudio.Play();
-                    Destroy(gameObject);
-                }
-            }
+            return;
+        }
+
+        HealthComponent hc = other.GetComponentInParent<HealthComponent>();
+        if (hc != null && hc.Heal(healAmount) > 0)
+        {
+            consumed = true;
+            AudioManager.Instance?.PlayHealthPickup();
+            Destroy(gameObject);
         }
     }
 }

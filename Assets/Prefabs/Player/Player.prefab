@@ -111,7 +111,6 @@ GameObject:
   - component: {fileID: 3916973358770425570}
   - component: {fileID: 2620671083406906571}
   - component: {fileID: 7649075426418608819}
-  - component: {fileID: 8680265397457126011}
   - component: {fileID: -7951557113249869285}
   m_Layer: 6
   m_Name: Player
@@ -314,7 +313,7 @@ MonoBehaviour:
   dashPower: 20
   dashUpwardPower: 0
   dashDuration: 0.4
-  dashCooldown: 0.5
+  dashCooldown: 1.2
   dashSpeedIncrease: 10
   orientation: {fileID: 6121719731086876696}
   dashTrail: {fileID: 7649075426418608819}
@@ -325,7 +324,6 @@ MonoBehaviour:
   cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   readyColor: {r: 0, g: 1, b: 1, a: 1}
   dashAudio: {fileID: 1387026051463401681}
-  walkAudio: {fileID: 8680265397457126011}
   jumpAudio: {fileID: 8860229117311641758}
   parryAudio: {fileID: 8089984745553858171}
   mouseSensitivity: 2
@@ -386,33 +384,58 @@ MonoBehaviour:
   - stat: 0
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2.5
   - stat: 1
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 2
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
   - stat: 3
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 4
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 5
     baseValue: 1
     currentValue: 0
-  - stat: 6
-    baseValue: 1
-    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 1.6
   - stat: 7
     baseValue: 1
     currentValue: 0
-  - stat: 8
-    baseValue: 1
-    currentValue: 0
+    minPotionMultiplier: 0.4
+    maxPotionMultiplier: 100
   - stat: 9
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
+  - stat: 10
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0.5
+    maxPotionMultiplier: 100
+  - stat: 11
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
+  - stat: 12
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
   _potionsAcquired: []
 --- !u!114 &2620671083406906571
 MonoBehaviour:
@@ -546,103 +569,6 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
---- !u!82 &8680265397457126011
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1681494135699162726}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3e68aab9efad8bb41b98212409cfc602, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 0.584
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &-7951557113249869285
 MonoBehaviour:
   m_ObjectHideFlags: 0

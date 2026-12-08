@@ -17,6 +17,11 @@ public class StatHandler : MonoBehaviour
     private Dictionary<Stat, StatEntry> _statLookup = new Dictionary<Stat, StatEntry>();
     private List<StatModifier> _modifiers = new List<StatModifier>();
 
+    /// <summary>
+    /// Fires when a stat's current value changes, with the stat and its new value
+    /// </summary>
+    public event Action<Stat, float> OnStatChanged;
+
 
     /// <summary>
     /// Runs on Awake
@@ -42,10 +47,13 @@ public class StatHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// Adds an entry for every Stat enum value that doesn't have one yet
+    /// Removes entries for stats that no longer exist, then adds an entry for every Stat enum
+    /// value that doesn't have one yet
     /// </summary>
     private void SyncStatEntries()
     {
+        _stats.RemoveAll(e => e == null || !Enum.IsDefined(typeof(Stat), e.stat));
+
         foreach (Stat stat in Enum.GetValues(typeof(Stat)))
         {
             if (!_stats.Exists(e => e.stat == stat))
@@ -92,7 +100,7 @@ public class StatHandler : MonoBehaviour
         }
 
         float additiveSum = 0f;
-        float multiplier = 1f;
+        float potionMultiplier = 1f;
 
         foreach (Potion potion in _potionsAcquired)
         {
@@ -102,8 +110,12 @@ public class StatHandler : MonoBehaviour
             if (potion.GetOperation() == Operation.Add)
             { additiveSum += potion.GetFinalModifierValue(); }
             else if (potion.GetOperation() == Operation.Multiply)
-            { multiplier *= 1 + potion.GetFinalModifierValue(); }
+            { potionMultiplier *= 1 + potion.GetFinalModifierValue(); }
         }
+
+        // Caps only the potion part, so stacking potions stays fair. Tarot cards are applied after
+        // and are not capped (e.g. Heal on Dash needs DamageTaken to reach 0)
+        float multiplier = Mathf.Clamp(potionMultiplier, entry.minPotionMultiplier, entry.maxPotionMultiplier);
 
         foreach (StatModifier modifier in _modifiers)
         {
@@ -117,7 +129,14 @@ public class StatHandler : MonoBehaviour
         }
 
         // Additive effects apply to the base first, then multiplicative ones
-        entry.currentValue = (entry.baseValue + additiveSum) * multiplier;
+        float newValue = (entry.baseValue + additiveSum) * multiplier;
+        if (Mathf.Approximately(newValue, entry.currentValue))
+        {
+            return;
+        }
+
+        entry.currentValue = newValue;
+        OnStatChanged?.Invoke(stat, newValue);
     }
 
     /// <summary>

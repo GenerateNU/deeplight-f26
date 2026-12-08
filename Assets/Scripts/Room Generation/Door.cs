@@ -1,8 +1,10 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// One door on a room, facing one side. A locked door is red and blocks the player. An unlocked
-/// door is green and lets the player through. Each door can be linked to a partner, which is the
+/// One door on a room, facing one side. A locked door is black and blocks the player. An unlocked
+/// door poofs into dust and is gone, leaving an open doorway. Locking it again gathers the dust
+/// back into the door. Each door can be linked to a partner, which is the
 /// door facing it in the neighboring room. Locking or unlocking one door does the same to its
 /// partner, so both halves of a corridor always match
 /// </summary>
@@ -18,19 +20,41 @@ public class Door : MonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private Renderer doorRenderer;
-    [SerializeField] private Color lockedColor = Color.red;
-    [SerializeField] private Color unlockedColor = Color.green;
+    [SerializeField] private Color lockedColor = Color.black;
 
     private bool isLocked;
     private Door partner;
 
+    // Where the door was when it last poofed. A hidden renderer's bounds can't be trusted, so the
+    // gather effect uses these to know where to rebuild the door
+    private Bounds lastBounds;
+    private bool hasBounds;
+    private Coroutine revealRoutine;
+
     /// <summary>
-    /// Starts every door locked, so no door is open before its room is cleared
+    /// Starts every door locked, so no door is open before its room is cleared. No effect plays,
+    /// so doors don't all poof when the floor loads
     /// </summary>
     void Awake()
     {
         isLocked = true;
-        ApplyLockState();
+        ApplyLockState(false);
+    }
+
+    /// <summary>
+    /// If the door is turned off while its dust is still gathering, shows it right away so a
+    /// locked door is never left invisible
+    /// </summary>
+    void OnDisable()
+    {
+        if (revealRoutine != null)
+        {
+            revealRoutine = null;
+            if (isLocked && doorRenderer != null)
+            {
+                doorRenderer.enabled = true;
+            }
+        }
     }
 
     /// <summary>
@@ -85,7 +109,7 @@ public class Door : MonoBehaviour
     }
 
     /// <summary>
-    /// Locks this door and its partner: turns them red and blocks the player
+    /// Locks this door and its partner: dust gathers back into each door, and they block the player
     /// </summary>
     public void Lock()
     {
@@ -96,7 +120,7 @@ public class Door : MonoBehaviour
         }
 
         isLocked = true;
-        ApplyLockState();
+        ApplyLockState(true);
 
         if (partner != null)
         {
@@ -105,7 +129,7 @@ public class Door : MonoBehaviour
     }
 
     /// <summary>
-    /// Unlocks this door and its partner: turns them green and lets the player through.
+    /// Unlocks this door and its partner: both poof into dust and let the player through.
     /// Does not check whether a room is on the other side. Only call this on connected doors
     /// </summary>
     public void Unlock()
@@ -117,7 +141,7 @@ public class Door : MonoBehaviour
         }
 
         isLocked = false;
-        ApplyLockState();
+        ApplyLockState(true);
 
         if (partner != null)
         {
@@ -126,30 +150,78 @@ public class Door : MonoBehaviour
     }
 
     /// <summary>
-    /// Makes the collider and color match isLocked
+    /// Makes the collider and the door's visibility match isLocked. The collider changes at once,
+    /// so a locked door blocks the player even while its dust is still gathering
     /// </summary>
-    private void ApplyLockState()
+    /// <param name="playEffect">True to poof or gather the door; false to just snap to the state</param>
+    private void ApplyLockState(bool playEffect)
     {
         if (blocker != null)
         {
             blocker.enabled = isLocked;
         }
 
-        if (doorRenderer != null)
+        if (doorRenderer == null)
         {
-            Color color;
-            if (isLocked)
+            return;
+        }
+
+        if (revealRoutine != null)
+        {
+            StopCoroutine(revealRoutine);
+            revealRoutine = null;
+        }
+
+        if (isLocked)
+        {
+            // URP shaders name their main color _BaseColor. Use .material, not .sharedMaterial,
+            // so only this door changes color and not every door that shares the material
+            doorRenderer.material.SetColor("_BaseColor", lockedColor);
+
+            float delay = 0f;
+            if (playEffect && hasBounds && !doorRenderer.enabled)
             {
-                color = lockedColor;
+                delay = DoorPoofEffect.PlayGather(lastBounds);
+            }
+
+            if (delay > 0f && isActiveAndEnabled)
+            {
+                revealRoutine = StartCoroutine(RevealAfter(delay));
             }
             else
             {
-                color = unlockedColor;
+                doorRenderer.enabled = true;
+            }
+        }
+        else
+        {
+            if (doorRenderer.enabled)
+            {
+                lastBounds = doorRenderer.bounds;
+                hasBounds = true;
+
+                if (playEffect)
+                {
+                    DoorPoofEffect.PlayPoof(lastBounds);
+                }
             }
 
-            // URP shaders name their main color _BaseColor. Use .material, not .sharedMaterial,
-            // so only this door changes color and not every door that shares the material
-            doorRenderer.material.SetColor("_BaseColor", color);
+            doorRenderer.enabled = false;
+        }
+    }
+
+    /// <summary>
+    /// Shows the door once its dust has finished gathering
+    /// </summary>
+    /// <param name="delay">Seconds to wait</param>
+    private IEnumerator RevealAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        revealRoutine = null;
+        if (isLocked && doorRenderer != null)
+        {
+            doorRenderer.enabled = true;
         }
     }
 }

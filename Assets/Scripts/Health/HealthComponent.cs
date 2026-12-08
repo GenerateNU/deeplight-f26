@@ -18,6 +18,18 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int currentHealth = 100;
 
+    private StatHandler _statHandler;
+    private GameManager _gameManager;
+
+    // maxHealth before the MaxHealth stat is applied, so potions scale from the original value
+    private int _baseMaxHealth;
+    /* needed for the last resort defence card which deals with reducing damage percentage wise
+     When the damage is reduced or increased by 50%, the old version of Damage() always adds 
+     0 damage because Mathf.RoundToInt() rounds to the nearest even int 
+     ex: 1 x 0.5 = 0.5 which rounds to 0. 
+     */
+    private float _damageRemainder;
+
     /// <summary>
     /// Event that fires when theres any changes to currentHealth or maxHealth.
     /// </summary>
@@ -33,8 +45,60 @@ public class HealthComponent : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        _baseMaxHealth = maxHealth;
+
+        if (CompareTag("Player"))
+        {
+            _statHandler = FindAnyObjectByType<StatHandler>();
+            _gameManager = FindAnyObjectByType<GameManager>();
+            if (_statHandler != null)
+            {
+                _statHandler.OnStatChanged += HandleStatChanged;
+                maxHealth = Mathf.Max(1, Mathf.RoundToInt(_baseMaxHealth * _statHandler.GetStat(Stat.MaxHealth)));
+            }
+        }
+
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (_gameManager != null)
+        {
+            OnDeath += _gameManager.PlayerDied;
+        }
+    }
+
+    /// <summary>
+    /// Unsubscribes from the stat handler
+    /// </summary>
+    private void OnDestroy()
+    {
+        if (_statHandler != null)
+        {
+            _statHandler.OnStatChanged -= HandleStatChanged;
+        }
+    }
+
+    /// <summary>
+    /// When the MaxHealth stat changes, rescales max health from its base value. Any max health
+    /// gained is also healed, so a max health potion fills the new space instead of leaving it empty
+    /// </summary>
+    /// <param name="stat"> The stat that changed </param>
+    /// <param name="value"> The stat's new value (a multiplier on the base max health) </param>
+    private void HandleStatChanged(Stat stat, float value)
+    {
+        if (stat != Stat.MaxHealth)
+        {
+            return;
+        }
+
+        int newMaxHealth = Mathf.Max(1, Mathf.RoundToInt(_baseMaxHealth * value));
+        int gained = newMaxHealth - maxHealth;
+
+        SetMaxHealth(newMaxHealth);
+        if (gained > 0)
+        {
+            Heal(gained);
+        }
     }
 
     /// <summary>
@@ -77,20 +141,41 @@ public class HealthComponent : MonoBehaviour
     /// </param>
     public void Damage(int damageVal)
     {
+        if (_statHandler != null)
+        {
+            float scaled = damageVal * _statHandler.GetStat(Stat.DamageTaken) + _damageRemainder;
+            damageVal = Mathf.FloorToInt(scaled);
+            _damageRemainder = scaled - damageVal;
+        }
+
         if (currentHealth > 0 && damageVal > 0)
         {
             int newHealth = currentHealth - damageVal;
 
+            bool isPlayer = CompareTag("Player");
+
             if (newHealth > 0)
             {
                 currentHealth = newHealth;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayPlayerHurt();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
             }
             else
             {
                 currentHealth = 0;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayGameOver();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
                 OnDeath?.Invoke();
+                if (_gameManager != null)
+                {
+                    OnDeath -= _gameManager.PlayerDied;
+                }
             }
         }
     }
