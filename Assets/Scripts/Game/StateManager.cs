@@ -25,7 +25,6 @@ public class StateManager : MonoBehaviour
 
     [Header("Win and Lose Screens")]
     [SerializeField] private GameObject winScreen;
-    [SerializeField] private GameObject playerHUD;
 
     private GameState state = GameState.mainMenu;
     private bool hasEnteredAState;
@@ -66,11 +65,6 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(mainMenuSceneName);
         }
-
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(false);
-        }
         if(winScreen != null)
         {
             winScreen.SetActive(false);
@@ -105,11 +99,6 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(tutorialSceneName);
         }
-
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(false);
-        }
         if(winScreen != null)
         {
             winScreen.SetActive(false);
@@ -128,11 +117,6 @@ public class StateManager : MonoBehaviour
         if (loadRoutine != null)
             StopCoroutine(loadRoutine);
         loadRoutine = StartCoroutine(LoadGameplayRoutine());
-
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(false);
-        }
         if(winScreen != null)
         {
             winScreen.SetActive(false);
@@ -173,11 +157,6 @@ public class StateManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(true);
-        }
         if(winScreen != null)
         {
             winScreen.SetActive(false);
@@ -194,14 +173,10 @@ public class StateManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        
+
         if(winScreen != null)
         {
             winScreen.SetActive(true);
-        }
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(false);
         }
     }
 
@@ -211,10 +186,6 @@ public class StateManager : MonoBehaviour
     private void DeathState()
     {
         AudioListener.pause = false;
-        if(playerHUD != null)
-        {
-            playerHUD.SetActive(false);
-        }
     }
 
     /// <summary>
