@@ -43,10 +43,12 @@ public class HomingProjectileBehavior : BaseProjectileBehavior
     /// Drops the OnDeath subscription when this projectile goes back to the pool. Without this the projectile keeps
     /// listening to an enemy it no longer cares about, and that enemy's death would clear the lock on a later shot.
     /// </Summary>
-    private void OnDisable()
+    protected override void OnDisable()
     {
         ClearTarget();
         isArmed = false;
+
+        base.OnDisable();
     }
 
     protected override void Update()

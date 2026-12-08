@@ -16,7 +16,6 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Homing Projectiles");
             return "The Homing Projectiles";
         }
     }
@@ -25,7 +24,6 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("Player-shot projectiles will lock onto a nearby enemy and arc towards them instead of flying straight.");
             return "Player-shot projectiles will lock onto a nearby enemy and arc towards them instead of flying straight.";
         }
     }
@@ -34,7 +32,6 @@ public class HomingProjectilesTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Epic);
             return CardRarity.Epic;
         }
     }
@@ -51,6 +48,8 @@ public class HomingProjectilesTarotCard : TarotCard
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
     public override void ApplyTarotCard(TarotContext context)
     {
+        this.context = context;
+
         if (homingProjectilePrefab == null)
         {
             Debug.Log("Homing projectile prefab cannot be null.");

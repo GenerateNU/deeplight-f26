@@ -14,7 +14,6 @@ public class PierceEffectTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Pierce Effect");
             return "The Pierce Effect";
         }
     }
@@ -23,7 +22,6 @@ public class PierceEffectTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("Player's projectiles can pierce through multiple enemies, dealing damage to all enemies it touches.");
             return "Player's projectiles can pierce through multiple enemies, dealing damage to all enemies it touches.";
 
         }
