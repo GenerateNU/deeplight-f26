@@ -83,7 +83,7 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     private static ThirdPersonController _playerController;
     private static StatHandler _statHandler;
-    private bool isExplodingProjectile = false;
+    [SerializeField] private bool isExplodingProjectile = false;
 
     // ----------------------------------------- Unity Defaults -------------------------------------------- //
 

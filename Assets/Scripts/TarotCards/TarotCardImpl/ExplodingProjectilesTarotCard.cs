@@ -50,8 +50,24 @@ public class ExplodingProjectilesTarotCard : TarotCard
         {
             return;
         }
-        _context.BaseProjectileBehavior.SetIsExplodingProjectile(true);
-        _context.BaseProjectileBehavior.SetExplosionDamage(_explosionDamage);
+
+        if (_context.PlayerProjectilePrefab == null)
+        {
+            Debug.LogError("PlayerProjectilePrefab is null in TarotContext. Cannot apply Exploding Projectiles Tarot Card.");
+            return;
+        }
+
+        if (_context.PlayerHomingProjectilePrefab == null)
+        {
+            Debug.LogError("PlayerHomingProjectilePrefab is null in TarotContext. Cannot apply Exploding Projectiles Tarot Card.");
+            return;
+        }
+
+        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetIsExplodingProjectile(true);
+        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetExplosionDamage(_explosionDamage);
+
+        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetIsExplodingProjectile(true);
+        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetExplosionDamage(_explosionDamage);
     }
 
     /// <summary>
@@ -64,6 +80,7 @@ public class ExplodingProjectilesTarotCard : TarotCard
             return;
         }
 
-        _context.BaseProjectileBehavior.SetIsExplodingProjectile(false);
+        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetIsExplodingProjectile(false);
+        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetIsExplodingProjectile(false);
     }
 }
