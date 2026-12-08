@@ -57,3 +57,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
   projectileImpactSFX:
   - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
+  roomLockSFX: {fileID: 8300000, guid: 951af227431a2cb4c9e7a46d22898c06, type: 3}
