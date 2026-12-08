@@ -228,6 +228,38 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Freezes the run while the card reward screen is open. Called by the reward screen once its
+    /// delay after the room clear has passed.
+    /// </summary>
+    /// <returns>
+    /// (bool) true if the game is now in the card reward state; false if no run is in play
+    /// (e.g. the player died during the delay), in which case the screen should not open
+    /// </returns>
+    public bool OpenCardReward()
+    {
+        if (stateManager.GetCurrentState() != GameState.inPlay)
+        {
+            return false;
+        }
+
+        stateManager.SetState(GameState.cardReward);
+        return stateManager.GetCurrentState() == GameState.cardReward;
+    }
+
+    /// <summary>
+    /// Resumes the run after the player picks or skips a card.
+    /// </summary>
+    public void CloseCardReward()
+    {
+        if (stateManager.GetCurrentState() != GameState.cardReward)
+        {
+            return;
+        }
+
+        stateManager.SetState(GameState.inPlay);
+    }
+
+    /// <summary>
     /// A method that either pauses or unpauses the game depending on the current state.
     /// Remembers which state the pause was entered from, so unpausing returns to the tutorial
     /// rather than dropping into inPlay.
