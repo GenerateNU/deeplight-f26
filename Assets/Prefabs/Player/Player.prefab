@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 3916973358770425570}
   - component: {fileID: 2620671083406906571}
   - component: {fileID: 7649075426418608819}
+  - component: {fileID: -7951557113249869285}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -304,7 +305,6 @@ MonoBehaviour:
   cameraTarget: {fileID: 6121719731086876696}
   topClampAngle: 60
   bottomClampAngle: -30
-  lookSensitivity: 0.1
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 3699960463129099563}
@@ -326,6 +326,10 @@ MonoBehaviour:
   dashAudio: {fileID: 1387026051463401681}
   jumpAudio: {fileID: 8860229117311641758}
   parryAudio: {fileID: 8089984745553858171}
+  mouseSensitivity: 2
+  controllerSensitivity: 200
+  playerInput: {fileID: 0}
+  mouseDegreesPerPixel: 0.02
 --- !u!114 &5198529328977189689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,6 +361,12 @@ MonoBehaviour:
   spawnDistance: 2
   firePoint: {fileID: 3430827136436487073}
   maxAimDistance: 100
+  holdToShoot: 0
+  fallbackFireInterval: 0.25
+  useAttackRateStat: 0
+  enforceFireRateOnClick: 1
+  statHandler: {fileID: 0}
+  playerInput: {fileID: 0}
   playerAnimator: {fileID: 8464517839119185545}
 --- !u!114 &3916973358770425570
 MonoBehaviour:
@@ -559,6 +569,18 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &-7951557113249869285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681494135699162726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17b880bb40d7540b8a952bdc05351bee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathNotifier
 --- !u!1 &4004769094048296445
 GameObject:
   m_ObjectHideFlags: 0

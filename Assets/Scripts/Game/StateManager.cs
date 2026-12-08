@@ -315,6 +315,8 @@ public class StateManager : MonoBehaviour
     private void DeathState()
     {
         AudioListener.pause = false;
+        Time.timeScale = 0f;
+        AudioManager.Instance?.FadeOutMusic();
     }
 
     /// <summary>
