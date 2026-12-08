@@ -49,9 +49,17 @@ MonoBehaviour:
   spatialMinDistance: 2
   spatialMaxDistance: 40
   menuMusic: {fileID: 8300000, guid: f5c1c3ed7619abd4aa58634da83e8fe8, type: 3}
-  gameplayMusic: {fileID: 8300000, guid: 97bfe86d6282ec24c8e8346ec6371c94, type: 3}
+  gameplayPlaylist:
+  - {fileID: 8300000, guid: 71f994d2a90d643f08497a84ba84420b, type: 3}
+  - {fileID: 8300000, guid: 88931d53b19404179b05a1f7cfaea877, type: 3}
+  - {fileID: 8300000, guid: e5d1ac1d487344c76a94ebef0f1c2844, type: 3}
+  - {fileID: 8300000, guid: 4ccfa9ff758aa40e691584dcb43f1f67, type: 3}
+  - {fileID: 8300000, guid: 97bfe86d6282ec24c8e8346ec6371c94, type: 3}
   musicClipVolume: 0.5
-  gameplayAmbience: {fileID: 0}
+  ambiencePool:
+  - {fileID: 8300000, guid: 85194eca2124d4c758f4df2ccc71d0f1, type: 3}
+  - {fileID: 8300000, guid: f4d623f30a9004175b64d9095976647f, type: 3}
+  - {fileID: 8300000, guid: a6fbb223e02a54d659046fdfdfeb0185, type: 3}
   ambienceClipVolume: 0.4
   shootSFX:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
