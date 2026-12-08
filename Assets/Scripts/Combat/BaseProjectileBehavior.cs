@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
 public enum ProjectileType
@@ -28,11 +27,24 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     [SerializeField] private ProjectileType _type;
 
-    [Header("Projectile Cosmetics")]
+    [SerializeField] private GameObject enemyWhoShotThisProjectile;
 
-    [SerializeField] private AudioSource _projectileExplosionSFX;
+    MeshFilter meshFilter;
+    MeshRenderer meshRenderer;
 
-    // Internal Utilities
+    [Header("Reflected Projectile Visuals")]
+
+    [Tooltip("Optional. If both of these are assigned, the Resources paths below are never used.")]
+    [SerializeField] private Mesh _reflectedMesh;
+    [SerializeField] private Material _reflectedMaterial;
+
+    [Tooltip("Path under a folder named Resources, with no file extension. " +
+             "Used only for whichever of the two fields above is left empty. " +
+             "The mesh path may point at a model (.fbx) and the mesh inside it will be found.")]
+    [SerializeField] private string _reflectedMeshResourcePath;
+    [SerializeField] private string _reflectedMaterialResourcePath;
+
+    // ------------------------------------------ Internal Utilities ------------------------------------------ //
 
     private float _timer;
     private int _currentRemainingPierce;
@@ -43,7 +55,36 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     protected Rigidbody _rb;
 
+    private Mesh _originalMesh;
+    private Material _originalMaterial;
+
+    private Mesh _resolvedReflectedMesh;
+    private Material _resolvedReflectedMaterial;
+
+    private ProjectileType _initialType;
+
+    private static ThirdPersonController _playerController;
+    private static StatHandler _statHandler;
+
     // ----------------------------------------- Unity Defaults -------------------------------------------- //
+
+    /// <summary>
+    /// A method that runs once when this GameObject is created
+    /// </summary>
+    protected virtual void Awake()
+    {
+        TryGetComponent(out _rb);
+
+        meshFilter = GetComponent<MeshFilter>();
+        meshRenderer = GetComponent<MeshRenderer>();
+
+        _originalMesh = meshFilter.sharedMesh;
+        _originalMaterial = meshRenderer.sharedMaterial;
+
+        _initialType = _type;
+
+        ResolveReflectedVisuals();
+    }
 
     /// <summary>
     /// A method that runs once per frame
@@ -54,8 +95,6 @@ public class BaseProjectileBehavior : MonoBehaviour
 
         if (_timer <= 0f)
         {
-            //plays collision/fizz out sound effect
-            _projectileExplosionSFX.Play();
             DisableProjectile();
         }
     }
@@ -70,16 +109,29 @@ public class BaseProjectileBehavior : MonoBehaviour
             trail.Clear();
         }
 
+        // Undo anything a reflect changed on this instance before it was pooled.
+        _type = _initialType;
+
+        ResetProjectileMeshAndMaterial();
         SetProjectileStats();
+
         _timer = _currentProjectileLifespan;
-        _currentRemainingPierce = (int)_currentProjectilePierce;
+
+        // Use the stat-modified pierce, not the base value, or pierce upgrades do nothing.
+        _currentRemainingPierce = Mathf.Max(1, Mathf.RoundToInt(_currentProjectilePierce));
         _alreadyHit.Clear();
+
         Move();
     }
 
-    protected virtual void Awake()
+    /// <summary>
+    /// A method that runs when this GameObject is disabled, which for a pooled projectile is the
+    /// moment it is returned to the pool.
+    /// </summary>
+    private void OnDisable()
     {
-        TryGetComponent(out _rb);
+        // Don't carry a stale shooter reference into the next use of this object.
+        enemyWhoShotThisProjectile = null;
     }
 
     // --------------------------------------- Projectile Motion ------------------------------------------------//
@@ -99,7 +151,6 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     // --------------------------------------- Collision Behavior -----------------------------------------------//
 
-
     /// <Summary>
     /// Runs when the projectile is triggered by another collider. Checks if the object collided with is an enemy or player, and causes them to take damage
     /// depending on if the projectile came from the other. Reduces projectile's remaining pierce and disables it if pierce reaches 0.
@@ -110,6 +161,7 @@ public class BaseProjectileBehavior : MonoBehaviour
 
         if (otherCollider.CompareTag("Environment"))
         {
+            PlayExplosionSFX();
             DisableProjectile();
             return;
         }
@@ -131,12 +183,19 @@ public class BaseProjectileBehavior : MonoBehaviour
         // Hit something solid with no health (wall, floor, prop): stop here.
         if (!otherCollider.isTrigger && hc == null)
         {
+            PlayExplosionSFX();
             DisableProjectile();
             return;
         }
 
         if (hc != null)
         {
+            if (hc.gameObject.CompareTag("Player") && PlayerIsParrying())
+            {
+                ReflectProjectile();
+                return;
+            }
+
             if (_alreadyHit.TryGetValue(hc, out bool wasHead))
             {
                 // Already hit this target. Only upgrade body -> head, never double-dip.
@@ -154,9 +213,43 @@ public class BaseProjectileBehavior : MonoBehaviour
             _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
             {
+                PlayExplosionSFX();
                 DisableProjectile();
             }
         }
+    }
+
+    /// <Summary>
+    /// Turns an enemy projectile into a player projectile aimed back at whoever fired it, swaps in the
+    /// reflected visuals, and doubles its damage.
+    /// </Summary>
+    private void ReflectProjectile()
+    {
+        _type = ProjectileType.Player;
+
+        if (enemyWhoShotThisProjectile != null)
+        {
+            transform.LookAt(enemyWhoShotThisProjectile.transform.position);
+        }
+
+        SwitchProjectileMeshAndMaterial(_resolvedReflectedMesh, _resolvedReflectedMaterial);
+
+        _currentProjectileDamage *= 2;
+
+        Move();
+    }
+
+    /// <Summary>
+    /// True if the player is currently parrying. Resolves and caches the controller on first use.
+    /// </Summary>
+    private bool PlayerIsParrying()
+    {
+        if (_playerController == null)
+        {
+            _playerController = FindAnyObjectByType<ThirdPersonController>();
+        }
+
+        return _playerController != null && _playerController.ParryActive();
     }
 
     /// <summary>
@@ -168,6 +261,109 @@ public class BaseProjectileBehavior : MonoBehaviour
         {
             ObjectPool.instance.ReturnPooledObject(gameObject);
         }
+    }
+
+    /// <Summary>
+    /// Plays the fizzle/impact sound at the projectile's position. Played through the AudioManager
+    /// so the sound isn't cut off when this projectile is returned to the pool.
+    /// Only player projectiles (including reflected ones) make a sound for now.
+    /// </Summary>
+    private void PlayExplosionSFX()
+    {
+        // TODO: play a sound when an enemy projectile hits the player. Needs its own SFX (not the
+        // player impact sound): add a clip + macro to AudioManager, e.g. PlayPlayerHit().
+        if (_type != ProjectileType.Player)
+        {
+            return;
+        }
+
+        AudioManager.Instance?.PlayProjectileImpact(transform.position);
+    }
+
+    // ------------------------------------- Switching Projectile Mesh/Material -------------------------------------------//
+
+    /// <summary>
+    /// Switches the projectile's mesh and material to the given ones, if they are not null. If either is null, that property is left unchanged.
+    /// </summary>
+    /// <param name="newMesh"></param> the new mesh to use for the projectile. If null, the projectile's mesh is not changed.
+    /// <param name="newMaterial"></param> the new material to use for the projectile. If null, the projectile's material is not changed.
+    public void SwitchProjectileMeshAndMaterial(Mesh newMesh, Material newMaterial)
+    {
+        if (meshFilter == null || meshRenderer == null)
+        {
+            return;
+        }
+
+        if (newMesh != null)
+        {
+            meshFilter.sharedMesh = newMesh;
+        }
+
+        if (newMaterial != null)
+        {
+            meshRenderer.sharedMaterial = newMaterial;
+        }
+    }
+
+    /// <summary>
+    /// Resets the projectile's mesh and material to the original ones it had when it was first created. This is useful for pooled projectiles that may have been reflected and had their visuals changed.
+    /// </summary>
+    private void ResetProjectileMeshAndMaterial()
+    {
+        if (meshFilter == null || meshRenderer == null)
+        {
+            return;
+        }
+
+        meshFilter.sharedMesh = _originalMesh;
+        meshRenderer.sharedMaterial = _originalMaterial;
+    }
+
+    /// <Summary>
+    /// Works out the mesh and material used for reflected projectiles, once, at Awake.
+    /// </Summary>
+    private void ResolveReflectedVisuals()
+    {
+        _resolvedReflectedMesh = _reflectedMesh;
+        _resolvedReflectedMaterial = _reflectedMaterial;
+
+        if (_resolvedReflectedMesh == null && !string.IsNullOrEmpty(_reflectedMeshResourcePath))
+        {
+            _resolvedReflectedMesh = LoadMeshFromModel(_reflectedMeshResourcePath);
+        }
+
+        if (_resolvedReflectedMaterial == null && !string.IsNullOrEmpty(_reflectedMaterialResourcePath))
+        {
+            _resolvedReflectedMaterial = Resources.Load<Material>(_reflectedMaterialResourcePath);
+        }
+
+        if (_resolvedReflectedMesh == null && _resolvedReflectedMaterial == null)
+        {
+            Debug.LogWarning(
+                $"{name}: reflected visuals unresolved, parried shots will keep their original look. " +
+                $"mesh={(_resolvedReflectedMesh == null ? "null" : _resolvedReflectedMesh.name)} " +
+                $"(path '{_reflectedMeshResourcePath}'), " +
+                $"material={(_resolvedReflectedMaterial == null ? "null" : _resolvedReflectedMaterial.name)} " +
+                $"(path '{_reflectedMaterialResourcePath}').",
+                this);
+        }
+    }
+
+    /// <Summary>
+    /// Loads a model asset (an .fbx, for instance) from Resources and returns the mesh its own MeshFilter uses.
+    /// </Summary>
+    private static Mesh LoadMeshFromModel(string resourcePath)
+    {
+        GameObject model = Resources.Load<GameObject>(resourcePath);
+
+        if (model == null)
+        {
+            return null;
+        }
+
+        MeshFilter modelFilter = model.GetComponentInChildren<MeshFilter>();
+
+        return modelFilter != null ? modelFilter.sharedMesh : null;
     }
 
     // --------------------------------------------- Projectile Stats -------------------------------------------------- //
@@ -184,23 +380,26 @@ public class BaseProjectileBehavior : MonoBehaviour
         _currentProjectilePierce = _baseProjectilePierce;
         _currentHeadshotMultiplier = _baseHeadshotMultiplier;
 
-        // TODO: per-enemy stat variance (e.g. stronger enemies sharing this prefab).
-        // The SetOnly* setters can't do this yet: they run after OnEnable, so timer and
-        // Move() have already used the defaults. Needs a single method that applies
-        // overrides and re-runs the timer/pierce reset and Move(). Enemy multipliers
-        // would live on AttackPatternRuntime, since the pattern asset is shared.
         if (_type == ProjectileType.Enemy)
         {
             return;
         }
-        else if (FindAnyObjectByType<StatHandler>() is StatHandler statHandler)
+
+        if (_statHandler == null)
         {
-            _currentProjectileDamage = (statHandler.GetStat(Stat.AttackDamage) != 0f) ? statHandler.GetStat(Stat.AttackDamage) * _baseProjectileDamage : _baseProjectileDamage;
-            _currentProjectileSpeed = (statHandler.GetStat(Stat.ProjectileSpeed) != 0f) ? statHandler.GetStat(Stat.ProjectileSpeed) * _baseProjectileSpeed : _baseProjectileSpeed;
-            _currentProjectileLifespan = (statHandler.GetStat(Stat.ProjectileLifespan) != 0f) ? statHandler.GetStat(Stat.ProjectileLifespan) * _baseProjectileLifespan : _baseProjectileLifespan;
-            _currentProjectilePierce = (statHandler.GetStat(Stat.ProjectilePierce) != 0f) ? statHandler.GetStat(Stat.ProjectilePierce) * _baseProjectilePierce : _baseProjectilePierce;
-            _currentHeadshotMultiplier = (statHandler.GetStat(Stat.HeadshotMultiplier) != 0f) ? statHandler.GetStat(Stat.HeadshotMultiplier) * _baseHeadshotMultiplier : _baseHeadshotMultiplier;
+            _statHandler = FindAnyObjectByType<StatHandler>();
         }
+
+        if (_statHandler == null)
+        {
+            return;
+        }
+
+        _currentProjectileDamage = (_statHandler.GetStat(Stat.AttackDamage) != 0f) ? _statHandler.GetStat(Stat.AttackDamage) * _baseProjectileDamage : _baseProjectileDamage;
+        _currentProjectileSpeed = (_statHandler.GetStat(Stat.ProjectileSpeed) != 0f) ? _statHandler.GetStat(Stat.ProjectileSpeed) * _baseProjectileSpeed : _baseProjectileSpeed;
+        _currentProjectileLifespan = (_statHandler.GetStat(Stat.ProjectileLifespan) != 0f) ? _statHandler.GetStat(Stat.ProjectileLifespan) * _baseProjectileLifespan : _baseProjectileLifespan;
+        _currentProjectilePierce = (_statHandler.GetStat(Stat.ProjectilePierce) != 0f) ? _statHandler.GetStat(Stat.ProjectilePierce) * _baseProjectilePierce : _baseProjectilePierce;
+        _currentHeadshotMultiplier = (_statHandler.GetStat(Stat.HeadshotMultiplier) != 0f) ? _statHandler.GetStat(Stat.HeadshotMultiplier) * _baseHeadshotMultiplier : _baseHeadshotMultiplier;
     }
 
     /// <Summary>
@@ -233,5 +432,16 @@ public class BaseProjectileBehavior : MonoBehaviour
     public void SetOnlyPierce(int pierce)
     {
         _currentProjectilePierce = pierce;
+    }
+
+    // ------------------------------------------------ Generic Setters -------------------------------------------------- //
+
+    /// <summary>
+    /// Sets the enemy who shot this projectile, so that it can be reflected back at them if the player parries it.
+    /// </summary>
+    /// <param name="enemy"></param> The GameObject of the enemy who shot this projectile. This is used to determine where to aim the projectile when it is reflected by the player.
+    public void SetEnemyWhoShotThisProjectile(GameObject enemy)
+    {
+        enemyWhoShotThisProjectile = enemy;
     }
 }

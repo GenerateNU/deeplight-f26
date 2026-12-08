@@ -16,6 +16,8 @@ public class RoomSpawner : MonoBehaviour
     [Header("Spawning")]
     [SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
     [SerializeField] private bool debugKeyEnabled = false;
+    [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
+    [SerializeField] private bool spawnOnStart = true;
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
@@ -31,11 +33,15 @@ public class RoomSpawner : MonoBehaviour
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
 
     /// <summary>
-    /// Runs at the start of the scene.
+    /// Runs at the start of the scene. Spawns the room's contents unless auto spawning was turned
+    /// off, which FloorBuilder does so it can spawn rooms itself in a fixed order.
     /// </summary>
     void Start()
     {
-        Spawn();
+        if (spawnOnStart)
+        {
+            Spawn();
+        }
     }
 
     /// <summary>
@@ -50,6 +56,16 @@ public class RoomSpawner : MonoBehaviour
     }
 
     // ---------------------------------------- ENEMY SPAWNING -----------------------------------//
+
+    /// <summary>
+    /// Stops this room from spawning its contents on Start. Call this right after instantiating
+    /// the room (before its Start runs) when something else will call Spawn, so the room does
+    /// not spawn twice or draw from the RNG out of order.
+    /// </summary>
+    public void DisableAutoSpawn()
+    {
+        spawnOnStart = false;
+    }
 
     /// <summary>
     /// Checks if there is room data, an rng. Then Despawns any entities still in
@@ -173,4 +189,22 @@ public class RoomSpawner : MonoBehaviour
         }
     }
 
+    // FOR TESTING PURPOSES CAN BE DELETED LATER
+    [ContextMenu("Debug: Kill All Enemies")]
+    private void DebugKillAll()
+    {
+        foreach (GameObject obj in spawnedObjects)
+        {
+            if (obj == null)
+            {
+                continue;
+            }
+
+            HealthComponent hp = obj.GetComponent<HealthComponent>();
+            if (hp != null)
+            {
+                hp.Damage(hp.GetCurrentHealth());
+            }
+        }
+    }
 }
