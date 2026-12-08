@@ -11,7 +11,8 @@ public class KillBox : MonoBehaviour
     {
         if (other.CompareTag("Player") && other.TryGetComponent(out HealthComponent playerHealth))
         {
-            playerHealth.Damage(playerHealth.GetCurrentHealth());
+            // Damage is scaled by the DamageTaken stat, so overshoot to guarantee a kill
+            playerHealth.Damage(playerHealth.GetMaxHealth() * 100);
         }
     }
 }

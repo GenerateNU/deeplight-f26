@@ -305,6 +305,8 @@ public class StateManager : MonoBehaviour
         {
             winScreen.SetActive(true);
         }
+
+        AudioManager.Instance?.PlayWin();
     }
 
     /// <summary>

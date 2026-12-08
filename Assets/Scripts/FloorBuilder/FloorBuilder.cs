@@ -27,7 +27,6 @@ public class FloorBuilder : MonoBehaviour
     private FloorLayout layout;
     private Dictionary<Vector2Int, RoomDoors> roomDoorsByPosition = new Dictionary<Vector2Int, RoomDoors>();
     private List<RoomSpawner> roomsGenerated = new List<RoomSpawner>();
-    private StateManager stateManager;
 
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
 
@@ -36,11 +35,6 @@ public class FloorBuilder : MonoBehaviour
     /// </summary>
     void Start()
     {
-        if (StateManager.Instance != null)
-        {
-            stateManager = StateManager.Instance;
-        }
-
         Build();
     }
 
@@ -184,6 +178,7 @@ public class FloorBuilder : MonoBehaviour
             }
         }
 
-        stateManager.SetState(GameState.win);
+        // Goes through GameManager so the win counts toward meta progression (OnRunEnded)
+        GameManager.Instance?.PlayerWonGame();
     }
 }
