@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     public static event Action<bool> OnRunEnded;
     public static event Action OnEnemyKilled;
+    public static event Action OnRoomEntered;
 
     // May need to adjust this for pausing on window close / alt-tab
     private GameState stateBeforePause;
@@ -120,6 +121,16 @@ public class GameManager : MonoBehaviour
     {
         currentRoom = from;
         nextRoom = to;
+        NotifyRoomEntered();
+    }
+
+    /// <summary>
+    /// Raises OnRoomEntered. Called by RoomEntryTrigger the first time the player walks into a room.
+    /// Static so it works even when there is no GameManager in the scene (e.g. test scenes).
+    /// </summary>
+    public static void NotifyRoomEntered()
+    {
+        OnRoomEntered?.Invoke();
     }
 
     /// <summary>
@@ -171,9 +182,6 @@ public class GameManager : MonoBehaviour
         stateManager.SetState(GameState.restart);
     }
 
-    // TODO: Nothing calls this method yet, so OnEnemyKilled never fires. Until it does, the On Kill
-    // tarot card and MetaProgression's kill tracking won't work. Fix: have enemy death call
-    // GameManager.Instance?.EnemyKilled() (e.g. subscribe to HealthComponent.OnDeath in EnemyBase).
     /// <summary>
     /// A method that is called when an enemy dies.
     /// </summary>
@@ -213,6 +221,7 @@ public class GameManager : MonoBehaviour
         Instance = null;
         OnRunEnded = null;
         OnEnemyKilled = null;
+        OnRoomEntered = null;
     }
 #endif
 }

@@ -11,4 +11,6 @@ public class TarotContext
 {
     public GameObject Player;
     public StatHandler StatsHandler;
+    public GameObject PlayerProjectilePrefab;
+    public GameObject PlayerHomingProjectilePrefab;
 }

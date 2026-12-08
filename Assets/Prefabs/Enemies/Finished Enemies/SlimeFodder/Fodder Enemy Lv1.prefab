@@ -210,6 +210,10 @@ MonoBehaviour:
   minRoamAngle: 50
   maxRoamAngle: 100
   roamTimeout: 5
+  sightBlockingLayers:
+    serializedVersion: 2
+    m_Bits: 9
+  abortAttackWhenSightLost: 0
   coreAttackPattern: {fileID: 11400000, guid: 6f98cc90367d2da4aa57c8526e6678f1, type: 2}
   firePoint: {fileID: 3032078776186972217}
   windupMultiplier: 2
