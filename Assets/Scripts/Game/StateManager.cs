@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// A class that manages the current state of the game, including transitions between menu, tutorial,
@@ -21,6 +22,10 @@ public class StateManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string gameplaySceneName = "Gameplay";
     [SerializeField] private string tutorialSceneName = "Tutorial";
+
+    [Header("Win and Lose Screens")]
+    [SerializeField] private GameObject winScreen;
+    [SerializeField] private GameObject playerHUD;
 
     private GameState state = GameState.mainMenu;
     private bool hasEnteredAState;
@@ -61,6 +66,15 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(mainMenuSceneName);
         }
+
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(false);
+        }
+        if(winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -91,6 +105,15 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(tutorialSceneName);
         }
+
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(false);
+        }
+        if(winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -105,6 +128,15 @@ public class StateManager : MonoBehaviour
         if (loadRoutine != null)
             StopCoroutine(loadRoutine);
         loadRoutine = StartCoroutine(LoadGameplayRoutine());
+
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(false);
+        }
+        if(winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     private IEnumerator LoadGameplayRoutine()
@@ -141,6 +173,15 @@ public class StateManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(true);
+        }
+        if(winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -149,6 +190,19 @@ public class StateManager : MonoBehaviour
     private void WinState()
     {
         AudioListener.pause = false;
+        Time.timeScale = 0f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        
+        if(winScreen != null)
+        {
+            winScreen.SetActive(true);
+        }
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -157,6 +211,10 @@ public class StateManager : MonoBehaviour
     private void DeathState()
     {
         AudioListener.pause = false;
+        if(playerHUD != null)
+        {
+            playerHUD.SetActive(false);
+        }
     }
 
     /// <summary>

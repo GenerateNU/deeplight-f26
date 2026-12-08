@@ -19,6 +19,7 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private int currentHealth = 100;
 
     private StatHandler _statHandler;
+    private GameManager _gameManager;
     /* needed for the last resort defence card which deals with reducing damage percentage wise
      When the damage is reduced or increased by 50%, the old version of Damage() always adds 
      0 damage because Mathf.RoundToInt() rounds to the nearest even int 
@@ -44,10 +45,16 @@ public class HealthComponent : MonoBehaviour
         if (CompareTag("Player"))
         {
             _statHandler = FindAnyObjectByType<StatHandler>();
+            _gameManager = FindAnyObjectByType<GameManager>();
         }
 
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if(_gameManager != null)
+        {
+            OnDeath += _gameManager.PlayerDied;
+        }
     }
 
     /// <summary>
@@ -111,6 +118,10 @@ public class HealthComponent : MonoBehaviour
                 currentHealth = 0;
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
                 OnDeath?.Invoke();
+                if(_gameManager != null)
+                {
+                    OnDeath -= _gameManager.PlayerDied;
+                }
             }
         }
     }
