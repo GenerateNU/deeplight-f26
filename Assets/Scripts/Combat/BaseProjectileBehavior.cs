@@ -43,6 +43,12 @@ public class BaseProjectileBehavior : MonoBehaviour
     MeshFilter meshFilter;
     MeshRenderer meshRenderer;
 
+    [Header("Explosion Settings")]
+    [SerializeField] private GameObject explosionPrefab;
+    private int _explosionDamage = 5;
+    [SerializeField] private float _explosionRadius = 3f;
+    [SerializeField] private LayerMask _enemyLayers;
+
     [Header("Reflected Projectile Visuals")]
 
     [Tooltip("Optional. If both of these are assigned, the Resources paths below are never used.")]
@@ -60,6 +66,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     private float _timer;
     private int _currentRemainingPierce;
     private readonly Dictionary<HealthComponent, bool> _alreadyHit = new Dictionary<HealthComponent, bool>();
+    private readonly HashSet<HealthComponent> _explosionHits = new HashSet<HealthComponent>();
 
     private int BodyDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage));
     private int HeadDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage * _currentHeadshotMultiplier));
@@ -74,6 +81,7 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     private static ThirdPersonController _playerController;
     private static StatHandler _statHandler;
+    private bool isExplodingProjectile = false;
 
     // ----------------------------------------- Unity Defaults -------------------------------------------- //
 
@@ -228,7 +236,6 @@ public class BaseProjectileBehavior : MonoBehaviour
 
             _currentRemainingPierce -= 1;
 
-            _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
             {
                 PlayExplosionSFX();
@@ -277,6 +284,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     {
         if (gameObject.activeSelf)
         {
+            Detonate(transform.position);
             ObjectPool.instance.ReturnPooledObject(gameObject);
         }
     }
@@ -296,6 +304,41 @@ public class BaseProjectileBehavior : MonoBehaviour
         }
 
         AudioManager.Instance?.PlayProjectileImpact(transform.position);
+    }
+
+    void Detonate(Vector3 point)
+    {
+        if (!isExplodingProjectile)
+        {
+            return;
+        }
+
+        if (explosionPrefab != null)
+        {
+            Instantiate(explosionPrefab, point, Quaternion.identity);
+        }
+
+        _explosionHits.Clear();
+
+        Collider[] inRadius = Physics.OverlapSphere(point, _explosionRadius, _enemyLayers);
+
+        foreach (Collider col in inRadius)
+        {
+            HealthComponent hc = col.GetComponentInParent<HealthComponent>();
+
+            // One enemy owns several colliders (body + EnemyHead), so only damage it once.
+            if (hc == null || !_explosionHits.Add(hc))
+            {
+                continue;
+            }
+
+            hc.Damage(_explosionDamage);
+
+            if (_type == ProjectileType.Player)
+            {
+                OnPlayerProjectileHitEnemy?.Invoke();
+            }
+        }
     }
 
     // ------------------------------------- Switching Projectile Mesh/Material -------------------------------------------//
@@ -463,5 +506,15 @@ public class BaseProjectileBehavior : MonoBehaviour
     public void SetEnemyWhoShotThisProjectile(GameObject enemy)
     {
         enemyWhoShotThisProjectile = enemy;
+    }
+
+    public void SetIsExplodingProjectile(bool isExploding)
+    {
+        isExplodingProjectile = isExploding;
+    }
+
+    public void SetExplosionDamage(int damage)
+    {
+        _explosionDamage = damage;
     }
 }
