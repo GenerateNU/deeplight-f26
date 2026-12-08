@@ -471,6 +471,12 @@ MonoBehaviour:
   - {fileID: 1060611712598282020, guid: f1f7bb72ee8b85744abce52c3c3788cb, type: 3}
   rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
   navMeshSurface: {fileID: 1800000070}
+  player: {fileID: 0}
+  floorMask:
+    serializedVersion: 2
+    m_Bits: 8
+  spawnHeightAboveFloor: 3
+  spawnRayStartHeight: 10
 --- !u!4 &1159819943
 Transform:
   m_ObjectHideFlags: 0
