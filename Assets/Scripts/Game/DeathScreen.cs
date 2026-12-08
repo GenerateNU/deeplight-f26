@@ -130,15 +130,15 @@ public class DeathScreen : MonoBehaviour
         fadeFinished = true;
     }
 
-  // ---------------------------------------- Restart ------------------------------------------ //
+    // ---------------------------------------- Restart ------------------------------------------ //
 
-  /// <summary>
-  /// Restarts the game when player presses "r"
-  /// </summary>
-  public void OnRestartPressed()
-  {
-    if (GameManager.Instance != null)
-    { GameManager.Instance.RestartRun(); }
-  }
+    /// <summary>
+    /// Restarts the game when player presses "r"
+    /// </summary>
+    public void OnRestartPressed()
+    {
+        if (GameManager.Instance != null)
+        { GameManager.Instance.RestartRun(); }
+    }
 
 }
