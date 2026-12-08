@@ -5926,13 +5926,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d89ca2acb3e36f4d9064b56bcaf7d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
+  stathandler: {fileID: 0}
   moveSpeed: 6
   jumpHeight: 5.2
   jumpCooldown: 0.1
-  sprintMultiplier: 2
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 917406007}
   groundCheckRadius: 0.1
   groundLayer:
@@ -5941,12 +5943,11 @@ MonoBehaviour:
   cameraTarget: {fileID: 2055630122}
   topClampAngle: 60
   bottomClampAngle: -30
-  lookSensitivity: 5
+  lookSensitivity: 0.2
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 501705140}
-  animatorRunningSpeed: 2
-  animatorWalkingSpeed: 1
+  animatorSpeed: 1
   playerAnimator: {fileID: 2136781744}
   dashPower: 20
   dashUpwardPower: 0
@@ -5954,9 +5955,13 @@ MonoBehaviour:
   dashCooldown: 0.5
   dashSpeedIncrease: 10
   orientation: {fileID: 2055630122}
+  dashTrail: {fileID: 0}
   allowAllDirections: 1
   disableGravity: 0
   resetVel: 1
+  dashCooldownBar: {fileID: 0}
+  cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  readyColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &501705139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6124,11 +6129,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796b2e13b9f631649bd766d8519cd603, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  projectileSpeed: 20
-  projectileRange: 20
   projectilePrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
   aimCamera: {fileID: 780596569}
   spawnDistance: 2
+  firePoint: {fileID: 0}
+  maxAimDistance: 100
   playerAnimator: {fileID: 2136781744}
 --- !u!1 &506182356
 GameObject:
@@ -19039,6 +19044,7 @@ MonoBehaviour:
   _onKillCard: {fileID: 0}
   _pierceCard: {fileID: 0}
   _decoyDashCard: {fileID: 11400000, guid: 7b83fa52e99ea4b8b84eb2cb30f1eee6, type: 2}
+  _homingProjectilesCard: {fileID: 11400000, guid: c76929a9e65a71344b6c7a01c6f3a89d, type: 2}
   _statHandler: {fileID: 2121935942}
   _player: {fileID: 501705135}
 --- !u!4 &1261973624
@@ -38017,6 +38023,9 @@ MonoBehaviour:
   - stat: 8
     baseValue: 1
     currentValue: 0
+  - stat: 9
+    baseValue: 1
+    currentValue: 0
   _potionsAcquired: []
 --- !u!4 &2121935943
 Transform:
@@ -38332,6 +38341,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a25b53ebf952cbd42bdce4c8c5a8847c, type: 3}
   m_PrefabInstance: {fileID: 787748784}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1700000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1159142834840146799, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_Name
+      value: Homing Test Fodder 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 24
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+--- !u!1001 &1700000002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1159142834840146799, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_Name
+      value: Homing Test Fodder 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+--- !u!1001 &1700000003
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1159142834840146799, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_Name
+      value: Homing Test Fodder 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252691822129522314, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -38351,3 +38435,6 @@ SceneRoots:
   - {fileID: 1261973624}
   - {fileID: 2018311381}
   - {fileID: 81590934}
+  - {fileID: 1700000001}
+  - {fileID: 1700000002}
+  - {fileID: 1700000003}
