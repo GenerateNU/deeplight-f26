@@ -11,7 +11,6 @@ public class RoomDoors : MonoBehaviour
     private RoomSpawner spawner;
     private List<Direction> connectedDirections = new List<Direction>();
     private Door[] doors = new Door[0];
-    private bool isCleared;
 
     [SerializeField] private AudioSource lockSFX;
 
@@ -41,6 +40,17 @@ public class RoomDoors : MonoBehaviour
         doors = GetComponentsInChildren<Door>(true);
 
         spawner.OnRoomCleared += HandleRoomCleared;
+    }
+
+    /// <summary>
+    /// Gets the spawner for this room
+    /// </summary>
+    /// <returns>
+    /// (RoomSpawner) the spawner given to Init, or null before Init runs
+    /// </returns>
+    public RoomSpawner GetSpawner()
+    {
+        return spawner;
     }
 
     /// <summary>
@@ -80,7 +90,6 @@ public class RoomDoors : MonoBehaviour
     /// </summary>
     private void HandleRoomCleared()
     {
-        isCleared = true;
         foreach (Door door in doors)
         {
             if (connectedDirections.Contains(door.GetSide()))
@@ -102,11 +111,12 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
-    /// Locks every door in this room, unless the room is already cleared
+    /// Locks every door in this room, unless the room is already cleared. The spawner owns the
+    /// cleared state, so a room that is despawned and respawned locks again
     /// </summary>
     public void LockAll()
     {
-        if (isCleared)
+        if (spawner != null && spawner.IsCleared)
         {
             return;
         }
@@ -114,6 +124,10 @@ public class RoomDoors : MonoBehaviour
         foreach (Door door in doors)
         {
             door.Lock();
+        }
+
+        if (doors.Length > 0 && lockSFX != null)
+        {
             lockSFX.Play();
         }
     }
