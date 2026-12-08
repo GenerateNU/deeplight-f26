@@ -217,16 +217,16 @@ public class BaseProjectileBehavior : MonoBehaviour
 
             _alreadyHit[hc] = isHead;
             hc.Damage(isHead ? HeadDamage() : BodyDamage());
-                if (_type == ProjectileType.Player)
-                {
-                    OnPlayerProjectileHitEnemy?.Invoke();
-                }
-                else
-                {
-                    OnEnemyProjectileHitPlayer?.Invoke();
-                }
+            if (_type == ProjectileType.Player)
+            {
+                OnPlayerProjectileHitEnemy?.Invoke();
+            }
+            else
+            {
+                OnEnemyProjectileHitPlayer?.Invoke();
+            }
 
-                _currentRemainingPierce -= 1;
+            _currentRemainingPierce -= 1;
 
             _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
