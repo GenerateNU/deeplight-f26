@@ -16363,6 +16363,70 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &972404339
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 972404341}
+  - component: {fileID: 972404340}
+  m_Layer: 0
+  m_Name: NavMesh Surface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &972404340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972404339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 6ec64e1f329eee24ebbf43bfc0ae1020, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &972404341
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972404339}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.77851, y: 0, z: 4.54814}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &977247551
 Mesh:
   m_ObjectHideFlags: 0
@@ -19081,9 +19145,12 @@ MonoBehaviour:
   _lastResortDefenceTarotCard: {fileID: 0}
   _homingProjectilesCard: {fileID: 0}
   _riposteCard: {fileID: 0}
-  _healOnParryCard: {fileID: 11400000, guid: c8c4cf10b73f4523a3616bc8632658e6, type: 2}
+  _healOnParryCard: {fileID: 0}
+  _explodingProjectilesCard: {fileID: 11400000, guid: 26e53c1cc40ed7a44b3e7d0f72e115a8, type: 2}
   _statHandler: {fileID: 2121935942}
   _player: {fileID: 501705135}
+  _playerProjectilePrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
+  _playerHomingProjectilePrefab: {fileID: 8931730060002203270, guid: ecf77c8a6f76e3a4aa3590a8efcaaeab, type: 3}
 --- !u!4 &1261973624
 Transform:
   m_ObjectHideFlags: 0
@@ -38521,3 +38588,4 @@ SceneRoots:
   - {fileID: 1700000001}
   - {fileID: 1700000002}
   - {fileID: 1700000003}
+  - {fileID: 972404341}

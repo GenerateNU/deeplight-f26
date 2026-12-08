@@ -20,16 +20,20 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private RiposteTarotCard _riposteCard;
     [SerializeField] private HealOnParry _healOnParryCard;
 
+    [SerializeField] private ExplodingProjectilesTarotCard _explodingProjectilesCard;
+
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
     [SerializeField] private GameObject _player;
+    [SerializeField] private GameObject _playerProjectilePrefab;
+    [SerializeField] private GameObject _playerHomingProjectilePrefab;
 
     private TarotContext _context;
     private HealthComponent _playerHealth;
 
     void Start()
     {
-        _context = new TarotContext { Player = _player, StatsHandler = _statHandler };
+        _context = new TarotContext { Player = _player, StatsHandler = _statHandler, PlayerProjectilePrefab = _playerProjectilePrefab, PlayerHomingProjectilePrefab = _playerHomingProjectilePrefab };
         _playerHealth = _player.GetComponent<HealthComponent>();
 
         if (_onKillCard != null)
@@ -90,6 +94,12 @@ public class TarotCardTester : MonoBehaviour
         {
             _healOnParryCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _healOnParryCard.CardName);
+        }
+
+        if (_explodingProjectilesCard != null)
+        {
+            _explodingProjectilesCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _explodingProjectilesCard.CardName);
         }
     }
 
@@ -184,6 +194,26 @@ public class TarotCardTester : MonoBehaviour
         if (_healOnParryCard != null)
         {
             _healOnParryCard.RemoveTarotCard();
+        }
+
+        if (_homingProjectilesCard != null)
+        {
+            _homingProjectilesCard.RemoveTarotCard();
+        }
+
+        if (_riposteCard != null)
+        {
+            _riposteCard.RemoveTarotCard();
+        }
+
+        if (_healOnParryCard != null)
+        {
+            _healOnParryCard.RemoveTarotCard();
+        }
+
+        if (_explodingProjectilesCard != null)
+        {
+            _explodingProjectilesCard.RemoveTarotCard();
         }
     }
 }
