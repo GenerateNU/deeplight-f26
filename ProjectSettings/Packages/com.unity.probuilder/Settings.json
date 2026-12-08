@@ -89,12 +89,12 @@
             {
                 "type": "System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "ShapeBuilder.ActiveShapeIndex",
-                "value": "{\"m_Value\":7}"
+                "value": "{\"m_Value\":5}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cube",
-                "value": "{\"m_Value\":{\"x\":6.903189659118652,\"y\":3.1829733848571779,\"z\":-5.009450912475586}}"
+                "value": "{\"m_Value\":{\"x\":-1.2651739120483399,\"y\":-0.07280709594488144,\"z\":-1.707594871520996}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
@@ -104,12 +104,12 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Sphere",
-                "value": "{\"m_Value\":{\"x\":0.8817272186279297,\"y\":0.7151954174041748,\"z\":0.8210029602050781}}"
+                "value": "{\"m_Value\":{\"x\":-1.3868738412857056,\"y\":0.12184524536132813,\"z\":1.3155803680419922}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Prism",
-                "value": "{\"m_Value\":{\"x\":0.877619743347168,\"y\":0.9832146167755127,\"z\":0.700160026550293}}"
+                "value": "{\"m_Value\":{\"x\":17.200000762939454,\"y\":5.700004577636719,\"z\":-5.000002384185791}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
@@ -119,7 +119,7 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cylinder",
-                "value": "{\"m_Value\":{\"x\":-1.9121894836425782,\"y\":6.715276718139648,\"z\":-2.1864333152770998}}"
+                "value": "{\"m_Value\":{\"x\":0.02222728729248047,\"y\":2.2507705688476564,\"z\":-0.02394711971282959}}"
             },
             {
                 "type": "UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
