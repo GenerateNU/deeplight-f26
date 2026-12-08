@@ -11,6 +11,7 @@ using UnityEngine.UI;
 public class ThirdPersonController : MonoBehaviour
 {
     [Header("Stats")]
+    [SerializeField] private StatHandler stathandler;
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpHeight = 6.2f;
     [SerializeField] private float jumpCooldown = .1f;
@@ -106,6 +107,11 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        if (stathandler == null)
+        {
+            stathandler = GetComponent<StatHandler>();
+        }
+
         if (rb == null)
         {
             Debug.LogError("No Rigidbody found, disabling ThirdPersonController.");
@@ -275,7 +281,8 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void Move()
     {
-        float targetSpeed = moveSpeed * move.magnitude;
+        float speedMultiplier = stathandler != null ? stathandler.GetStat(Stat.MovementSpeed) : 1f;
+        float targetSpeed = moveSpeed * move.magnitude * speedMultiplier;
 
         playerAnimator.speed = animatorSpeed;
 
@@ -495,20 +502,30 @@ public class ThirdPersonController : MonoBehaviour
     /// <returns> A vector of the direction the player should dash </returns>
     private Vector3 GetDirection(Transform forwardT)
     {
-        float horizontalInput = Input.GetAxisRaw("Horizontal");
-        float verticalInput = Input.GetAxisRaw("Vertical");
-        Vector3 direction = new Vector3();
+        float horizontalInput = move.x;
+        float verticalInput = move.y;
+        // flatten the axes first so camera pitch doesn't change the weighting between forward and right
+        Vector3 flatForward = Vector3.ProjectOnPlane(forwardT.forward, Vector3.up);
+        if (flatForward.sqrMagnitude < 0.0001f)
+        {
+            // camera looking straight up/down: fall back to the player's own facing
+            flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        }
+        flatForward.Normalize();
+        Vector3 flatRight = Vector3.ProjectOnPlane(forwardT.right, Vector3.up).normalized;
+
+        Vector3 direction;
         if (allowAllDirections)
         {
-            direction = forwardT.forward * verticalInput + forwardT.right * horizontalInput;
+            direction = flatForward * verticalInput + flatRight * horizontalInput;
         }
         else
         {
-            direction = forwardT.forward;
+            direction = flatForward;
         }
-        if (verticalInput == 0 && horizontalInput == 0)
+        if (move.sqrMagnitude < 0.01f)
         {
-            direction = forwardT.forward;
+            direction = flatForward;
         }
         return direction.normalized;
     }

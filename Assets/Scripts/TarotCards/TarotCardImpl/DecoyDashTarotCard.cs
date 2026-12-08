@@ -15,7 +15,6 @@ public class DecoyDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Decoy Dash");
             return "The Decoy Dash";
         }
     }
@@ -24,7 +23,6 @@ public class DecoyDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player dashes, a clone of the player will appear, distracting enemies for 2 seconds. Only one decoy can exist at a time.");
             return "When the player dashes, a clone of the player will appear, distracting enemies for 2 seconds. Only one decoy can exist at a time.";
 
         }
@@ -34,7 +32,6 @@ public class DecoyDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Epic);
             return CardRarity.Epic;
         }
     }
