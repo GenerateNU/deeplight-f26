@@ -314,7 +314,7 @@ MonoBehaviour:
   dashPower: 20
   dashUpwardPower: 0
   dashDuration: 0.4
-  dashCooldown: 0.5
+  dashCooldown: 1.2
   dashSpeedIncrease: 10
   orientation: {fileID: 6121719731086876696}
   dashTrail: {fileID: 7649075426418608819}

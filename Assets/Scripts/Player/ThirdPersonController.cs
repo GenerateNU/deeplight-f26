@@ -475,8 +475,9 @@ public class ThirdPersonController : MonoBehaviour
         Invoke(nameof(ResetDash), dashDuration);
 
         canDash = false;
-        StartCoroutine(DashCooldown());
-        StartCoroutine(AnimateDashBar());
+        float cooldown = CurrentDashCooldown();
+        StartCoroutine(DashCooldown(cooldown));
+        StartCoroutine(AnimateDashBar(cooldown));
     }
 
     /// <summary>
@@ -522,18 +523,28 @@ public class ThirdPersonController : MonoBehaviour
     /// <returns>
     /// An <see cref="System.Collections.IEnumerator"/> object that can be used to iterate through the collection.
     /// </returns>
-    private IEnumerator DashCooldown()
+    private IEnumerator DashCooldown(float cooldown)
     {
         yield return new WaitForSeconds(dashDuration);
 
-        yield return new WaitForSeconds(dashCooldown);
+        yield return new WaitForSeconds(cooldown);
         canDash = true;
     }
 
-    //coroutine that tracks the dash cooldown and applies value to DashbarFill
-    private IEnumerator AnimateDashBar()
+    /// <summary>
+    /// The dash cooldown after potions/tarot cards, from the DashCooldown stat (a multiplier on dashCooldown)
+    /// </summary>
+    /// <returns> Seconds to wait after a dash ends before the player can dash again </returns>
+    private float CurrentDashCooldown()
     {
-        float totalTime = dashDuration + dashCooldown;
+        float multiplier = stathandler != null ? stathandler.GetStat(Stat.DashCooldown) : 1f;
+        return dashCooldown * Mathf.Max(0f, multiplier);
+    }
+
+    //coroutine that tracks the dash cooldown and applies value to DashbarFill
+    private IEnumerator AnimateDashBar(float cooldown)
+    {
+        float totalTime = dashDuration + cooldown;
         float elapsed = 0f;
 
         SetDashBar(0f);
@@ -592,6 +603,16 @@ public class ThirdPersonController : MonoBehaviour
     public void NotifyParrySuccess()
     {
         OnParrySuccess?.Invoke();
+    }
+
+    /// <summary>
+    /// The parry window after potions/tarot cards, from the ParryWindow stat (a multiplier on parryInvincibilityFrames)
+    /// </summary>
+    /// <returns> Number of physics ticks the parry lasts, at least 1 </returns>
+    private int CurrentParryFrames()
+    {
+        float multiplier = stathandler != null ? stathandler.GetStat(Stat.ParryWindow) : 1f;
+        return Mathf.Max(1, Mathf.RoundToInt(parryInvincibilityFrames * multiplier));
     }
 
     private IEnumerator ParryCooldown()
@@ -687,7 +708,7 @@ public class ThirdPersonController : MonoBehaviour
                 parryAudio.Play();
             }
 
-            invincibilityFramesRemaining = parryInvincibilityFrames;
+            invincibilityFramesRemaining = CurrentParryFrames();
             parrying = true;
             canParry = false;
             StartCoroutine(ParryCooldown());
