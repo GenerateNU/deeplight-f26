@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 
 public enum ProjectileType
@@ -9,6 +11,12 @@ public enum ProjectileType
 
 public class BaseProjectileBehavior : MonoBehaviour
 {
+    // Fires when a player projectile damages an enemy.
+    public static event Action OnPlayerProjectileHitEnemy;
+
+    // Fires when an enemy projectile hits the player. 
+    public static event Action OnEnemyProjectileHitPlayer;
+
     [Header("Projectile Stats")]
 
     [SerializeField] private int _baseProjectileDamage = 1;
@@ -209,6 +217,16 @@ public class BaseProjectileBehavior : MonoBehaviour
 
             _alreadyHit[hc] = isHead;
             hc.Damage(isHead ? HeadDamage() : BodyDamage());
+                if (_type == ProjectileType.Player)
+                {
+                    OnPlayerProjectileHitEnemy?.Invoke();
+                }
+                else
+                {
+                    OnEnemyProjectileHitPlayer?.Invoke();
+                }
+
+                _currentRemainingPierce -= 1;
 
             _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
