@@ -169,7 +169,7 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
-        UpdateWalkAudio();   
+        UpdateWalkAudio();
 
         if (invincibilityFramesRemaining > 0)
         {
@@ -669,7 +669,7 @@ public class ThirdPersonController : MonoBehaviour
         {
             Debug.Log("Player Parried!");
 
-            if(parryAudio != null)
+            if (parryAudio != null)
             {
                 parryAudio.Play();
             }
