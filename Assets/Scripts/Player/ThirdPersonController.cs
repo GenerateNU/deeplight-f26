@@ -90,6 +90,10 @@ public class ThirdPersonController : MonoBehaviour
 
     // Movement-Related Variables //
     private bool isGrounded = true;
+    // seconds spent off the ground; a landing sound only plays after a real fall/jump, not when
+    // the ground check flickers on uneven floors
+    private float airTime;
+    private const float minAirTimeForLandSound = 0.2f;
     private bool canJump = true;
     private bool isJumpHeld;
     private float currentSpeed = 0f;
@@ -215,7 +219,21 @@ public class ThirdPersonController : MonoBehaviour
     /// </summary>
     private void GroundedCheck()
     {
+        bool wasGrounded = isGrounded;
         isGrounded = Physics.CheckSphere(groundCheckPoint.position, groundCheckRadius, groundLayer);
+
+        if (!isGrounded)
+        {
+            airTime += Time.deltaTime;
+        }
+        else
+        {
+            if (!wasGrounded && airTime >= minAirTimeForLandSound)
+            {
+                AudioManager.Instance?.PlayLand();
+            }
+            airTime = 0f;
+        }
 
         //PLACEHOLDER - USED FOR ANIMATOR, edge cases with falling so doing it the dumb dumb way
         //playerAnimator.SetBool("isJumping", false);

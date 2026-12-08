@@ -19,6 +19,7 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private int currentHealth = 100;
 
     private StatHandler _statHandler;
+    private GameManager _gameManager;
 
     // maxHealth before the MaxHealth stat is applied, so potions scale from the original value
     private int _baseMaxHealth;
@@ -49,6 +50,7 @@ public class HealthComponent : MonoBehaviour
         if (CompareTag("Player"))
         {
             _statHandler = FindAnyObjectByType<StatHandler>();
+            _gameManager = FindAnyObjectByType<GameManager>();
             if (_statHandler != null)
             {
                 _statHandler.OnStatChanged += HandleStatChanged;
@@ -58,6 +60,11 @@ public class HealthComponent : MonoBehaviour
 
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (_gameManager != null)
+        {
+            OnDeath += _gameManager.PlayerDied;
+        }
     }
 
     /// <summary>
@@ -145,16 +152,30 @@ public class HealthComponent : MonoBehaviour
         {
             int newHealth = currentHealth - damageVal;
 
+            bool isPlayer = CompareTag("Player");
+
             if (newHealth > 0)
             {
                 currentHealth = newHealth;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayPlayerHurt();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
             }
             else
             {
                 currentHealth = 0;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayGameOver();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
                 OnDeath?.Invoke();
+                if (_gameManager != null)
+                {
+                    OnDeath -= _gameManager.PlayerDied;
+                }
             }
         }
     }

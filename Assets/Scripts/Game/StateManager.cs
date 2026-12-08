@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// A class that manages the current state of the game, including transitions between menu, tutorial,
@@ -30,6 +31,9 @@ public class StateManager : MonoBehaviour
              "even when the scene loads faster. 0 shows it only for as long as the real load takes.")]
     [Min(0f)]
     [SerializeField] private float minimumLoadTime = 1.5f;
+
+    [Header("Win and Lose Screens")]
+    [SerializeField] private GameObject winScreen;
 
     private GameState state = GameState.mainMenu;
     private bool hasEnteredAState;
@@ -116,6 +120,10 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(mainMenuSceneName);
         }
+        if (winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -146,6 +154,10 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(tutorialSceneName);
         }
+        if (winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -174,6 +186,10 @@ public class StateManager : MonoBehaviour
         if (loadRoutine != null)
             StopCoroutine(loadRoutine);
         loadRoutine = StartCoroutine(LoadRoutine(sceneToLoad));
+        if (winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     private IEnumerator LoadRoutine(string targetScene)
@@ -254,6 +270,10 @@ public class StateManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        if (winScreen != null)
+        {
+            winScreen.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -276,6 +296,17 @@ public class StateManager : MonoBehaviour
     private void WinState()
     {
         AudioListener.pause = false;
+        Time.timeScale = 0f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (winScreen != null)
+        {
+            winScreen.SetActive(true);
+        }
+
+        AudioManager.Instance?.PlayWin();
     }
 
     /// <summary>
@@ -284,6 +315,8 @@ public class StateManager : MonoBehaviour
     private void DeathState()
     {
         AudioListener.pause = false;
+        Time.timeScale = 0f;
+        AudioManager.Instance?.FadeOutMusic();
     }
 
     /// <summary>
