@@ -294,7 +294,7 @@ MonoBehaviour:
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
-  parryInvincibilityFrames: 15
+  parryInvincibilityFrames: 20
   parryCooldown: 3
   groundCheckPoint: {fileID: 3138587746211613604}
   groundCheckRadius: 0.1
@@ -304,16 +304,15 @@ MonoBehaviour:
   cameraTarget: {fileID: 6121719731086876696}
   topClampAngle: 60
   bottomClampAngle: -30
-  lookSensitivity: 0.1
   wallCheckDistance: 0.1
-  maxWalkableNormalY: 0.7
+  maxWalkableNormalY: 0.4
   rb: {fileID: 3699960463129099563}
   animatorSpeed: 1
   playerAnimator: {fileID: 8464517839119185545}
   dashPower: 20
   dashUpwardPower: 0
   dashDuration: 0.4
-  dashCooldown: 1.2
+  dashCooldown: 2
   dashSpeedIncrease: 10
   orientation: {fileID: 6121719731086876696}
   dashTrail: {fileID: 7649075426418608819}
@@ -326,6 +325,10 @@ MonoBehaviour:
   dashAudio: {fileID: 1387026051463401681}
   jumpAudio: {fileID: 8860229117311641758}
   parryAudio: {fileID: 8089984745553858171}
+  mouseSensitivity: 2
+  controllerSensitivity: 200
+  playerInput: {fileID: 0}
+  mouseDegreesPerPixel: 0.02
 --- !u!114 &5198529328977189689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,6 +360,12 @@ MonoBehaviour:
   spawnDistance: 2
   firePoint: {fileID: 3430827136436487073}
   maxAimDistance: 100
+  holdToShoot: 0
+  fallbackFireInterval: 0.25
+  useAttackRateStat: 1
+  enforceFireRateOnClick: 1
+  statHandler: {fileID: 0}
+  playerInput: {fileID: 0}
   playerAnimator: {fileID: 8464517839119185545}
 --- !u!114 &3916973358770425570
 MonoBehaviour:
@@ -377,7 +386,7 @@ MonoBehaviour:
     minPotionMultiplier: 0
     maxPotionMultiplier: 2.5
   - stat: 1
-    baseValue: 1
+    baseValue: 5
     currentValue: 0
     minPotionMultiplier: 0
     maxPotionMultiplier: 100

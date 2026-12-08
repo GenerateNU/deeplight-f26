@@ -5176,11 +5176,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70e5f5eecf86ef34f89dc56cf9a512d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectileBehavior
-  _baseProjectileDamage: 20
-  _baseProjectileSpeed: 60
-  _baseProjectileLifespan: 3
+  _baseProjectileDamage: 5
+  _baseProjectileSpeed: 50
+  _baseProjectileLifespan: 5
   _baseProjectilePierce: 1
-  _baseHeadshotMultiplier: 2
+  _baseHeadshotMultiplier: 1
   _type: 0
   enemyWhoShotThisProjectile: {fileID: 0}
   explosionPrefab: {fileID: 1575038722878689804, guid: bcc8e502239c86047b818489f34eca1b, type: 3}
@@ -5192,10 +5192,10 @@ MonoBehaviour:
   _reflectedMaterial: {fileID: 0}
   _reflectedMeshResourcePath: 
   _reflectedMaterialResourcePath: 
-  homingTurnRate: 120
-  lockOnTime: 0.2
+  homingTurnRate: 180
+  lockOnTime: 0.1
   lockOnRange: 20
-  lockOnConeAngle: 60
+  lockOnConeAngle: 75
   reacquireInterval: 0.1
   enemyLayer:
     serializedVersion: 2
