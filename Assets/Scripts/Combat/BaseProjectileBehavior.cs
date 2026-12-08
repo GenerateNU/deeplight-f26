@@ -128,7 +128,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// A method that runs when this GameObject is disabled, which for a pooled projectile is the
     /// moment it is returned to the pool.
     /// </summary>
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         // Don't carry a stale shooter reference into the next use of this object.
         enemyWhoShotThisProjectile = null;
