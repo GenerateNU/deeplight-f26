@@ -14,10 +14,10 @@ public class RoomSpawner : MonoBehaviour
     [SerializeField] private RngStreamsConfig rngConfig;
 
     [Header("Spawning")]
-    [SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
-    [SerializeField] private bool debugKeyEnabled = false;
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
+
+    [SerializeField] private AudioSource roomClearSFX;
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
@@ -39,17 +39,6 @@ public class RoomSpawner : MonoBehaviour
     void Start()
     {
         if (spawnOnStart)
-        {
-            Spawn();
-        }
-    }
-
-    /// <summary>
-    /// Runs once per frame.
-    /// </summary>
-    void Update()
-    {
-        if (debugKeyEnabled && Input.GetKeyDown(debugSpawnKey))
         {
             Spawn();
         }
@@ -185,6 +174,7 @@ public class RoomSpawner : MonoBehaviour
         if (enemyCount <= 0)
         {
             OnRoomCleared?.Invoke();
+            roomClearSFX.Play();
             Debug.Log("Room cleared");
         }
     }

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 
 public enum ProjectileType
@@ -9,6 +11,15 @@ public enum ProjectileType
 
 public class BaseProjectileBehavior : MonoBehaviour
 {
+    // Fires when a player projectile damages an enemy.
+    public static event Action OnPlayerProjectileHitEnemy;
+
+    // Fires when an enemy projectile hits the player.
+    public static event Action OnEnemyProjectileHitPlayer;
+
+    // Fires when a player shoots a projectile
+    public static event Action OnPlayerProjectileFired;
+
     [Header("Projectile Stats")]
 
     [SerializeField] private int _baseProjectileDamage = 1;
@@ -32,6 +43,11 @@ public class BaseProjectileBehavior : MonoBehaviour
     MeshFilter meshFilter;
     MeshRenderer meshRenderer;
 
+    [Header("Explosion Settings")]
+    [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private float _explosionRadius = 3f;
+    [SerializeField] private LayerMask _enemyLayers;
+
     [Header("Reflected Projectile Visuals")]
 
     [Tooltip("Optional. If both of these are assigned, the Resources paths below are never used.")]
@@ -49,6 +65,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     private float _timer;
     private int _currentRemainingPierce;
     private readonly Dictionary<HealthComponent, bool> _alreadyHit = new Dictionary<HealthComponent, bool>();
+    private readonly HashSet<HealthComponent> _explosionHits = new HashSet<HealthComponent>();
 
     private int BodyDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage));
     private int HeadDamage() => Mathf.Max(1, Mathf.RoundToInt(_currentProjectileDamage * _currentHeadshotMultiplier));
@@ -65,6 +82,21 @@ public class BaseProjectileBehavior : MonoBehaviour
 
     private static ThirdPersonController _playerController;
     private static StatHandler _statHandler;
+
+    // Run-time state set by the Exploding Projectiles tarot card. Kept static (not on the prefab) so
+    // projectiles already sitting in the object pool pick up the change, and the prefab asset is never edited.
+    private static bool s_playerProjectilesExplode = false;
+    private static int s_playerExplosionDamage = 5;
+
+    /// <summary>
+    /// Resets the exploding state when entering play mode, in case domain reload is turned off.
+    /// </summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        s_playerProjectilesExplode = false;
+        s_playerExplosionDamage = 5;
+    }
 
     // ----------------------------------------- Unity Defaults -------------------------------------------- //
 
@@ -193,6 +225,7 @@ public class BaseProjectileBehavior : MonoBehaviour
             if (hc.gameObject.CompareTag("Player") && PlayerIsParrying())
             {
                 ReflectProjectile();
+                _playerController.NotifyParrySuccess();
                 return;
             }
 
@@ -209,8 +242,17 @@ public class BaseProjectileBehavior : MonoBehaviour
 
             _alreadyHit[hc] = isHead;
             hc.Damage(isHead ? HeadDamage() : BodyDamage());
+            if (_type == ProjectileType.Player)
+            {
+                OnPlayerProjectileHitEnemy?.Invoke();
+            }
+            else
+            {
+                OnEnemyProjectileHitPlayer?.Invoke();
+            }
 
             _currentRemainingPierce -= 1;
+
             if (_currentRemainingPierce <= 0)
             {
                 PlayExplosionSFX();
@@ -259,6 +301,7 @@ public class BaseProjectileBehavior : MonoBehaviour
     {
         if (gameObject.activeSelf)
         {
+            Detonate(transform.position);
             ObjectPool.instance.ReturnPooledObject(gameObject);
         }
     }
@@ -278,6 +321,40 @@ public class BaseProjectileBehavior : MonoBehaviour
         }
 
         AudioManager.Instance?.PlayProjectileImpact(transform.position);
+    }
+
+    void Detonate(Vector3 point)
+    {
+        // Only projectiles the player fired explode (reflected enemy shots don't).
+        if (!s_playerProjectilesExplode || _initialType != ProjectileType.Player)
+        {
+            return;
+        }
+
+        if (explosionPrefab != null)
+        {
+            Instantiate(explosionPrefab, point, Quaternion.identity);
+        }
+
+        _explosionHits.Clear();
+
+        Collider[] inRadius = Physics.OverlapSphere(point, _explosionRadius, _enemyLayers);
+
+        foreach (Collider col in inRadius)
+        {
+            HealthComponent hc = col.GetComponentInParent<HealthComponent>();
+
+            // One enemy owns several colliders (body + EnemyHead), so only damage it once.
+            // Skip enemies this projectile already hit directly: the explosion is bonus damage for the others.
+            if (hc == null || _alreadyHit.ContainsKey(hc) || !_explosionHits.Add(hc))
+            {
+                continue;
+            }
+
+            // No OnPlayerProjectileHitEnemy here: that event counts projectile hits (e.g. Lifesteal Shot),
+            // and one shot should count once, not once per enemy in the blast.
+            hc.Damage(s_playerExplosionDamage);
+        }
     }
 
     // ------------------------------------- Switching Projectile Mesh/Material -------------------------------------------//
@@ -403,6 +480,16 @@ public class BaseProjectileBehavior : MonoBehaviour
     }
 
     /// <Summary>
+    /// Raises OnPlayerProjectileFired. Called by the shooter after the projectile is activated, so
+    /// the shot's stats are already locked in. Not raised from OnEnable, because the object pool
+    /// also enables projectiles when it creates them, which would fire the event without a shot.
+    /// </Summary>
+    public static void NotifyPlayerProjectileFired()
+    {
+        OnPlayerProjectileFired?.Invoke();
+    }
+
+    /// <Summary>
     /// Sets only the currentProjectileDamage to a specific value
     /// </Summary>
     public void SetOnlyDamage(int damage)
@@ -443,5 +530,21 @@ public class BaseProjectileBehavior : MonoBehaviour
     public void SetEnemyWhoShotThisProjectile(GameObject enemy)
     {
         enemyWhoShotThisProjectile = enemy;
+    }
+
+    /// <summary>
+    /// Turns exploding on or off for every player projectile, including ones already in the pool.
+    /// </summary>
+    public static void SetPlayerProjectilesExplode(bool isExploding)
+    {
+        s_playerProjectilesExplode = isExploding;
+    }
+
+    /// <summary>
+    /// Sets the explosion damage dealt by every player projectile.
+    /// </summary>
+    public static void SetPlayerExplosionDamage(int damage)
+    {
+        s_playerExplosionDamage = damage;
     }
 }

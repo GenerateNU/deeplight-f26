@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a136f51ae214e4fbea726991408307e3, type: 3}
   m_Name: TheDecoyDash
   m_EditorClassIdentifier: Assembly-CSharp::DecoyDashTarotCard
+  cardArt: {fileID: 21300000, guid: 9a1fe8c3d46b240f5be638ab1b50f320, type: 3}
   _decoyPlayerPrefab: {fileID: 1234140133045768165, guid: 020dcb39a371f4d558973af2dd94db77, type: 3}
   _decoyDuration: 2
