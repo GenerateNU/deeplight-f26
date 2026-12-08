@@ -11,7 +11,7 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private OnKillTarotCard _onKillCard;
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
-    [SerializeField] private SplitShotTarotCard _splitShotCard; 
+    [SerializeField] private SplitShotTarotCard _splitShotCard;
     [SerializeField] private HomingProjectilesTarotCard _homingProjectilesCard;
 
     [Header("References")]
