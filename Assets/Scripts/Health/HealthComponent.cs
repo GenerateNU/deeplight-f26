@@ -145,14 +145,24 @@ public class HealthComponent : MonoBehaviour
         {
             int newHealth = currentHealth - damageVal;
 
+            bool isPlayer = CompareTag("Player");
+
             if (newHealth > 0)
             {
                 currentHealth = newHealth;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayPlayerHurt();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
             }
             else
             {
                 currentHealth = 0;
+                if (isPlayer)
+                {
+                    AudioManager.Instance?.PlayGameOver();
+                }
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
                 OnDeath?.Invoke();
             }
