@@ -14674,7 +14674,6 @@ GameObject:
   - component: {fileID: 1282925315}
   - component: {fileID: 1282925314}
   - component: {fileID: 1282925313}
-  - component: {fileID: 1282925312}
   - component: {fileID: 1282925311}
   - component: {fileID: 1282925310}
   - component: {fileID: 1282925309}
@@ -14820,21 +14819,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 100
   currentHealth: 100
---- !u!114 &1282925312
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1282925308}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0848f7fd99cd4580944132aaf20f11d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootProjectile
-  projectileSpeed: 10
-  projectileRange: 20
-  projectilePrefab: {fileID: 0}
 --- !u!114 &1282925313
 MonoBehaviour:
   m_ObjectHideFlags: 0

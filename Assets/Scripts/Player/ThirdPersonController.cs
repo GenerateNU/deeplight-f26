@@ -105,6 +105,11 @@ public class ThirdPersonController : MonoBehaviour
     // Event-related Variables //
     // Event for when the dash has just started. The inputs are the position and rotation of the player.
     public static event Action<Vector3, Quaternion> OnDashStarted;
+    // Event for when the dash has just ended.
+    public static event Action OnDashEnded;
+
+    // Event for when a parry is successful
+    public static event Action OnParrySuccess;
 
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
@@ -507,6 +512,7 @@ public class ThirdPersonController : MonoBehaviour
         {
             dashTrail.emitting = false;
         }
+        OnDashEnded?.Invoke();
     }
 
     /// <summary>
@@ -578,6 +584,15 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     ///////////////////////// PARRY-RELATED METHODS /////////////////////////
+
+    /// <summary>
+    /// invokes the OnParrySuccess event so that other classes, especially
+    /// BaseProjectileBehavior can call this instead
+    /// </summary>
+    public void NotifyParrySuccess()
+    {
+        OnParrySuccess?.Invoke();
+    }
 
     private IEnumerator ParryCooldown()
     {
@@ -667,19 +682,16 @@ public class ThirdPersonController : MonoBehaviour
 
         if (inputValue.isPressed && canParry)
         {
-            Debug.Log("Player Parried!");
-
             if (parryAudio != null)
             {
                 parryAudio.Play();
             }
+
             invincibilityFramesRemaining = parryInvincibilityFrames;
             parrying = true;
             canParry = false;
             StartCoroutine(ParryCooldown());
         }
-        else
-        { Debug.Log("Parry still on cooldown!"); }
     }
 
     private void OnEnable()
@@ -697,6 +709,15 @@ public class ThirdPersonController : MonoBehaviour
     {
         SettingsManager.OnSettingsChanged -= ApplySettings;
         StateManager.OnStateChanged -= HandleStateChanged;
+
+        // A pending Invoke is dropped if this object is destroyed, so a dash cut short here would
+        // never end: speed stays boosted and OnDashEnded never fires (Heal on Dash would keep the
+        // player immune). Finish the dash now instead.
+        if (IsInvoking(nameof(ResetDash)))
+        {
+            CancelInvoke(nameof(ResetDash));
+            ResetDash();
+        }
     }
 
     /// <summary>
