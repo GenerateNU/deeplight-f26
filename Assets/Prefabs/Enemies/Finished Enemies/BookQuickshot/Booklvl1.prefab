@@ -197,7 +197,7 @@ MonoBehaviour:
   distanceFromPlayer: 0
   currentState: 0
   _desiredTarget: {fileID: 0}
-  speed: 6
+  speed: 8
   detectionRange: 50
   attackRange: 12
   exitChaseRangeMultiplier: 1.01
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cab670339d5e85e43b461073f91c85d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  maxHealth: 30
+  maxHealth: 45
   currentHealth: 100
 --- !u!114 &5903510498033981937
 MonoBehaviour:

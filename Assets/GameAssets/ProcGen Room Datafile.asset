@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ec9480d37ea6754f91d7ed43d206926, type: 3}
   m_Name: ProcGen Room Datafile
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
-  minEnemyCount: 2
-  maxEnemyCount: 4
+  minEnemyCount: 4
+  maxEnemyCount: 6
   enemySpawnTable:
   - prefab: {fileID: 1159142834840146799, guid: d80b3ea1f1c84474f9d466f323ef541a, type: 3}
     weight: 3

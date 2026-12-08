@@ -5070,13 +5070,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6efaf3c990361024f983abaf47002db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseProjectileBehavior
-  _baseProjectileDamage: 5
+  _baseProjectileDamage: 8
   _baseProjectileSpeed: 10
   _baseProjectileLifespan: 10
   _baseProjectilePierce: 1
   _baseHeadshotMultiplier: 2
   _type: 1
   enemyWhoShotThisProjectile: {fileID: 0}
+  explosionPrefab: {fileID: 0}
+  _explosionRadius: 3
+  _enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
   _reflectedMesh: {fileID: 0}
   _reflectedMaterial: {fileID: 2100000, guid: 302916e40f774f34786ca0e95cb0c11e, type: 2}
   _reflectedMeshResourcePath: 
