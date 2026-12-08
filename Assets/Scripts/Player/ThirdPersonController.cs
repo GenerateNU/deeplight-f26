@@ -591,13 +591,10 @@ public class ThirdPersonController : MonoBehaviour
     {
         if (inputValue.isPressed && canParry)
         {
-            Debug.Log("Player Parried!");
             invincibilityFramesRemaining = parryInvincibilityFrames;
             parrying = true;
             canParry = false;
             StartCoroutine(ParryCooldown());
         }
-        else
-        { Debug.Log("Parry still on cooldown!"); }
     }
 }
