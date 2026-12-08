@@ -180,7 +180,7 @@ public class ThirdPersonController : MonoBehaviour
         }
         else
         {
-            if(parryIcon != null)
+            if (parryIcon != null)
             {
                 parryIcon.SetActive(false);
             }
@@ -701,7 +701,7 @@ public class ThirdPersonController : MonoBehaviour
                 parryAudio.Play();
             }
 
-            if(parryIcon != null)
+            if (parryIcon != null)
             {
                 parryIcon.SetActive(true);
             }
