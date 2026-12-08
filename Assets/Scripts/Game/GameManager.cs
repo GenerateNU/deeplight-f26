@@ -22,6 +22,13 @@ public class GameManager : MonoBehaviour
     public static event Action OnEnemyKilled;
     public static event Action OnRoomEntered;
 
+    /// <summary>
+    /// Raised when the player clears a room of enemies and earns a tarot card. The argument is a
+    /// callback the listener (the card reward screen) must call once the player has picked or
+    /// skipped a card, which unlocks the room's doors
+    /// </summary>
+    public static event Action<Action> OnRoomRewardEarned;
+
     // May need to adjust this for pausing on window close / alt-tab
     private GameState stateBeforePause;
 
@@ -134,6 +141,32 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Asks for a tarot card reward for a cleared room. Called by RoomDoors when a room with
+    /// enemies is cleared. Static so rooms work in scenes with no GameManager or reward screen.
+    /// </summary>
+    /// <param name="onResolved">Called once the player has picked or skipped a card</param>
+    /// <returns>
+    /// (bool) true if a listener took the reward and will call onResolved; false if nothing is
+    /// listening or no run is in play, in which case the caller should carry on right away
+    /// </returns>
+    public static bool RequestRoomReward(Action onResolved)
+    {
+        if (OnRoomRewardEarned == null)
+        {
+            return false;
+        }
+
+        // e.g. the player died on the same frame as the last enemy
+        if (StateManager.Instance != null && StateManager.Instance.GetCurrentState() != GameState.inPlay)
+        {
+            return false;
+        }
+
+        OnRoomRewardEarned.Invoke(onResolved);
+        return true;
+    }
+
+    /// <summary>
     /// A method that is called when the player dies.
     /// Should be called by the player's health script.
     /// </summary>
@@ -195,6 +228,38 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Freezes the run while the card reward screen is open. Called by the reward screen once its
+    /// delay after the room clear has passed.
+    /// </summary>
+    /// <returns>
+    /// (bool) true if the game is now in the card reward state; false if no run is in play
+    /// (e.g. the player died during the delay), in which case the screen should not open
+    /// </returns>
+    public bool OpenCardReward()
+    {
+        if (stateManager.GetCurrentState() != GameState.inPlay)
+        {
+            return false;
+        }
+
+        stateManager.SetState(GameState.cardReward);
+        return stateManager.GetCurrentState() == GameState.cardReward;
+    }
+
+    /// <summary>
+    /// Resumes the run after the player picks or skips a card.
+    /// </summary>
+    public void CloseCardReward()
+    {
+        if (stateManager.GetCurrentState() != GameState.cardReward)
+        {
+            return;
+        }
+
+        stateManager.SetState(GameState.inPlay);
+    }
+
+    /// <summary>
     /// A method that either pauses or unpauses the game depending on the current state.
     /// Remembers which state the pause was entered from, so unpausing returns to the tutorial
     /// rather than dropping into inPlay.
@@ -222,6 +287,7 @@ public class GameManager : MonoBehaviour
         OnRunEnded = null;
         OnEnemyKilled = null;
         OnRoomEntered = null;
+        OnRoomRewardEarned = null;
     }
 #endif
 }

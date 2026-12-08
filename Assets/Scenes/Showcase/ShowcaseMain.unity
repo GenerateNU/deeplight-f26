@@ -1120,7 +1120,7 @@ TrailRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 0.37330392, b: 0, a: 1}
+      key0: {r: 0.80233186, g: 0.36350006, b: 1, a: 1}
       key1: {r: 1, g: 1, b: 1, a: 0}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
@@ -1164,6 +1164,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1681494135699162726, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
   m_PrefabInstance: {fileID: 1800000001}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1800000042 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5523896085784601678, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+  m_PrefabInstance: {fileID: 1800000001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1800000050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1174,7 +1179,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be3ab2d7b817e42259e30babd3c4fc88, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarReaction
   playerHealth: {fileID: 1800000053}
   currentHealth: 0
@@ -1204,13 +1209,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cab670339d5e85e43b461073f91c85d4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
---- !u!4 &1800000042 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5523896085784601678, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
-  m_PrefabInstance: {fileID: 1800000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1800000070
 MonoBehaviour:
   m_ObjectHideFlags: 0

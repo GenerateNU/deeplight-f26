@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7547d8d15c5794543847df8ea5a48888, type: 3}
   m_Name: TheExplodingProjectiles
   m_EditorClassIdentifier: Assembly-CSharp::ExplodingProjectilesTarotCard
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: 6dfb4f29dd5e444ad8476e626a17f4dc, type: 3}
   _explosionDamage: 5

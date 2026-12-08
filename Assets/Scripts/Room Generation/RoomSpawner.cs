@@ -17,8 +17,6 @@ public class RoomSpawner : MonoBehaviour
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
 
-    [SerializeField] private AudioSource roomClearSFX;
-
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
     // Set by FloorBuilder so this room's contents don't depend on the order rooms are entered in
@@ -36,6 +34,12 @@ public class RoomSpawner : MonoBehaviour
     /// True once every enemy spawned in this room is dead (or the room spawned with none)
     /// </summary>
     public bool IsCleared { get; private set; }
+
+    /// <summary>
+    /// True if this room spawned at least one enemy. Only rooms that were fought through earn a
+    /// tarot card reward; a room that spawns empty is cleared during Spawn and gives nothing
+    /// </summary>
+    public bool HadEnemies { get; private set; }
 
     /// <summary>
     /// Called when all enemies in the room die
@@ -111,6 +115,8 @@ public class RoomSpawner : MonoBehaviour
         SpawnCategory(points, SpawnType.Enemy, roomData.RollEnemyCount(rng), roomData.PickEnemyPrefab, rng);
         SpawnCategory(points, SpawnType.Item, roomData.RollItemCount(rng), roomData.PickItemPrefab, rng);
 
+        HadEnemies = enemyCount > 0;
+
         if (enemyCount == 0)
         {
             MarkCleared();
@@ -152,6 +158,7 @@ public class RoomSpawner : MonoBehaviour
         enemyCount = 0;
         HasSpawned = false;
         IsCleared = false;
+        HadEnemies = false;
     }
 
     /// <summary>
@@ -222,11 +229,8 @@ public class RoomSpawner : MonoBehaviour
         enemyCount--;
         if (enemyCount <= 0)
         {
+            // The clear sound plays when the doors unlock (RoomDoors), after the tarot card reward
             MarkCleared();
-            if (roomClearSFX != null)
-            {
-                roomClearSFX.Play();
-            }
         }
     }
 

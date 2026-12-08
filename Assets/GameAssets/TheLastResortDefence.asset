@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44959cf0ba73642179d7273dac12ea74, type: 3}
   m_Name: TheLastResortDefence
   m_EditorClassIdentifier: Assembly-CSharp::LastResortDefenceTarotCard
+  cardArt: {fileID: 21300000, guid: 47228f2f5cc73412d88caed612e7b97b, type: 3}
   _damageDecreasePercent: 0.5
   _duration: 8
   _healthThreshold: 10
