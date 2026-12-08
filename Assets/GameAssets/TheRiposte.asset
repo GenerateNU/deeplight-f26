@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1644670421588439784279885913caf2, type: 3}
   m_Name: TheRiposte
   m_EditorClassIdentifier: Assembly-CSharp::RiposteTarotCard
-  cardArt: {fileID: 0}
+  cardArt: {fileID: 21300000, guid: 124662ee892154d38b2a17fa8c285ca4, type: 3}
   _damageBoostPercent: 1
   _cooldownDuration: 5

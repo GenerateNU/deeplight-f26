@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71152acbc047b43b283da5d50f6d42b8, type: 3}
   m_Name: TheHealOnDash
   m_EditorClassIdentifier: Assembly-CSharp::HealOnDashTarotCard
+  cardArt: {fileID: 21300000, guid: b09166921603f41d08247c336c599a2b, type: 3}
   _cooldownDuration: 4
   _hpGain: 5
