@@ -13,4 +13,6 @@ public enum GameState
     win,
     death,
     restart,
+    // Added last so the values above keep their numbers in anything already serialized
+    cardReward,
 }

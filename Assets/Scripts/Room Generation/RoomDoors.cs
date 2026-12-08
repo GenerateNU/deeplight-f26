@@ -11,7 +11,6 @@ public class RoomDoors : MonoBehaviour
     private RoomSpawner spawner;
     private List<Direction> connectedDirections = new List<Direction>();
     private Door[] doors = new Door[0];
-    private bool isCleared;
 
     /// <summary>
     /// Remembers which sides lead somewhere, finds this room's doors, and subscribes to the room's
@@ -39,6 +38,17 @@ public class RoomDoors : MonoBehaviour
         doors = GetComponentsInChildren<Door>(true);
 
         spawner.OnRoomCleared += HandleRoomCleared;
+    }
+
+    /// <summary>
+    /// Gets the spawner for this room
+    /// </summary>
+    /// <returns>
+    /// (RoomSpawner) the spawner given to Init, or null before Init runs
+    /// </returns>
+    public RoomSpawner GetSpawner()
+    {
+        return spawner;
     }
 
     /// <summary>
@@ -73,18 +83,46 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
-    /// Runs when every enemy in the room is dead. Unlocks each door that faces a connected side.
-    /// Each door also unlocks its partner in the neighboring room
+    /// Runs when every enemy in the room is dead. If the room was fought through, the doors stay
+    /// locked until the player picks (or skips) a tarot card. Rooms that spawned empty, or scenes
+    /// with no reward screen, unlock right away
     /// </summary>
     private void HandleRoomCleared()
     {
-        isCleared = true;
+        if (spawner.HadEnemies && GameManager.RequestRoomReward(UnlockConnectedDoors))
+        {
+            return;
+        }
+
+        UnlockConnectedDoors();
+    }
+
+    /// <summary>
+    /// Unlocks each door that faces a connected side. Each door also unlocks its partner in the
+    /// neighboring room. Plays the unlock sound if the room was fought through and a door actually
+    /// opened (a room that spawns empty unlocks silently the moment it's entered). Does nothing if
+    /// this room was destroyed while a reward was pending
+    /// </summary>
+    private void UnlockConnectedDoors()
+    {
+        if (this == null)
+        {
+            return;
+        }
+
+        bool unlockedAny = false;
         foreach (Door door in doors)
         {
             if (connectedDirections.Contains(door.GetSide()))
             {
+                unlockedAny |= door.IsLocked();
                 door.Unlock();
             }
+        }
+
+        if (unlockedAny && spawner.HadEnemies)
+        {
+            AudioManager.Instance?.PlayRoomUnlock();
         }
     }
 
@@ -100,18 +138,30 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
-    /// Locks every door in this room, unless the room is already cleared
+    /// Locks every door in this room, unless the room is already cleared. The spawner owns the
+    /// cleared state, so a room that is despawned and respawned locks again. Plays the lock sound
+    /// once, and only if at least one door was open
     /// </summary>
     public void LockAll()
     {
-        if (isCleared)
+        if (spawner != null && spawner.IsCleared)
         {
             return;
         }
 
+        bool lockedAny = false;
         foreach (Door door in doors)
         {
-            door.Lock();
+            if (!door.IsLocked())
+            {
+                door.Lock();
+                lockedAny = true;
+            }
+        }
+
+        if (lockedAny)
+        {
+            AudioManager.Instance?.PlayRoomLock();
         }
     }
 }

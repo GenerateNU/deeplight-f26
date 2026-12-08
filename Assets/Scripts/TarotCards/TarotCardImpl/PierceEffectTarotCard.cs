@@ -14,7 +14,6 @@ public class PierceEffectTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Pierce Effect");
             return "The Pierce Effect";
         }
     }
@@ -23,7 +22,6 @@ public class PierceEffectTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("Player's projectiles can pierce through multiple enemies, dealing damage to all enemies it touches.");
             return "Player's projectiles can pierce through multiple enemies, dealing damage to all enemies it touches.";
 
         }
@@ -48,9 +46,8 @@ public class PierceEffectTarotCard : TarotCard
     public override void ApplyTarotCard(TarotContext context)
     {
         _context = context;
-        _context.StatsHandler.RemoveModifier(this); // in case the pierce modifier was already added. 
+        _context.StatsHandler.RemoveModifier(this); // in case the pierce modifier was already added.
         _context.StatsHandler.AddModifier(Stat.ProjectilePierce, Operation.Add, _pierceCount, this);
-        Debug.Log("Tarot Activated!");
     }
 
     /// <summary>

@@ -31,9 +31,6 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField] private float topClampAngle = 60f;
     [SerializeField] private float bottomClampAngle = -30f;
 
-    [Header("Sensitivity")]
-    [SerializeField] private float lookSensitivity = 5f;
-
     [Header("Wall Handling")]
     [SerializeField] private float wallCheckDistance = 0.1f;
     [SerializeField] private float maxWalkableNormalY = 0.7f; // surfaces steeper than this count as walls
@@ -63,9 +60,28 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField] private Color cooldownColor = new Color(0.6f, 0.6f, 0.6f);
     [SerializeField] private Color readyColor = Color.cyan;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource dashAudio;
+    [SerializeField] private AudioSource walkAudio;
+    [SerializeField] private AudioSource jumpAudio;
+    [SerializeField] private AudioSource parryAudio;
+
+    [Header("Sensitivity")]
+    [Tooltip("Multiplier on raw mouse delta. Overwritten by the player's setting at runtime.")]
+    [SerializeField] private float mouseSensitivity = 2f;
+    [Tooltip("Controller look speed in degrees per second at full stick deflection.")]
+    [SerializeField] private float controllerSensitivity = 200f;
+    [SerializeField] private UnityEngine.InputSystem.PlayerInput playerInput;
+    [SerializeField] private float mouseDegreesPerPixel = 0.02f;
+
     // Movement and Look Vectors //
     private Vector2 move;
     private Vector2 look;
+
+    // Mouse: accumulated between frames, consumed once per frame.
+    private Vector2 pendingMouseDelta;
+    // Stick: a position sampled each frame.
+    private Vector2 stickLook;
 
     // Camera Variables //
     private float yaw;
@@ -79,6 +95,7 @@ public class ThirdPersonController : MonoBehaviour
     private float currentSpeed = 0f;
     private float acceleration = 3f;
     private bool MovementLocked = false;
+    private bool gameplayInputEnabled = true;
 
     // Parry Internal Variables //
     private bool parrying = false;
@@ -88,6 +105,11 @@ public class ThirdPersonController : MonoBehaviour
     // Event-related Variables //
     // Event for when the dash has just started. The inputs are the position and rotation of the player.
     public static event Action<Vector3, Quaternion> OnDashStarted;
+    // Event for when the dash has just ended.
+    public static event Action OnDashEnded;
+
+    // Event for when a parry is successful
+    public static event Action OnParrySuccess;
 
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
@@ -100,6 +122,9 @@ public class ThirdPersonController : MonoBehaviour
         {
             stathandler = GetComponent<StatHandler>();
         }
+
+        if (playerInput == null)
+        { playerInput = GetComponent<PlayerInput>(); }
 
         if (rb == null)
         {
@@ -116,6 +141,11 @@ public class ThirdPersonController : MonoBehaviour
             dashTrail.emitting = false;
 
         SetDashBar(1f);
+
+        if (walkAudio != null)
+        {
+            walkAudio.loop = true;
+        }
     }
 
     /// <summary>
@@ -144,6 +174,7 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
+        UpdateWalkAudio();
 
         if (invincibilityFramesRemaining > 0)
         {
@@ -203,6 +234,11 @@ public class ThirdPersonController : MonoBehaviour
         }
 
         rb.AddForce(Vector3.up * jumpHeight, ForceMode.Impulse);
+
+        if (jumpAudio != null)
+        {
+            jumpAudio.Play();
+        }
 
         //PLACEHOLDER - USED FOR ANIMATOR
         //playerAnimator.SetBool("isJumping", true);
@@ -336,14 +372,49 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     /// <summary>
+    /// Plays the looping walk sound only while the player is grounded, moving, and not mid-dash.
+    /// </summary>
+    private void UpdateWalkAudio()
+    {
+        if (walkAudio == null)
+        {
+            return;
+        }
+
+        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        bool shouldPlay = isGrounded && !MovementLocked && flatVelocity.magnitude > 0.1f;
+
+        if (shouldPlay && !walkAudio.isPlaying)
+        {
+            walkAudio.Play();
+        }
+        else if (!shouldPlay && walkAudio.isPlaying)
+        {
+            walkAudio.Stop();
+        }
+    }
+
+    /// <summary>
     /// Rotates the camera around the player based on the displacement of the mouse's position and the lookSensitivity.
     /// </summary>
     private void Look()
     {
-        if (look.sqrMagnitude >= lookThreshold)
+        if (!gameplayInputEnabled)
         {
-            yaw += look.x * lookSensitivity;
-            pitch -= look.y * lookSensitivity;
+            // Discard movement made while paused, or it all applies at once on resume.
+            pendingMouseDelta = Vector2.zero;
+            return;
+        }
+
+        yaw += pendingMouseDelta.x * mouseSensitivity * mouseDegreesPerPixel;
+        pitch -= pendingMouseDelta.y * mouseSensitivity * mouseDegreesPerPixel;
+        pendingMouseDelta = Vector2.zero;
+
+        // Stick is a held position, so it needs delta time. Deadzone belongs here.
+        if (stickLook.sqrMagnitude >= lookThreshold)
+        {
+            yaw += stickLook.x * controllerSensitivity * Time.deltaTime;
+            pitch -= stickLook.y * controllerSensitivity * Time.deltaTime;
         }
 
         yaw = ClampAngle(yaw, float.MinValue, float.MaxValue);
@@ -365,6 +436,10 @@ public class ThirdPersonController : MonoBehaviour
         }
 
         OnDashStarted?.Invoke(transform.position, transform.rotation);
+        if (dashAudio != null)
+        {
+            dashAudio.Play();
+        }
 
         rb.linearDamping = 0;
 
@@ -437,6 +512,7 @@ public class ThirdPersonController : MonoBehaviour
         {
             dashTrail.emitting = false;
         }
+        OnDashEnded?.Invoke();
     }
 
     /// <summary>
@@ -509,6 +585,15 @@ public class ThirdPersonController : MonoBehaviour
 
     ///////////////////////// PARRY-RELATED METHODS /////////////////////////
 
+    /// <summary>
+    /// invokes the OnParrySuccess event so that other classes, especially
+    /// BaseProjectileBehavior can call this instead
+    /// </summary>
+    public void NotifyParrySuccess()
+    {
+        OnParrySuccess?.Invoke();
+    }
+
     private IEnumerator ParryCooldown()
     {
         yield return new WaitForSeconds(parryCooldown);
@@ -528,6 +613,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Move input action (a Vector2)
     private void OnMove(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         move = inputValue.Get<Vector2>();
     }
 
@@ -537,6 +625,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Jump input action (a button press or release)
     private void OnJump(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         isJumpHeld = inputValue.isPressed;
 
         if (inputValue.isPressed)
@@ -551,7 +642,16 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Look input action (a mouse's displacement/delta)
     private void OnLook(InputValue inputValue)
     {
-        look = inputValue.Get<Vector2>();
+        if (!gameplayInputEnabled)
+            return;
+
+        Vector2 value = inputValue.Get<Vector2>();
+        bool usingGamepad = playerInput != null && playerInput.currentControlScheme == "Gamepad";
+
+        if (usingGamepad)
+        { stickLook = value; }
+        else
+        { pendingMouseDelta += value; }
     }
 
     /// <summary>
@@ -560,6 +660,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Dash input action (a button press or release)
     private void OnDash(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         isDashHeld = inputValue.isPressed;
 
         if (inputValue.isPressed)
@@ -574,15 +677,81 @@ public class ThirdPersonController : MonoBehaviour
     /// <param name="inputValue"></param> the value of the Parry input action (a button press or release)
     private void OnParry(InputValue inputValue)
     {
+        if (!gameplayInputEnabled)
+            return;
+
         if (inputValue.isPressed && canParry)
         {
-            Debug.Log("Player Parried!");
+            if (parryAudio != null)
+            {
+                parryAudio.Play();
+            }
+
             invincibilityFramesRemaining = parryInvincibilityFrames;
             parrying = true;
             canParry = false;
             StartCoroutine(ParryCooldown());
         }
-        else
-        { Debug.Log("Parry still on cooldown!"); }
+    }
+
+    private void OnEnable()
+    {
+        SettingsManager.OnSettingsChanged += ApplySettings;
+        StateManager.OnStateChanged += HandleStateChanged;
+
+        if (SettingsManager.Instance != null)
+        { ApplySettings(SettingsManager.Instance.Current); }
+        if (StateManager.Instance != null)
+        { HandleStateChanged(StateManager.Instance.GetCurrentState()); }
+    }
+
+    private void OnDisable()
+    {
+        SettingsManager.OnSettingsChanged -= ApplySettings;
+        StateManager.OnStateChanged -= HandleStateChanged;
+
+        // A pending Invoke is dropped if this object is destroyed, so a dash cut short here would
+        // never end: speed stays boosted and OnDashEnded never fires (Heal on Dash would keep the
+        // player immune). Finish the dash now instead.
+        if (IsInvoking(nameof(ResetDash)))
+        {
+            CancelInvoke(nameof(ResetDash));
+            ResetDash();
+        }
+    }
+
+    /// <summary>
+    /// Gameplay input only applies while a run is actually running. LateUpdate and Update still
+    /// tick at timeScale 0, so pausing alone does not stop mouse look.
+    /// </summary>
+    private void HandleStateChanged(GameState state)
+    {
+        gameplayInputEnabled = state == GameState.inPlay || state == GameState.tutorial;
+
+        if (!gameplayInputEnabled)
+        {
+            // Drop anything in flight so nothing fires or snaps when play resumes.
+            move = Vector2.zero;
+            pendingMouseDelta = Vector2.zero;
+            stickLook = Vector2.zero;
+            isJumpHeld = false;
+        }
+    }
+
+    private void ApplySettings(GameSettings settings)
+    {
+        mouseSensitivity = settings.mouseSensitivity;
+        controllerSensitivity = settings.controllerSensitivity;
+    }
+
+    public void OnEscape(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            if (SettingsMenu.Instance != null && SettingsMenu.Instance.IsOpen)
+            { SettingsMenu.Instance.RequestClose(); }
+            else
+            { GameManager.Instance.TogglePause(); }
+        }
     }
 }
