@@ -34,7 +34,6 @@ public class DecoyDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Epic);
             return CardRarity.Epic;
         }
     }

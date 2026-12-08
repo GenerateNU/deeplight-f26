@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 3e152ced387c3b241bd0f411fc4e9b37
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - panel: {fileID: 1044156495646798053, guid: c29dae92042784d4b96fe920009e5033, type: 3}
+  - progressBar: {fileID: 2686813979377690204, guid: 5e0d5f5b3b1bba34ab1f3e06c6d1b16f, type: 3}
+  - loadingText: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

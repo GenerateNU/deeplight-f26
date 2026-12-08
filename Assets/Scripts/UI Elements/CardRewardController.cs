@@ -1,7 +1,7 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Canvas))]
 public class CardRewardController : MonoBehaviour
@@ -68,19 +68,18 @@ public class CardRewardController : MonoBehaviour
     {
         currentSelection = CardPool.Instance.DrawSelection(playerDeck);
 
-        if (currentSelection.Count < 3)
+        for (int i = 0; i < cardSlots.Length; i++)
         {
-            return; // we want 3 cards for now
+            bool hasCard = i < currentSelection.Count;
+            cardSlots[i].SetActive(hasCard);
+            if (!hasCard)
+            {
+                continue;
+            }
+
+            TarotCard card = currentSelection[i];
+            cardSlots[i].GetComponent<Image>().sprite = card.CardArt;
+            cardSlots[i].GetComponentInChildren<TMP_Text>().SetText(card.CardName);
         }
-
-        // TODO: actually implement cards visually
-        // placeholder: text of card name
-        String cardName1 = currentSelection[0].CardName;
-        String cardName2 = currentSelection[1].CardName;
-        String cardName3 = currentSelection[2].CardName;
-
-        cardSlots[0].GetComponentInChildren<TMP_Text>().SetText(cardName1);
-        cardSlots[1].GetComponentInChildren<TMP_Text>().SetText(cardName2);
-        cardSlots[2].GetComponentInChildren<TMP_Text>().SetText(cardName3);
     }
 }

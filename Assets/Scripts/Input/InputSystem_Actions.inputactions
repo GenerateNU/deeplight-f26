@@ -64,6 +64,9 @@
                     "name": "Escape",
                     "type": "Button",
                     "id": "ce584fb8-0562-439a-b791-37d91f72ec2a",
+                    "name": "Parry",
+                    "type": "Button",
+                    "id": "de8836be-3f8f-4ebd-8f5a-f98b14b37055",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -288,6 +291,12 @@
                     "processors": "",
                     "groups": "",
                     "action": "Escape",
+                    "id": "4a45cb9b-07be-4264-8533-985a9fbf5cef",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Parry",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
