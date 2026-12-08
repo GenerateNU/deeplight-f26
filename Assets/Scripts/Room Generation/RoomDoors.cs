@@ -44,6 +44,17 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
+    /// Gets the spawner for this room
+    /// </summary>
+    /// <returns>
+    /// (RoomSpawner) the spawner given to Init, or null before Init runs
+    /// </returns>
+    public RoomSpawner GetSpawner()
+    {
+        return spawner;
+    }
+
+    /// <summary>
     /// Gets every door in this room
     /// </summary>
     /// <returns>
