@@ -14806,7 +14806,6 @@ MonoBehaviour:
   statHandler: {fileID: 0}
   playerInput: {fileID: 0}
   playerAnimator: {fileID: 1406359261}
-  shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!114 &1282925311
 MonoBehaviour:
   m_ObjectHideFlags: 0
