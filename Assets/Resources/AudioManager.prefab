@@ -49,16 +49,30 @@ MonoBehaviour:
   spatialMinDistance: 2
   spatialMaxDistance: 40
   menuMusic: {fileID: 8300000, guid: f5c1c3ed7619abd4aa58634da83e8fe8, type: 3}
-  gameplayMusic: {fileID: 8300000, guid: 97bfe86d6282ec24c8e8346ec6371c94, type: 3}
+  gameplayPlaylist:
+  - {fileID: 8300000, guid: 71f994d2a90d643f08497a84ba84420b, type: 3}
+  - {fileID: 8300000, guid: 88931d53b19404179b05a1f7cfaea877, type: 3}
+  - {fileID: 8300000, guid: e5d1ac1d487344c76a94ebef0f1c2844, type: 3}
+  - {fileID: 8300000, guid: 4ccfa9ff758aa40e691584dcb43f1f67, type: 3}
+  - {fileID: 8300000, guid: 97bfe86d6282ec24c8e8346ec6371c94, type: 3}
   musicClipVolume: 0.5
-  gameplayAmbience: {fileID: 0}
-  ambienceClipVolume: 0.4
+  ambiencePool:
+  - {fileID: 8300000, guid: 85194eca2124d4c758f4df2ccc71d0f1, type: 3}
+  - {fileID: 8300000, guid: a6fbb223e02a54d659046fdfdfeb0185, type: 3}
+  ambienceClipVolume: 0.12
   shootSFX:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
+  playerHurtSFX:
+  - {fileID: 8300000, guid: 1ea2bfdef068a4cbdb9f1352480fab5a, type: 3}
+  landSFX: {fileID: 8300000, guid: 2fa1ec1c86de74c70876dff540f79213, type: 3}
   projectileImpactSFX:
   - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
   roomLockSFX: {fileID: 8300000, guid: 951af227431a2cb4c9e7a46d22898c06, type: 3}
   roomUnlockSFX: {fileID: 8300000, guid: e06e8cba00024f11805a1f8d2ca49968, type: 3}
   healthPickupSFX: {fileID: 8300000, guid: 0c9e6feecc753484a90dbfb430cf9016, type: 3}
   potionPickupSFX: {fileID: 8300000, guid: 0c9e6feecc753484a90dbfb430cf9016, type: 3}
+  gameOverSFX: {fileID: 8300000, guid: b13db4e2174354c9899f7c68ac3c6ab6, type: 3}
+  startUpSFX: {fileID: 8300000, guid: df6ccc277c81d4d9686f305e151e2cdb, type: 3}
+  uiClickSFX: {fileID: 8300000, guid: dfb82b17c9a6d4a7aad32788ae0cae70, type: 3}
+  uiHoverSFX: {fileID: 8300000, guid: 00d7a034d14db4947b55af59eb7231c7, type: 3}
   cardRewardSFX: {fileID: 8300000, guid: 7fda78169d344c4fb61acb73eb6dc413, type: 3}
