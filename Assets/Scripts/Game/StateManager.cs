@@ -120,7 +120,7 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(mainMenuSceneName);
         }
-        if(winScreen != null)
+        if (winScreen != null)
         {
             winScreen.SetActive(false);
         }
@@ -154,7 +154,7 @@ public class StateManager : MonoBehaviour
         {
             LoadSceneSingle(tutorialSceneName);
         }
-        if(winScreen != null)
+        if (winScreen != null)
         {
             winScreen.SetActive(false);
         }
@@ -186,7 +186,7 @@ public class StateManager : MonoBehaviour
         if (loadRoutine != null)
             StopCoroutine(loadRoutine);
         loadRoutine = StartCoroutine(LoadRoutine(sceneToLoad));
-        if(winScreen != null)
+        if (winScreen != null)
         {
             winScreen.SetActive(false);
         }
@@ -270,7 +270,7 @@ public class StateManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        if(winScreen != null)
+        if (winScreen != null)
         {
             winScreen.SetActive(false);
         }
@@ -301,7 +301,7 @@ public class StateManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if(winScreen != null)
+        if (winScreen != null)
         {
             winScreen.SetActive(true);
         }

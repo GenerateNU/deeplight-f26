@@ -61,7 +61,7 @@ public class HealthComponent : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
-        if(_gameManager != null)
+        if (_gameManager != null)
         {
             OnDeath += _gameManager.PlayerDied;
         }
@@ -162,7 +162,7 @@ public class HealthComponent : MonoBehaviour
                 currentHealth = 0;
                 OnHealthChanged?.Invoke(currentHealth, maxHealth);
                 OnDeath?.Invoke();
-                if(_gameManager != null)
+                if (_gameManager != null)
                 {
                     OnDeath -= _gameManager.PlayerDied;
                 }

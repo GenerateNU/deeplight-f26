@@ -36,7 +36,7 @@ public class FloorBuilder : MonoBehaviour
     /// </summary>
     void Start()
     {
-        if(StateManager.Instance != null)
+        if (StateManager.Instance != null)
         {
             stateManager = StateManager.Instance;
         }
@@ -176,9 +176,9 @@ public class FloorBuilder : MonoBehaviour
 
     public void CheckAllRoomsForCompletion()
     {
-        foreach(RoomSpawner spawner in roomsGenerated)
+        foreach (RoomSpawner spawner in roomsGenerated)
         {
-            if(spawner.IsCleared == false)
+            if (spawner.IsCleared == false)
             {
                 return;
             }
