@@ -5180,6 +5180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PotionVisual
   liquidRenderer: {fileID: 0}
+  liquidMaterial: {fileID: 2100000, guid: f2aff7aa0a6e4bb49bed933f6f4a3cd6, type: 2}
   liquidChildName: Liquid
   glowLight: {fileID: 7162746376311406627}
   statColors:

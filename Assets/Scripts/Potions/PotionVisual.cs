@@ -25,8 +25,11 @@ public class PotionVisual : MonoBehaviour
     private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     [Header("Parts")]
-    [Tooltip("The liquid's renderer. Found by child name if left empty.")]
+    [Tooltip("The liquid's renderer. If empty, found by Liquid Material, then by Liquid Child Name.")]
     [SerializeField] private Renderer liquidRenderer;
+    [Tooltip("The material on the part that shows the potion's colour (RarityMat on the flask).")]
+    [SerializeField] private Material liquidMaterial;
+    [Tooltip("Backup lookup: the child to colour if no renderer uses Liquid Material.")]
     [SerializeField] private string liquidChildName = "Liquid";
 
     [Tooltip("The glow light. Found in children if left empty.")]
@@ -108,18 +111,24 @@ public class PotionVisual : MonoBehaviour
     {
         if (liquidRenderer == null)
         {
-            foreach (Renderer candidate in GetComponentsInChildren<Renderer>(true))
+            Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+
+            // By material first: whichever part wears the liquid material is the one that shows
+            // the colour, whatever that part happens to be named in the model
+            if (liquidMaterial != null)
             {
-                if (candidate.gameObject.name == liquidChildName)
-                {
-                    liquidRenderer = candidate;
-                    break;
-                }
+                liquidRenderer = Array.Find(renderers, r => r.sharedMaterial == liquidMaterial);
             }
 
             if (liquidRenderer == null)
             {
-                Debug.LogWarning($"PotionVisual: no child named '{liquidChildName}' to colour.", this);
+                liquidRenderer = Array.Find(renderers, r => r.gameObject.name == liquidChildName);
+            }
+
+            if (liquidRenderer == null)
+            {
+                Debug.LogWarning($"PotionVisual: no renderer uses '{(liquidMaterial != null ? liquidMaterial.name : "no material set")}' " +
+                                 $"and no child is named '{liquidChildName}', so nothing is coloured.", this);
             }
         }
 
