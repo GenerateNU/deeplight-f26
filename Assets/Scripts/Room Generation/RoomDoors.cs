@@ -12,8 +12,6 @@ public class RoomDoors : MonoBehaviour
     private List<Direction> connectedDirections = new List<Direction>();
     private Door[] doors = new Door[0];
 
-    [SerializeField] private AudioSource lockSFX;
-
     /// <summary>
     /// Remembers which sides lead somewhere, finds this room's doors, and subscribes to the room's
     /// cleared event. Must be called before spawner.Spawn(), because a room with no enemies is
@@ -112,7 +110,8 @@ public class RoomDoors : MonoBehaviour
 
     /// <summary>
     /// Locks every door in this room, unless the room is already cleared. The spawner owns the
-    /// cleared state, so a room that is despawned and respawned locks again
+    /// cleared state, so a room that is despawned and respawned locks again. Plays the lock sound
+    /// once, and only if at least one door was open
     /// </summary>
     public void LockAll()
     {
@@ -121,14 +120,19 @@ public class RoomDoors : MonoBehaviour
             return;
         }
 
+        bool lockedAny = false;
         foreach (Door door in doors)
         {
-            door.Lock();
+            if (!door.IsLocked())
+            {
+                door.Lock();
+                lockedAny = true;
+            }
         }
 
-        if (doors.Length > 0 && lockSFX != null)
+        if (lockedAny)
         {
-            lockSFX.Play();
+            AudioManager.Instance?.PlayRoomLock();
         }
     }
 }
