@@ -109,6 +109,7 @@ public class PotionPickup : MonoBehaviour
 
         consumed = true;
         handler.AddPotionToList(potion);
+        AudioManager.Instance?.PlayPotionPickup();
         Destroy(gameObject);
     }
 }
