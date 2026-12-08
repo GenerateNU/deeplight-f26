@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using System;
 
@@ -16,6 +17,12 @@ public class RoomSpawner : MonoBehaviour
     [Header("Spawning")]
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
+
+    [Header("Enemy Appear Effect")]
+    [Tooltip("Dust gathers where each enemy spawns (the door effect), then the enemy appears with a poof. Enemies are inactive until then")]
+    [SerializeField] private bool enemiesAppearWithDust = true;
+    [Tooltip("World size of the dust cloud if the enemy has no renderers to measure")]
+    [SerializeField] private Vector3 fallbackEnemyDustSize = new Vector3(1f, 2f, 1f);
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
@@ -217,7 +224,74 @@ public class RoomSpawner : MonoBehaviour
                 }
             }
             spawnedObjects.Add(instance);
+
+            if (type == SpawnType.Enemy && enemiesAppearWithDust)
+            {
+                StartCoroutine(AppearWithDust(instance));
+            }
         }
+    }
+
+    /// <summary>
+    /// Hides a just-spawned enemy while dust gathers where it stands, then turns it on with a poof.
+    /// It is already counted for the room, so the room can't count as cleared while it is hidden.
+    /// While inactive it can't move, shoot or be hit
+    /// </summary>
+    /// <param name="enemy">The enemy that was just spawned</param>
+    private IEnumerator AppearWithDust(GameObject enemy)
+    {
+        Bounds bounds = GetDustBounds(enemy);
+        enemy.SetActive(false);
+
+        float gatherTime = DoorPoofEffect.PlayGather(bounds);
+        if (gatherTime > 0f)
+        {
+            yield return new WaitForSeconds(gatherTime);
+        }
+
+        // The room may have been despawned while the dust gathered
+        if (enemy == null)
+        {
+            yield break;
+        }
+
+        enemy.SetActive(true);
+        DoorPoofEffect.PlayPoof(bounds);
+    }
+
+    /// <summary>
+    /// The space an enemy fills, from its renderers, for sizing the dust cloud
+    /// </summary>
+    /// <param name="enemy">The spawned enemy</param>
+    /// <returns>
+    /// (Bounds) the combined bounds of its renderers, or fallbackEnemyDustSize around its position
+    /// </returns>
+    private Bounds GetDustBounds(GameObject enemy)
+    {
+        Renderer[] renderers = enemy.GetComponentsInChildren<Renderer>();
+        Bounds bounds = new Bounds(enemy.transform.position + Vector3.up * fallbackEnemyDustSize.y * 0.5f, fallbackEnemyDustSize);
+        bool found = false;
+
+        foreach (Renderer rend in renderers)
+        {
+            // Particles and trails have unreliable bounds before they've played
+            if (rend is ParticleSystemRenderer || rend is TrailRenderer)
+            {
+                continue;
+            }
+
+            if (!found)
+            {
+                bounds = rend.bounds;
+                found = true;
+            }
+            else
+            {
+                bounds.Encapsulate(rend.bounds);
+            }
+        }
+
+        return bounds;
     }
 
     /// <summary>

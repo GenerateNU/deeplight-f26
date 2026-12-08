@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// One door on a room, facing one side. A locked door is red and blocks the player. An unlocked
+/// One door on a room, facing one side. A locked door is black and blocks the player. An unlocked
 /// door poofs into dust and is gone, leaving an open doorway. Locking it again gathers the dust
 /// back into the door. Each door can be linked to a partner, which is the
 /// door facing it in the neighboring room. Locking or unlocking one door does the same to its
@@ -20,7 +20,7 @@ public class Door : MonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private Renderer doorRenderer;
-    [SerializeField] private Color lockedColor = Color.red;
+    [SerializeField] private Color lockedColor = Color.black;
 
     private bool isLocked;
     private Door partner;
