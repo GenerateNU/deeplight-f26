@@ -119,7 +119,7 @@ MonoBehaviour:
   deathScreenCanvas: {fileID: 6931633295484767250}
   deathScreenPanel: {fileID: 4020612851941339432}
   deathScreenGroup: {fileID: 8010147807138065461}
-  fadeInDuration: 0.75
+  fadeInDuration: 0.2
   restartAction: {fileID: 6933077405425448163, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &4020612851941339432
 GameObject:

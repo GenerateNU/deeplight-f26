@@ -14,7 +14,7 @@ public class DeathScreen : MonoBehaviour
     [SerializeField] private CanvasGroup deathScreenGroup;
 
     [Tooltip("Seconds the panel takes to fade in. Uses unscaled time because the game is frozen on death.")]
-    [SerializeField] private float fadeInDuration = 0.75f;
+    [SerializeField] private float fadeInDuration = 0.2f;
 
     [Tooltip("The Restart action from InputSystem_Actions (keyboard + gamepad).")]
     [SerializeField] private InputActionReference restartAction;

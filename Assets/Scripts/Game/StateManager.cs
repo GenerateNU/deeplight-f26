@@ -316,6 +316,7 @@ public class StateManager : MonoBehaviour
     {
         AudioListener.pause = false;
         Time.timeScale = 0f;
+        AudioManager.Instance?.FadeOutMusic();
     }
 
     /// <summary>
