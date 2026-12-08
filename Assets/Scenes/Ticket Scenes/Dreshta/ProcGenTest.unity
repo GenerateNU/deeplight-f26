@@ -727,6 +727,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4948640480292844357, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+      propertyPath: firePoint
+      value: 
+      objectReference: {fileID: 1800000004}
     - target: {fileID: 5523896085784601678, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -801,6 +805,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d0a44087f8743a489b8b78e4d5a8eb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeck
+--- !u!4 &1800000004 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4225244016568193316, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+  m_PrefabInstance: {fileID: 1800000001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1800000010
 GameObject:
   m_ObjectHideFlags: 0
