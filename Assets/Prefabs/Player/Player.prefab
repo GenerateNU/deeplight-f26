@@ -376,33 +376,58 @@ MonoBehaviour:
   - stat: 0
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2.5
   - stat: 1
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 2
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
   - stat: 3
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 4
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 100
   - stat: 5
     baseValue: 1
     currentValue: 0
-  - stat: 6
-    baseValue: 1
-    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 1.6
   - stat: 7
     baseValue: 1
     currentValue: 0
-  - stat: 8
-    baseValue: 1
-    currentValue: 0
+    minPotionMultiplier: 0.4
+    maxPotionMultiplier: 100
   - stat: 9
     baseValue: 1
     currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
+  - stat: 10
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0.5
+    maxPotionMultiplier: 100
+  - stat: 11
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
+  - stat: 12
+    baseValue: 1
+    currentValue: 0
+    minPotionMultiplier: 0
+    maxPotionMultiplier: 2
   _potionsAcquired: []
 --- !u!114 &2620671083406906571
 MonoBehaviour:
