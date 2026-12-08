@@ -12,7 +12,6 @@ public class TheBerserk : TarotCard
     {
         get
         {
-            Debug.Log("The Berserk");
             return "The Berserk";
         }
     }
@@ -21,7 +20,6 @@ public class TheBerserk : TarotCard
     {
         get
         {
-            Debug.Log("When health dips below 10 hp, player attacks deal 2.5x damage.");
             return "When health dips below 10 hp, player attacks deal 2.5x damage.";
         }
     }
@@ -30,7 +28,6 @@ public class TheBerserk : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Rare);
             return CardRarity.Rare;
         }
     }
@@ -49,6 +46,12 @@ public class TheBerserk : TarotCard
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
     public override void ApplyTarotCard(TarotContext context)
     {
+        // If this card was already applied, clear its old boost and old player subscription first,
+        // so applying it again can't stack a second modifier.
+        if (_health != null)
+        { _health.OnHealthChanged -= HandleHealthChange; }
+        context.StatsHandler.RemoveModifier(this);
+
         _context = context;
         _boostActive = false;
         _health = context.Player.GetComponent<HealthComponent>();

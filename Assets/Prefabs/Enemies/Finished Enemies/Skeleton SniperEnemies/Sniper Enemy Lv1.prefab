@@ -208,7 +208,7 @@ MonoBehaviour:
   roamTimeout: 6
   sightBlockingLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   abortAttackWhenSightLost: 0
   coreAttackPattern: {fileID: 11400000, guid: f4080e29208598c4b860f1ed70c446d2, type: 2}
   firePoint: {fileID: 7275578978796616657}

@@ -213,6 +213,7 @@ public class GameManager : MonoBehaviour
         Instance = null;
         OnRunEnded = null;
         OnEnemyKilled = null;
+        OnRoomEntered = null;
     }
 #endif
 

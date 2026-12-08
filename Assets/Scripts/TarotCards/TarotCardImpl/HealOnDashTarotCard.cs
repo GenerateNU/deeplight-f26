@@ -14,7 +14,6 @@ public class HealOnDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Heal On Dash");
             return "The Heal On Dash";
         }
     }
@@ -23,7 +22,6 @@ public class HealOnDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player dashes through an enemy projectile, they restore 5 HP with a cooldown of 4 seconds");
             return "When the player dashes through an enemy projectile, they restore 5 HP with a cooldown of 4 seconds";
 
         }
@@ -33,7 +31,6 @@ public class HealOnDashTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Rare);
             return CardRarity.Rare;
         }
     }

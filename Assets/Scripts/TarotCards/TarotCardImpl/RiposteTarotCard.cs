@@ -13,7 +13,6 @@ public class RiposteTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Riposte");
             return "The Riposte";
         }
     }
@@ -22,7 +21,6 @@ public class RiposteTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player successfully parries a projectile, the next attack deals 2x damage, with cooldown of 5 seconds.");
             return "When the player successfully parries a projectile, the next attack deals 2x damage, with cooldown of 5 seconds.";
         }
     }
@@ -31,7 +29,6 @@ public class RiposteTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Common);
             return CardRarity.Common;
         }
     }
@@ -51,6 +48,10 @@ public class RiposteTarotCard : TarotCard
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
     public override void ApplyTarotCard(TarotContext context)
     {
+        // If this card was already applied, clear a pending boost first. Otherwise _boostActive
+        // resets to false, AfterFire never removes the old modifier, and the 2x becomes permanent.
+        context.StatsHandler.RemoveModifier(this);
+
         _context = context;
         _cooldownEndTime = 0f;
         _boostActive = false;

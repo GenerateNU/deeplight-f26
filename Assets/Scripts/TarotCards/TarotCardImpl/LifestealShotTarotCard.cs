@@ -14,7 +14,6 @@ public class LifestealShotTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Lifesteal Shot");
             return "The Lifesteal Shot";
         }
     }
@@ -23,7 +22,6 @@ public class LifestealShotTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("For every third projectile that hits an enemy, the player restores 5 HP with a cooldown for 5 seconds.");
             return "For every third projectile that hits an enemy, the player restores 5 HP with a cooldown for 5 seconds.";
         }
     }
@@ -32,7 +30,6 @@ public class LifestealShotTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Common);
             return CardRarity.Common;
         }
     }

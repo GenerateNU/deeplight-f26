@@ -153,20 +153,37 @@ public class TarotCardTester : MonoBehaviour
         if (_berserkCard != null)
         {
             _berserkCard.RemoveTarotCard();
-            if (_lifestealShotTarotCard != null)
-            {
-                _lifestealShotTarotCard.RemoveTarotCard();
-            }
+        }
 
-            if (_healOnDashTarotCard != null)
-            {
-                _healOnDashTarotCard.RemoveTarotCard();
-            }
+        if (_lifestealShotTarotCard != null)
+        {
+            _lifestealShotTarotCard.RemoveTarotCard();
+        }
 
-            if (_lastResortDefenceTarotCard != null)
-            {
-                _lastResortDefenceTarotCard.RemoveTarotCard();
-            }
+        if (_healOnDashTarotCard != null)
+        {
+            _healOnDashTarotCard.RemoveTarotCard();
+        }
+
+        if (_lastResortDefenceTarotCard != null)
+        {
+            _lastResortDefenceTarotCard.RemoveTarotCard();
+        }
+
+        // Homing touches the player's components, which may already be destroyed when the scene unloads.
+        if (_homingProjectilesCard != null && _player != null)
+        {
+            _homingProjectilesCard.RemoveTarotCard();
+        }
+
+        if (_riposteCard != null)
+        {
+            _riposteCard.RemoveTarotCard();
+        }
+
+        if (_healOnParryCard != null)
+        {
+            _healOnParryCard.RemoveTarotCard();
         }
     }
 }

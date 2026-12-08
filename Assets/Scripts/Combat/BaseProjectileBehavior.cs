@@ -231,8 +231,6 @@ public class BaseProjectileBehavior : MonoBehaviour
             }
 
             _currentRemainingPierce -= 1;
-
-            _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
             {
                 PlayExplosionSFX();
@@ -422,7 +420,15 @@ public class BaseProjectileBehavior : MonoBehaviour
         _currentProjectileLifespan = (_statHandler.GetStat(Stat.ProjectileLifespan) != 0f) ? _statHandler.GetStat(Stat.ProjectileLifespan) * _baseProjectileLifespan : _baseProjectileLifespan;
         _currentProjectilePierce = (_statHandler.GetStat(Stat.ProjectilePierce) != 0f) ? _statHandler.GetStat(Stat.ProjectilePierce) * _baseProjectilePierce : _baseProjectilePierce;
         _currentHeadshotMultiplier = (_statHandler.GetStat(Stat.HeadshotMultiplier) != 0f) ? _statHandler.GetStat(Stat.HeadshotMultiplier) * _baseHeadshotMultiplier : _baseHeadshotMultiplier;
+    }
 
+    /// <Summary>
+    /// Raises OnPlayerProjectileFired. Called by the shooter after the projectile is activated, so
+    /// the shot's stats are already locked in. Not raised from OnEnable, because the object pool
+    /// also enables projectiles when it creates them, which would fire the event without a shot.
+    /// </Summary>
+    public static void NotifyPlayerProjectileFired()
+    {
         OnPlayerProjectileFired?.Invoke();
     }
 

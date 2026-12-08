@@ -15,7 +15,6 @@ public class LastResortDefenceTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("The Last Resort Defence");
             return "The Last Resort Defence";
         }
     }
@@ -24,7 +23,6 @@ public class LastResortDefenceTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("When the player reaches critical health, they take 50% less damage for 8 seconds. This only applies once per room.");
             return "When the player reaches critical health, they take 50% less damage for 8 seconds. This only applies once per room.";
 
         }
@@ -34,7 +32,6 @@ public class LastResortDefenceTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Epic);
             return CardRarity.Epic;
         }
     }
@@ -42,7 +39,6 @@ public class LastResortDefenceTarotCard : TarotCard
     [SerializeField] private float _damageDecreasePercent = 0.5f;
     [SerializeField] private float _duration = 8f;
     [SerializeField] private int _healthThreshold = 10;
-    private bool _isSubscribed;
     private HealthComponent _playerHealth;
     private bool _usedThisRoom;
     private Coroutine _coroutine;
@@ -56,48 +52,49 @@ public class LastResortDefenceTarotCard : TarotCard
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
     public override void ApplyTarotCard(TarotContext context)
     {
-        if (context.Player == null || !context.Player.TryGetComponent(out _playerHealth))
+        if (context.Player == null || !context.Player.TryGetComponent(out HealthComponent playerHealth))
         {
             Debug.LogWarning("From LastResortDefenceTarotCard: player has no HealthComponent!");
             return;
         }
 
-        if (!_isSubscribed)
-        {
-            _playerHealth.OnHealthChanged += HandleHealthChanged;
-            GameManager.OnRoomEntered += HandleRoomEntered;
-            _isSubscribed = true;
-        }
+        // Since TarotCards are ScriptableObjects, state from a previous run (or play session) can
+        // still be here. Clear it so we subscribe to *this* player rather than an old one.
+        RemoveTarotCard();
 
+        _playerHealth = playerHealth;
         _context = context;
         _usedThisRoom = false;
+
+        _playerHealth.OnHealthChanged += HandleHealthChanged;
+        GameManager.OnRoomEntered += HandleRoomEntered;
     }
 
     /// <summary>
-    /// To remove tarot card, unsubscribes from the OnHealthChanged and OnRoomEntered, stops the 
-    /// couroutine, and removes the modifier from the stats handler. 
+    /// To remove tarot card, unsubscribes from the OnHealthChanged and OnRoomEntered, stops the
+    /// couroutine, and removes the modifier from the stats handler. Safe to call more than once.
     /// </summary>
     public override void RemoveTarotCard()
     {
-        if (_isSubscribed)
+        if (_playerHealth != null)
         {
             _playerHealth.OnHealthChanged -= HandleHealthChanged;
-            GameManager.OnRoomEntered -= HandleRoomEntered;
-            _isSubscribed = false;
         }
+        GameManager.OnRoomEntered -= HandleRoomEntered;
 
-        if (_context == null)
+        // The StatHandler may already be destroyed (old run, scene unload).
+        if (_context != null && _context.StatsHandler != null)
         {
-            return;
+            if (_coroutine != null)
+            {
+                _context.StatsHandler.StopCoroutine(_coroutine);
+            }
+
+            _context.StatsHandler.RemoveModifier(this);
         }
 
-        if (_coroutine != null)
-        {
-            _context.StatsHandler.StopCoroutine(_coroutine);
-            _coroutine = null;
-        }
-
-        _context.StatsHandler.RemoveModifier(this);
+        _coroutine = null;
+        _playerHealth = null;
     }
 
     /// <summary>
@@ -137,12 +134,12 @@ public class LastResortDefenceTarotCard : TarotCard
     }
 
     /// <summary>
-    /// A method that resets the _isSubscribed field upon start.
-    /// Since TarotCard's are scriptable objects, this field will be carried over.
+    /// A method that resets runtime state upon load.
+    /// Since TarotCard's are scriptable objects, these fields would otherwise be carried over.
     /// </summary>
     private void OnEnable()
     {
-        _isSubscribed = false;
         _usedThisRoom = false;
+        _coroutine = null;
     }
 }

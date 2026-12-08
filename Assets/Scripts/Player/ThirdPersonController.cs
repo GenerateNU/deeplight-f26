@@ -660,6 +660,15 @@ public class ThirdPersonController : MonoBehaviour
     {
         SettingsManager.OnSettingsChanged -= ApplySettings;
         StateManager.OnStateChanged -= HandleStateChanged;
+
+        // A pending Invoke is dropped if this object is destroyed, so a dash cut short here would
+        // never end: speed stays boosted and OnDashEnded never fires (Heal on Dash would keep the
+        // player immune). Finish the dash now instead.
+        if (IsInvoking(nameof(ResetDash)))
+        {
+            CancelInvoke(nameof(ResetDash));
+            ResetDash();
+        }
     }
 
     /// <summary>
