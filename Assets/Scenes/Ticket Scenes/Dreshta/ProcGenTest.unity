@@ -278,7 +278,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.05
   far clip plane: 1000
   field of view: 60
   orthographic: 0
@@ -622,10 +622,10 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 9
     IgnoreTag: Player
-    CameraRadius: 0.001
-    DampingIntoCollision: 1
+    CameraRadius: 0.3
+    DampingIntoCollision: 0
     DampingFromCollision: 0.5
 --- !u!114 &1800000012
 MonoBehaviour:
@@ -653,7 +653,7 @@ MonoBehaviour:
   Lens:
     FieldOfView: 60
     OrthographicSize: 5
-    NearClipPlane: 0.3
+    NearClipPlane: 0.05
     FarClipPlane: 1000
     Dutch: 0
     ModeOverride: 0
