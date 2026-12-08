@@ -24,7 +24,28 @@ public class FloorBuilder : MonoBehaviour
              "collect Children so it only reads the rooms, which are placed under this object.")]
     [SerializeField] private NavMeshSurface navMeshSurface;
 
+    [Header("Player Spawn")]
+    [Tooltip("The player to move into the start room. If empty, it is found by the Player tag.")]
+    [SerializeField] private Transform player;
+    [Tooltip("Layers the floor is on. The spawn ray only hits these, so props and enemies are ignored.")]
+    [SerializeField] private LayerMask floorMask;
+    [Tooltip("How far above the floor the player is placed.")]
+    [SerializeField] private float spawnHeightAboveFloor = 3f;
+    [Tooltip("How far above the spawn point the floor ray starts. Must be above the floor but below any ceiling.")]
+    [SerializeField] private float spawnRayStartHeight = 10f;
+
+    // The player spawns at one of these offsets from the start room's center, checked by hand to
+    // be clear in every room
+    private static readonly Vector3[] PlayerSpawnOffsets =
+    {
+        new Vector3(0f, 0f, 3f),
+        new Vector3(3f, 0f, 0f),
+        new Vector3(0f, 0f, -3f),
+        new Vector3(-3f, 0f, 0f)
+    };
+
     private FloorLayout layout;
+    private GameObject startRoom;
     private Dictionary<Vector2Int, RoomDoors> roomDoorsByPosition = new Dictionary<Vector2Int, RoomDoors>();
 
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
@@ -60,6 +81,7 @@ public class FloorBuilder : MonoBehaviour
         }
 
         roomDoorsByPosition.Clear();
+        startRoom = null;
 
         RngStream rng = rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
         layout = FloorGenerator.Generate(rng, layoutParams, roomPrefabs.Count);
@@ -77,6 +99,7 @@ public class FloorBuilder : MonoBehaviour
         }
 
         BakeNavMesh();
+        PlacePlayer();
     }
 
     /// <summary>
@@ -93,6 +116,11 @@ public class FloorBuilder : MonoBehaviour
 
         GameObject prefab = roomPrefabs[node.roomNum];
         GameObject room = Instantiate(prefab, GridToWorld(node.gridPosition), Quaternion.identity, transform);
+
+        if (node.type == RoomType.Start)
+        {
+            startRoom = room;
+        }
 
         RoomSpawner spawner = room.GetComponentInChildren<RoomSpawner>();
         RoomDoors roomDoorsListener = room.GetComponent<RoomDoors>();
@@ -134,6 +162,57 @@ public class FloorBuilder : MonoBehaviour
 
             Door.LinkPartners(thisRoom.GetDoor(dir), otherRoom.GetDoor(dir.Opposite()));
         }
+    }
+
+    /// <summary>
+    /// Moves the player into the start room at one of a few spots near its center, picked from the
+    /// Cosmetic stream so it never shifts the layout or room contents. A ray cast down finds the
+    /// floor there, and the player is placed spawnHeightAboveFloor above it. If the ray misses,
+    /// the player is placed that same height above the start room's own position instead
+    /// </summary>
+    private void PlacePlayer()
+    {
+        if (startRoom == null)
+        {
+            Debug.LogWarning("No start room was built, so the player was not moved.", this);
+            return;
+        }
+
+        if (player == null)
+        {
+            GameObject found = GameObject.FindGameObjectWithTag("Player");
+            if (found == null)
+            {
+                Debug.LogWarning("No player found to place in the start room.", this);
+                return;
+            }
+            player = found.transform;
+        }
+
+        RngStream rng = rngConfig.Get(RngStreamsConfig.RngStreamType.Cosmetic);
+        Vector3 offset = PlayerSpawnOffsets[rng.Range(0, PlayerSpawnOffsets.Length)];
+        Vector3 spot = startRoom.transform.position + offset;
+
+        Vector3 position;
+        Vector3 rayOrigin = spot + Vector3.up * spawnRayStartHeight;
+        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, spawnRayStartHeight * 2f,
+                floorMask, QueryTriggerInteraction.Ignore))
+        {
+            position = hit.point + Vector3.up * spawnHeightAboveFloor;
+        }
+        else
+        {
+            Debug.LogWarning("Spawn ray found no floor in the start room, using a fixed height.", this);
+            position = spot + Vector3.up * spawnHeightAboveFloor;
+        }
+
+        if (player.TryGetComponent(out Rigidbody rb))
+        {
+            rb.position = position;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+        player.position = position;
     }
 
     /// <summary>
