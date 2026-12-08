@@ -36,8 +36,6 @@ public class ExplodingProjectilesTarotCard : TarotCard
 
     [SerializeField] private int _explosionDamage = 5;
 
-    private TarotContext _context;
-
     /// <summary>
     /// To apply tarot card, adds the new pierce modifier to the player's stats.
     /// It takes in TarotContext which holds objects needed for each tarot card to apply their changes.
@@ -45,29 +43,9 @@ public class ExplodingProjectilesTarotCard : TarotCard
     /// <param name="context">A class that holds objects needed for tarot cards.</param>
     public override void ApplyTarotCard(TarotContext context)
     {
-        _context = context;
-        if (_context == null)
-        {
-            return;
-        }
-
-        if (_context.PlayerProjectilePrefab == null)
-        {
-            Debug.LogError("PlayerProjectilePrefab is null in TarotContext. Cannot apply Exploding Projectiles Tarot Card.");
-            return;
-        }
-
-        if (_context.PlayerHomingProjectilePrefab == null)
-        {
-            Debug.LogError("PlayerHomingProjectilePrefab is null in TarotContext. Cannot apply Exploding Projectiles Tarot Card.");
-            return;
-        }
-
-        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetIsExplodingProjectile(true);
-        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetExplosionDamage(_explosionDamage);
-
-        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetIsExplodingProjectile(true);
-        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetExplosionDamage(_explosionDamage);
+        // Shared run-time state, so projectiles already in the object pool explode too.
+        BaseProjectileBehavior.SetPlayerExplosionDamage(_explosionDamage);
+        BaseProjectileBehavior.SetPlayerProjectilesExplode(true);
     }
 
     /// <summary>
@@ -75,12 +53,6 @@ public class ExplodingProjectilesTarotCard : TarotCard
     /// </summary>
     public override void RemoveTarotCard()
     {
-        if (_context == null)
-        {
-            return;
-        }
-
-        _context.PlayerProjectilePrefab.GetComponent<BaseProjectileBehavior>().SetIsExplodingProjectile(false);
-        _context.PlayerHomingProjectilePrefab.GetComponent<HomingProjectileBehavior>().SetIsExplodingProjectile(false);
+        BaseProjectileBehavior.SetPlayerProjectilesExplode(false);
     }
 }

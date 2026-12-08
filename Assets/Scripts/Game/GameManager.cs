@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>
 /// A class that manages and delegates state behavior to StateManager and updates MetaProgression
@@ -122,6 +121,15 @@ public class GameManager : MonoBehaviour
     {
         currentRoom = from;
         nextRoom = to;
+        NotifyRoomEntered();
+    }
+
+    /// <summary>
+    /// Raises OnRoomEntered. Called by RoomEntryTrigger the first time the player walks into a room.
+    /// Static so it works even when there is no GameManager in the scene (e.g. test scenes).
+    /// </summary>
+    public static void NotifyRoomEntered()
+    {
         OnRoomEntered?.Invoke();
     }
 
@@ -216,10 +224,4 @@ public class GameManager : MonoBehaviour
         OnRoomEntered = null;
     }
 #endif
-
-    public void OnEscape(InputValue value)
-    {
-        if (value.isPressed)
-            TogglePause();
-    }
 }
