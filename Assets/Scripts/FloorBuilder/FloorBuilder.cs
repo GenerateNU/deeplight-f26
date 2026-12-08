@@ -25,7 +25,6 @@ public class FloorBuilder : MonoBehaviour
     [SerializeField] private NavMeshSurface navMeshSurface;
 
     private FloorLayout layout;
-    private Dictionary<Vector2Int, RoomSpawner> spawnersByPosition = new Dictionary<Vector2Int, RoomSpawner>();
     private Dictionary<Vector2Int, RoomDoors> roomDoorsByPosition = new Dictionary<Vector2Int, RoomDoors>();
 
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
@@ -60,7 +59,6 @@ public class FloorBuilder : MonoBehaviour
             return;
         }
 
-        spawnersByPosition.Clear();
         roomDoorsByPosition.Clear();
 
         RngStream rng = rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
@@ -109,7 +107,6 @@ public class FloorBuilder : MonoBehaviour
         spawner.SetSeed(roomSeed);
         roomDoorsListener.Init(spawner, node.GetConnectedDirections());
         roomDoorsByPosition[node.gridPosition] = roomDoorsListener;
-        spawnersByPosition[node.gridPosition] = spawner;
     }
 
     /// <summary>
