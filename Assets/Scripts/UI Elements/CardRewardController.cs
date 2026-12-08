@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 /// <summary>
@@ -104,14 +105,20 @@ public class CardRewardController : MonoBehaviour
     }
 
     /// <summary>
-    /// Keeps the tooltip on the cursor while a card is hovered.
+    /// Keeps the tooltip on the cursor while a card is hovered, and gives gamepad / keyboard
+    /// players a starting selection on their first navigation press.
     /// DEBUG (editor only): T opens the screen right away (no doors are waiting on it)
     /// </summary>
     private void Update()
     {
-        if (isOpen && hoveredSlot >= 0)
+        if (isOpen)
         {
-            PlaceTooltipAtCursor();
+            SelectFirstCardOnNavigate();
+
+            if (hoveredSlot >= 0)
+            {
+                PlaceTooltipAtCursor();
+            }
         }
 
 #if UNITY_EDITOR
@@ -240,8 +247,7 @@ public class CardRewardController : MonoBehaviour
     // ---------------------------------------- DISPLAY ----------------------------------------//
 
     /// <summary>
-    /// Fills the slots with the current selection, shows the screen, plays the jingle and selects
-    /// the first card so a gamepad can navigate straight away
+    /// Fills the slots with the current selection, shows the screen and plays the jingle
     /// </summary>
     private void Show()
     {
@@ -252,10 +258,33 @@ public class CardRewardController : MonoBehaviour
 
         AudioManager.Instance?.PlayCardReward();
 
-        if (EventSystem.current != null && cardSlots.Length > 0)
+        // Nothing is selected on open: a selected Button is tinted like a hovered one, so
+        // pre-selecting a card made it look hovered for mouse players. The first gamepad /
+        // keyboard direction press selects the first card instead (see SelectFirstCardOnNavigate)
+    }
+
+    /// <summary>
+    /// While the screen is open with nothing selected, the first UI navigation press (gamepad
+    /// stick/d-pad, arrow keys) selects the first card, so gamepad players get a starting point
+    /// without the card looking hovered to mouse players
+    /// </summary>
+    private void SelectFirstCardOnNavigate()
+    {
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem == null || eventSystem.currentSelectedGameObject != null || cardSlots.Length == 0)
         {
-            EventSystem.current.SetSelectedGameObject(cardSlots[0]);
+            return;
         }
+
+        InputSystemUIInputModule module = eventSystem.currentInputModule as InputSystemUIInputModule;
+        if (module == null || module.move == null || module.move.action == null ||
+            !module.move.action.WasPressedThisFrame())
+        {
+            return;
+        }
+
+        usingNavigation = true; // so the newly selected card shows its tooltip
+        eventSystem.SetSelectedGameObject(cardSlots[0]);
     }
 
     /// <summary>
