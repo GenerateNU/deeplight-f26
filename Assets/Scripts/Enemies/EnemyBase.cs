@@ -87,6 +87,10 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected NavMeshAgent agent;
 
+    [Header("Animation")]
+    [Tooltip("Body animator. If empty, the first Animator found in children is used.")]
+    [SerializeField] protected Animator animator;
+
     /// <summary>
     /// Update enemy state machine
     /// </summary>
@@ -134,6 +138,9 @@ public abstract class EnemyBase : MonoBehaviour
         playerLocation = GameObject.FindGameObjectWithTag("Player")?.transform;
         agent = GetComponent<NavMeshAgent>();
         agent.speed = speed;
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
 
         attackRuntime = new AttackPatternRuntime();
         attackRuntime.SetContext(transform, firePoint, playerLocation);
@@ -348,9 +355,12 @@ public abstract class EnemyBase : MonoBehaviour
         return false;
     }
 
+    protected virtual void PlayAttackAnimation() { }   // new hook
+
     /// <summary>
     /// Starts one cycle of the attack pattern.
     /// </summary>
+    ///
     protected virtual void BeginAttack()
     {
         if (coreAttackPattern == null || attackRuntime == null)
@@ -362,6 +372,7 @@ public abstract class EnemyBase : MonoBehaviour
         coreAttackPattern.Begin(attackRuntime, windupMultiplier);
         attackInProgress = true;
         attackRepeatTimer = 0f;
+        PlayAttackAnimation();
     }
 
     /// <summary>

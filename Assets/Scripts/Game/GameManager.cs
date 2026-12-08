@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// A class that manages and delegates state behavior to StateManager and updates MetaProgression
@@ -76,11 +77,6 @@ public class GameManager : MonoBehaviour
         if (Instance != this)
         {
             return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            TogglePause();
         }
     }
 
@@ -222,4 +218,10 @@ public class GameManager : MonoBehaviour
         OnEnemyKilled = null;
     }
 #endif
+
+    public void OnEscape(InputValue value)
+    {
+        if (value.isPressed)
+            TogglePause();
+    }
 }

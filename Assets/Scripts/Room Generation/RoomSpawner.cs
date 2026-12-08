@@ -14,7 +14,7 @@ public class RoomSpawner : MonoBehaviour
     [SerializeField] private RngStreamsConfig rngConfig;
 
     [Header("Spawning")]
-    [SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
+    //[SerializeField] private KeyCode debugSpawnKey = KeyCode.R;
     [SerializeField] private bool debugKeyEnabled = false;
     [Tooltip("Spawn contents on Start. Turned off at runtime by FloorBuilder, which spawns rooms itself.")]
     [SerializeField] private bool spawnOnStart = true;
@@ -49,10 +49,10 @@ public class RoomSpawner : MonoBehaviour
     /// </summary>
     void Update()
     {
-        if (debugKeyEnabled && Input.GetKeyDown(debugSpawnKey))
+        /*if (debugKeyEnabled && Input.GetKeyDown(debugSpawnKey))
         {
             Spawn();
-        }
+        }*/
     }
 
     // ---------------------------------------- ENEMY SPAWNING -----------------------------------//
@@ -189,4 +189,22 @@ public class RoomSpawner : MonoBehaviour
         }
     }
 
+    // FOR TESTING PURPOSES CAN BE DELETED LATER
+    [ContextMenu("Debug: Kill All Enemies")]
+    private void DebugKillAll()
+    {
+        foreach (GameObject obj in spawnedObjects)
+        {
+            if (obj == null)
+            {
+                continue;
+            }
+
+            HealthComponent hp = obj.GetComponent<HealthComponent>();
+            if (hp != null)
+            {
+                hp.Damage(hp.GetCurrentHealth());
+            }
+        }
+    }
 }

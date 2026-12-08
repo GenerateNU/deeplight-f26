@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CorePattern
   _projectilePrefab: {fileID: 272288898988071556, guid: ba901c705c44a7d4dadf2db4fb2036a6, type: 3}
   _predictiveProjectileSpeed: 5
-  _windUpTime: 0.25
+  _windUpTime: 0.5
   _coolDown: 0.15
   _aimMode: 0
   _trackingSensitivity: 16

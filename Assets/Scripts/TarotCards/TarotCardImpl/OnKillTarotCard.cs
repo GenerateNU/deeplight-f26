@@ -33,7 +33,6 @@ public class OnKillTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Common);
             return CardRarity.Common;
         }
     }
