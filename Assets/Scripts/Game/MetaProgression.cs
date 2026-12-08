@@ -29,7 +29,7 @@ public class MetaProgression : MonoBehaviour
 
     /// <summary>Raised after progress is wiped, so any UI showing totals can refresh.</summary>
     public static event Action OnProgressReset;
-    
+
     /// <summary>
     /// Zeroes every stat and overwrites the save file. Used by the settings screen's
     /// Reset Meta Progression button.
@@ -41,7 +41,7 @@ public class MetaProgression : MonoBehaviour
         totalRunsLost = 0;
         totalEnemiesKilled = 0;
         isDirty = false;
-    
+
         Save();
         OnProgressReset?.Invoke();
     }

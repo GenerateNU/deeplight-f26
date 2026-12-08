@@ -371,7 +371,7 @@ public class ThirdPersonController : MonoBehaviour
             yaw += stickLook.x * controllerSensitivity * Time.deltaTime;
             pitch -= stickLook.y * controllerSensitivity * Time.deltaTime;
         }
-        
+
         yaw = ClampAngle(yaw, float.MinValue, float.MaxValue);
         pitch = ClampAngle(pitch, bottomClampAngle, topClampAngle);
 
