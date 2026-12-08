@@ -36,7 +36,8 @@ public class PotionVisual : MonoBehaviour
     [SerializeField] private Light glowLight;
 
     [Header("Colours")]
-    [SerializeField] private List<StatColor> statColors = new List<StatColor>
+    [SerializeField]
+    private List<StatColor> statColors = new List<StatColor>
     {
         new StatColor { stat = Stat.AttackDamage,       color = new Color(1f,    0.15f, 0.1f)  }, // red
         new StatColor { stat = Stat.HeadshotMultiplier, color = new Color(0.6f,  0.2f,  1f)    }, // purple

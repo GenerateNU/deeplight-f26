@@ -105,12 +105,14 @@ public class PickupBobSpin : MonoBehaviour
     {
         foreach (Collider col in colliders)
         {
-            if (col != null) col.enabled = enabled;
+            if (col != null)
+                col.enabled = enabled;
         }
 
         foreach (Light glow in lights)
         {
-            if (glow != null) glow.enabled = enabled;
+            if (glow != null)
+                glow.enabled = enabled;
         }
     }
 
