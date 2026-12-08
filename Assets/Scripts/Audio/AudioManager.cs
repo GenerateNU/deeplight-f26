@@ -54,6 +54,12 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Plays when a fought-through room's doors unlock, after the tarot card is picked or skipped")]
     [SerializeField] private AudioClip roomUnlockSFX;
 
+    [Header("PICKUP SFX")]
+    [Tooltip("Plays when the player picks up a health vial")]
+    [SerializeField] private AudioClip healthPickupSFX;
+    [Tooltip("Plays when the player picks up a potion")]
+    [SerializeField] private AudioClip potionPickupSFX;
+
     [Header("TAROT SFX")]
     [Tooltip("Jingle that plays when the tarot card reward screen opens after clearing a room")]
     [SerializeField] private AudioClip cardRewardSFX;
@@ -158,6 +164,10 @@ public class AudioManager : MonoBehaviour
     // rooms
     public void PlayRoomLock() => PlaySFX(roomLockSFX);
     public void PlayRoomUnlock() => PlaySFX(roomUnlockSFX);
+
+    // pickups
+    public void PlayHealthPickup() => PlaySFX(healthPickupSFX);
+    public void PlayPotionPickup() => PlaySFX(potionPickupSFX);
 
     // tarot (no pitch variation: it's a melody, and detuning it sounds wrong)
     public void PlayCardReward() => PlaySFX(cardRewardSFX, 1f, false);
