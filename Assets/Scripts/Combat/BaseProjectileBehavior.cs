@@ -14,8 +14,11 @@ public class BaseProjectileBehavior : MonoBehaviour
     // Fires when a player projectile damages an enemy.
     public static event Action OnPlayerProjectileHitEnemy;
 
-    // Fires when an enemy projectile hits the player. 
+    // Fires when an enemy projectile hits the player.
     public static event Action OnEnemyProjectileHitPlayer;
+
+    // Fires when a player shoots a projectile
+    public static event Action OnPlayerProjectileFired;
 
     [Header("Projectile Stats")]
 
@@ -415,6 +418,8 @@ public class BaseProjectileBehavior : MonoBehaviour
         _currentProjectileLifespan = (_statHandler.GetStat(Stat.ProjectileLifespan) != 0f) ? _statHandler.GetStat(Stat.ProjectileLifespan) * _baseProjectileLifespan : _baseProjectileLifespan;
         _currentProjectilePierce = (_statHandler.GetStat(Stat.ProjectilePierce) != 0f) ? _statHandler.GetStat(Stat.ProjectilePierce) * _baseProjectilePierce : _baseProjectilePierce;
         _currentHeadshotMultiplier = (_statHandler.GetStat(Stat.HeadshotMultiplier) != 0f) ? _statHandler.GetStat(Stat.HeadshotMultiplier) * _baseHeadshotMultiplier : _baseHeadshotMultiplier;
+
+        OnPlayerProjectileFired?.Invoke();
     }
 
     /// <Summary>
