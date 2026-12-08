@@ -14847,6 +14847,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d89ca2acb3e36f4d9064b56bcaf7d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
+  stathandler: {fileID: 0}
   moveSpeed: 8
   jumpHeight: 5
   jumpCooldown: 0.1
@@ -14881,6 +14882,10 @@ MonoBehaviour:
   dashCooldownBar: {fileID: 0}
   cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   readyColor: {r: 0, g: 1, b: 1, a: 1}
+  dashAudio: {fileID: 0}
+  walkAudio: {fileID: 0}
+  jumpAudio: {fileID: 0}
+  parryAudio: {fileID: 0}
   mouseSensitivity: 2
   controllerSensitivity: 200
   playerInput: {fileID: 0}
@@ -27726,6 +27731,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1014657617162424093, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_fontSize
+      value: 26.75
+      objectReference: {fileID: 0}
     - target: {fileID: 1370448501226346957, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Name
       value: MenuCanvas

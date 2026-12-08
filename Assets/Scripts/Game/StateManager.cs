@@ -22,11 +22,24 @@ public class StateManager : MonoBehaviour
     [SerializeField] private string gameplaySceneName = "Gameplay";
     [SerializeField] private string tutorialSceneName = "Tutorial";
 
+    [Tooltip("Optional. The scene holding the loading screen. Leave empty if the loading screen " +
+             "is instead a canvas on the persistent bootstrap object.")]
+    [SerializeField] private string loadingSceneName = "Loading";
+
     private GameState state = GameState.mainMenu;
     private bool hasEnteredAState;
     private Coroutine loadRoutine;
 
+    // Which scene the loading state is currently working on. Set by LoadGameplay/LoadMainMenu/
+    // RestartState rather than guessed from the active scene, so "loading" always has one meaning.
+    private string sceneToLoad;
+
     public float LoadProgress { get; private set; }
+
+    /// <summary>
+    /// The state to enter once the loading state has finished its scene load.
+    /// </summary>
+    public GameState StateAfterLoad { get; private set; } = GameState.inPlay;
 
     private void Awake()
     {
@@ -44,6 +57,42 @@ public class StateManager : MonoBehaviour
             Instance = null;
     }
 
+    // ---------------------------------------- Load requests ------------------------------------------ //
+
+    /// <summary>
+    /// Shows the loading screen, loads the gameplay scene, then starts play.
+    /// </summary>
+    public void LoadGameplay()
+    {
+        LoadWithScreen(gameplaySceneName, GameState.inPlay);
+    }
+
+    /// <summary>
+    /// Shows the loading screen, loads the main menu scene, then enters the menu. Use this instead
+    /// of SetState(GameState.mainMenu) when coming back from a run, so the loading screen appears.
+    /// </summary>
+    public void LoadMainMenu()
+    {
+        LoadWithScreen(mainMenuSceneName, GameState.mainMenu);
+    }
+
+    /// <summary>
+    /// Enters the loading state with an explicit destination.
+    /// </summary>
+    /// <param name="sceneName">The scene to load behind the loading screen.</param>
+    /// <param name="nextState">The state to enter once that scene is active.</param>
+    public void LoadWithScreen(string sceneName, GameState nextState)
+    {
+        if (state == GameState.loading)
+            return;
+
+        sceneToLoad = sceneName;
+        StateAfterLoad = nextState;
+        SetState(GameState.loading);
+    }
+
+    // ---------------------------------------- State setup ------------------------------------------ //
+
     /// <summary>
     /// Sets the game to the main menu state.
     /// </summary>
@@ -55,8 +104,9 @@ public class StateManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // Skip the reload when MainMenu is already open (on boot). Reloading it would spawn a
-        // second Game Manager from the scene, which briefly duplicates its EventSystem.
+        // Skip the reload when MainMenu is already open - on boot, or because the loading state
+        // just finished loading it. Reloading it would spawn a second Game Manager from the scene,
+        // which briefly duplicates its EventSystem.
         if (SceneManager.GetActiveScene().name != mainMenuSceneName)
         {
             LoadSceneSingle(mainMenuSceneName);
@@ -102,19 +152,58 @@ public class StateManager : MonoBehaviour
         AudioListener.pause = false;
         LoadProgress = 0f;
 
+        // The loading screen is UI, so free the cursor. Whichever state comes next re-locks it.
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (string.IsNullOrEmpty(sceneToLoad))
+        {
+            // Nothing asked for a specific scene, so this came from a plain SetState(loading).
+            // Starting a run is the only sensible default.
+            Debug.LogWarning("[StateManager] Entered loading with no target scene; " +
+                             "defaulting to gameplay. Call LoadGameplay/LoadMainMenu instead.", this);
+            sceneToLoad = gameplaySceneName;
+            StateAfterLoad = GameState.inPlay;
+        }
+
         if (loadRoutine != null)
             StopCoroutine(loadRoutine);
-        loadRoutine = StartCoroutine(LoadGameplayRoutine());
+        loadRoutine = StartCoroutine(LoadRoutine(sceneToLoad));
     }
 
-    private IEnumerator LoadGameplayRoutine()
+    private IEnumerator LoadRoutine(string targetScene)
     {
-        AsyncOperation op = SceneManager.LoadSceneAsync(gameplaySceneName, LoadSceneMode.Single);
+        // Swap to the loading screen scene first, if there is one. A single-mode async load keeps
+        // the outgoing scene on screen until activation, so without this the player stares at a
+        // frozen gameplay frame instead of the loading screen.
+        bool useLoadingScene = !string.IsNullOrEmpty(loadingSceneName)
+            && loadingSceneName != targetScene
+            && SceneManager.GetActiveScene().name != loadingSceneName;
+
+        if (useLoadingScene)
+        {
+            if (Application.CanStreamedLevelBeLoaded(loadingSceneName))
+            {
+                SceneManager.LoadScene(loadingSceneName, LoadSceneMode.Single);
+                // LoadScene finishes at the end of the frame. Give the loading screen a frame to
+                // become active and a second one to actually draw before the heavy load begins.
+                yield return null;
+                yield return null;
+            }
+            else
+            {
+                Debug.LogWarning($"[StateManager] Loading scene '{loadingSceneName}' is not in " +
+                                 "Build Settings; loading without it.", this);
+            }
+        }
+
+        AsyncOperation op = SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Single);
 
         if (op == null)
         {
-            Debug.LogError($"[StateManager] Scene '{gameplaySceneName}' is not in Build Settings.", this);
+            Debug.LogError($"[StateManager] Scene '{targetScene}' is not in Build Settings.", this);
             loadRoutine = null;
+            sceneToLoad = null;
             SetState(GameState.mainMenu);
             yield break;
         }
@@ -128,7 +217,13 @@ public class StateManager : MonoBehaviour
 
         LoadProgress = 1f;
         loadRoutine = null;
+        sceneToLoad = null;
+
         OnLoadingFinished?.Invoke();
+
+        // Safety net: if nothing acted on the event, don't sit in the loading state forever.
+        if (state == GameState.loading)
+            SetState(StateAfterLoad);
     }
 
     /// <summary>
@@ -167,6 +262,11 @@ public class StateManager : MonoBehaviour
         if (state == GameState.loading)
             return;
         OnRunReset?.Invoke();
+
+        // Be explicit about the destination; a restart always means a fresh gameplay scene, even
+        // when the gameplay scene is the one currently loaded.
+        sceneToLoad = gameplaySceneName;
+        StateAfterLoad = GameState.inPlay;
         SetState(GameState.loading);
     }
 
