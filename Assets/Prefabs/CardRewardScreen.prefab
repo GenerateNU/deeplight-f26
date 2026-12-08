@@ -488,7 +488,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fae6b2dc6e44844b8fa959844a731ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardRewardController
-  cardRewardScreen: {fileID: 7034063653346666606}
   playerDeck: {fileID: 0}
   cardSlots:
   - {fileID: 5751602155412070863}

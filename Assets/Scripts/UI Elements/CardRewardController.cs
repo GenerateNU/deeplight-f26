@@ -22,7 +22,6 @@ public class CardRewardController : MonoBehaviour
 {
     private const string TitleChildName = "CardTitle";
 
-    [SerializeField] private Canvas cardRewardScreen;
     [Tooltip("Found automatically if left empty")]
     [SerializeField] private PlayerDeck playerDeck;
     [SerializeField] private GameObject[] cardSlots;
@@ -48,8 +47,13 @@ public class CardRewardController : MonoBehaviour
     // Per-slot components, cached in Awake
     private Image[] slotArt;
     private TMP_Text[] slotTitles;
-    private Button[] slotButtons;
     private RectTransform[] slotRects;
+
+    // The Canvas on this object (required); hidden and shown to close and open the screen
+    private Canvas cardRewardScreen;
+
+    // Reused by PlaceTooltipUnderCard so moving the selection doesn't allocate
+    private readonly Vector3[] cardCorners = new Vector3[4];
 
     // Which slot the mouse is over / which is selected, or -1. Hover wins over selection
     private int hoveredSlot = -1;
@@ -393,10 +397,9 @@ public class CardRewardController : MonoBehaviour
     /// <param name="index">The card's slot</param>
     private void PlaceTooltipUnderCard(int index)
     {
-        Vector3[] corners = new Vector3[4];
-        slotRects[index].GetWorldCorners(corners); // 0 = bottom-left, 3 = bottom-right
+        slotRects[index].GetWorldCorners(cardCorners); // 0 = bottom-left, 3 = bottom-right
 
-        Vector2 bottomCentre = (corners[0] + corners[3]) * 0.5f;
+        Vector2 bottomCentre = (cardCorners[0] + cardCorners[3]) * 0.5f;
 
         tooltip.pivot = new Vector2(0.5f, 1f);
         PlaceTooltip(bottomCentre + Vector2.down * (tooltipCardGap * cardRewardScreen.scaleFactor));
@@ -430,7 +433,6 @@ public class CardRewardController : MonoBehaviour
         int count = cardSlots.Length;
         slotArt = new Image[count];
         slotTitles = new TMP_Text[count];
-        slotButtons = new Button[count];
         slotRects = new RectTransform[count];
 
         for (int i = 0; i < count; i++)
@@ -438,7 +440,7 @@ public class CardRewardController : MonoBehaviour
             GameObject slot = cardSlots[i];
             slotArt[i] = slot.GetComponent<Image>();
             slotTitles[i] = FindChildText(slot, TitleChildName);
-            slotButtons[i] = slot.GetComponent<Button>();
+            Button button = slot.GetComponent<Button>();
             slotRects[i] = slot.GetComponent<RectTransform>();
 
             CardSlotHover hover = slot.GetComponent<CardSlotHover>();
@@ -453,14 +455,14 @@ public class CardRewardController : MonoBehaviour
             hover.Deselected += HandleSlotDeselected;
             hover.Navigated += HandleSlotNavigated;
 
-            if (slotButtons[i] == null)
+            if (button == null)
             {
                 Debug.LogWarning($"CardRewardController: {slot.name} has no Button, so it can't be picked.", slot);
                 continue;
             }
 
             int index = i; // captured per slot
-            slotButtons[i].onClick.AddListener(() => ChooseCard(index));
+            button.onClick.AddListener(() => ChooseCard(index));
         }
     }
 
