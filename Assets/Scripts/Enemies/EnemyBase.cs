@@ -90,12 +90,36 @@ public abstract class EnemyBase : MonoBehaviour
     protected AttackPatternRuntime attackRuntime;
     protected float attackRepeatTimer;
     protected bool attackInProgress;
-
     protected NavMeshAgent agent;
+
+    private HealthComponent health;
 
     [Header("Animation")]
     [Tooltip("Body animator. If empty, the first Animator found in children is used.")]
     [SerializeField] protected Animator animator;
+
+    /// <summary>
+    /// A method that is run when the object is enabled and subscribes to the Health Component OnDied event.
+    /// </summary>
+    void OnEnable()
+    {
+        health = GetComponent<HealthComponent>();
+        if (health)
+        {
+            health.OnDeath += OnDied;
+        }
+    }
+
+    /// <summary>
+    /// A method that is run when the object is disabled and unsubscribes from the Health Component OnDied event.
+    /// </summary>
+    void OnDisable()
+    {
+        if (health)
+        {
+            health.OnDeath -= OnDied;
+        }
+    }
 
     /// <summary>
     /// Update enemy state machine
@@ -625,8 +649,21 @@ public abstract class EnemyBase : MonoBehaviour
         //TODO: add death animation, remove from scene, etc.
     }
 
+    /// <summary>
+    /// Returns the attack damage of the enemy.
+    /// </summary>
+    /// <returns>Attack damage of the enemy.</returns>
     public int GetAttackDamage()
     {
         return attackDamage;
+    }
+
+    /// <summary>
+    /// Method that listens to the health components death state.
+    /// </summary>
+    private void OnDied()
+    {
+        SetState(EnemyState.Dead);
+        GameManager.Instance?.EnemyKilled();
     }
 }

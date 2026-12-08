@@ -481,7 +481,6 @@ GameObject:
   - component: {fileID: 501705138}
   - component: {fileID: 501705136}
   - component: {fileID: 501705145}
-  - component: {fileID: 501705146}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player

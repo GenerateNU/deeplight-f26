@@ -40,10 +40,6 @@ public class BaseProjectileBehavior : MonoBehaviour
     MeshFilter meshFilter;
     MeshRenderer meshRenderer;
 
-    [Header("Projectile Cosmetics")]
-
-    [SerializeField] private AudioSource _projectileExplosionSFX;
-
     [Header("Reflected Projectile Visuals")]
 
     [Tooltip("Optional. If both of these are assigned, the Resources paths below are never used.")]
@@ -103,7 +99,6 @@ public class BaseProjectileBehavior : MonoBehaviour
 
         if (_timer <= 0f)
         {
-            PlayExplosionSFX();
             DisableProjectile();
         }
     }
@@ -170,6 +165,7 @@ public class BaseProjectileBehavior : MonoBehaviour
 
         if (otherCollider.CompareTag("Environment"))
         {
+            PlayExplosionSFX();
             DisableProjectile();
             return;
         }
@@ -191,6 +187,7 @@ public class BaseProjectileBehavior : MonoBehaviour
         // Hit something solid with no health (wall, floor, prop): stop here.
         if (!otherCollider.isTrigger && hc == null)
         {
+            PlayExplosionSFX();
             DisableProjectile();
             return;
         }
@@ -231,6 +228,7 @@ public class BaseProjectileBehavior : MonoBehaviour
             _currentRemainingPierce -= 1;
             if (_currentRemainingPierce <= 0)
             {
+                PlayExplosionSFX();
                 DisableProjectile();
             }
         }
@@ -281,16 +279,20 @@ public class BaseProjectileBehavior : MonoBehaviour
     }
 
     /// <Summary>
-    /// Plays the fizzle/impact sound, if one is assigned.
+    /// Plays the fizzle/impact sound at the projectile's position. Played through the AudioManager
+    /// so the sound isn't cut off when this projectile is returned to the pool.
+    /// Only player projectiles (including reflected ones) make a sound for now.
     /// </Summary>
     private void PlayExplosionSFX()
     {
-        if (_projectileExplosionSFX == null)
+        // TODO: play a sound when an enemy projectile hits the player. Needs its own SFX (not the
+        // player impact sound): add a clip + macro to AudioManager, e.g. PlayPlayerHit().
+        if (_type != ProjectileType.Player)
         {
             return;
         }
 
-        _projectileExplosionSFX.Play();
+        AudioManager.Instance?.PlayProjectileImpact(transform.position);
     }
 
     // ------------------------------------- Switching Projectile Mesh/Material -------------------------------------------//

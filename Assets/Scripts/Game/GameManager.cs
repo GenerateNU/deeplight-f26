@@ -174,9 +174,6 @@ public class GameManager : MonoBehaviour
         stateManager.SetState(GameState.restart);
     }
 
-    // TODO: Nothing calls this method yet, so OnEnemyKilled never fires. Until it does, the On Kill
-    // tarot card and MetaProgression's kill tracking won't work. Fix: have enemy death call
-    // GameManager.Instance?.EnemyKilled() (e.g. subscribe to HealthComponent.OnDeath in EnemyBase).
     /// <summary>
     /// A method that is called when an enemy dies.
     /// </summary>

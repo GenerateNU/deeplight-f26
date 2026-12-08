@@ -100,6 +100,7 @@ public class OnKillTarotCard : TarotCard
            which I felt would complicate things.   
         */
         _damageBoostRoutine = _context.StatsHandler.StartCoroutine(DamageBoost());
+        Debug.Log("enemy has died");
     }
 
     /// <summary>
