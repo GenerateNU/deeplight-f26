@@ -52,6 +52,10 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Plays when the player walks into an uncleared room and its doors lock")]
     [SerializeField] private AudioClip roomLockSFX;
 
+    [Header("TAROT SFX")]
+    [Tooltip("Jingle that plays when the tarot card reward screen opens after clearing a room")]
+    [SerializeField] private AudioClip cardRewardSFX;
+
     // per-category settings volumes (0-1), multiplied with each clip's own volume
     private float _sfxVolume = 1f;
     private float _musicVolume = 1f;
@@ -151,6 +155,9 @@ public class AudioManager : MonoBehaviour
 
     // rooms
     public void PlayRoomLock() => PlaySFX(roomLockSFX);
+
+    // tarot (no pitch variation: it's a melody, and detuning it sounds wrong)
+    public void PlayCardReward() => PlaySFX(cardRewardSFX, 1f, false);
 
     // ------------------------------------- SFX -------------------------------------------//
 
