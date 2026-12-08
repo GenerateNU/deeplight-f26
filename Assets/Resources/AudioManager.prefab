@@ -73,6 +73,7 @@ MonoBehaviour:
   potionPickupSFX: {fileID: 8300000, guid: 0c9e6feecc753484a90dbfb430cf9016, type: 3}
   gameOverSFX: {fileID: 8300000, guid: b13db4e2174354c9899f7c68ac3c6ab6, type: 3}
   startUpSFX: {fileID: 8300000, guid: df6ccc277c81d4d9686f305e151e2cdb, type: 3}
+  winSFX: {fileID: 8300000, guid: 698ba31bad944e9fba504bf71fda733f, type: 3}
   uiClickSFX: {fileID: 8300000, guid: dfb82b17c9a6d4a7aad32788ae0cae70, type: 3}
   uiHoverSFX: {fileID: 8300000, guid: 00d7a034d14db4947b55af59eb7231c7, type: 3}
   cardRewardSFX: {fileID: 8300000, guid: 7fda78169d344c4fb61acb73eb6dc413, type: 3}

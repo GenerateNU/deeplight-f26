@@ -83,6 +83,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gameOverSFX;
     [Tooltip("Plays once, the first time the main menu opens. Menu music waits for it to finish.")]
     [SerializeField] private AudioClip startUpSFX;
+    [Tooltip("Plays when the player clears every room on the floor and wins")]
+    [SerializeField] private AudioClip winSFX;
 
     [Header("UI SFX")]
     [Tooltip("Plays when any UI button is clicked. Hooked up automatically on every scene load.")]
@@ -302,6 +304,7 @@ public class AudioManager : MonoBehaviour
 
     // game
     public void PlayGameOver() => PlaySFX(gameOverSFX, 1f, false);
+    public void PlayWin() => PlaySFX(winSFX, 1f, false);
 
     // UI (plays even while the game is paused)
     public void PlayUIClick() => PlayUI(uiClickSFX);

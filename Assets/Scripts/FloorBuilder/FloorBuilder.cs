@@ -26,6 +26,7 @@ public class FloorBuilder : MonoBehaviour
 
     private FloorLayout layout;
     private Dictionary<Vector2Int, RoomDoors> roomDoorsByPosition = new Dictionary<Vector2Int, RoomDoors>();
+    private List<RoomSpawner> roomsGenerated = new List<RoomSpawner>();
 
     // ----------------------------------- UNITY DEFAULTS ---------------------------------------//
 
@@ -105,8 +106,10 @@ public class FloorBuilder : MonoBehaviour
 
         spawner.DisableAutoSpawn();
         spawner.SetSeed(roomSeed);
+        spawner.OnRoomCleared += CheckAllRoomsForCompletion;
         roomDoorsListener.Init(spawner, node.GetConnectedDirections());
         roomDoorsByPosition[node.gridPosition] = roomDoorsListener;
+        roomsGenerated.Add(spawner);
     }
 
     /// <summary>
@@ -163,5 +166,19 @@ public class FloorBuilder : MonoBehaviour
     {
         float size = LayoutParams.UnitSize;
         return transform.position + new Vector3(gridPosition.x * size, 0f, gridPosition.y * size);
+    }
+
+    public void CheckAllRoomsForCompletion()
+    {
+        foreach (RoomSpawner spawner in roomsGenerated)
+        {
+            if (spawner.IsCleared == false)
+            {
+                return;
+            }
+        }
+
+        // Goes through GameManager so the win counts toward meta progression (OnRunEnded)
+        GameManager.Instance?.PlayerWonGame();
     }
 }
