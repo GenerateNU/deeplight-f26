@@ -107,6 +107,9 @@ GameObject:
   - component: {fileID: 5027149762892690203}
   - component: {fileID: 2470413018377181347}
   - component: {fileID: 5606479289176618300}
+  - component: {fileID: 5101278262475909281}
+  - component: {fileID: 4462751028114133992}
+  - component: {fileID: 7398835964702863806}
   m_Layer: 0
   m_Name: Sniper Enemy Lv3
   m_TagString: Enemy
@@ -248,8 +251,9 @@ MonoBehaviour:
   windupMultiplier: 1
   attackRepeatDelay: 1.4
   turnSpeed: 540
-  animator: {fileID: 0}
-  gunAnimator: {fileID: 0}
+  animator: {fileID: 4027550233364782824}
+  attackAudio: {fileID: 5101278262475909281}
+  gunAnimator: {fileID: 2121936603029290801}
 --- !u!195 &5718616022744629773
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -310,6 +314,132 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13027579a16b146c1a36e7b319ca869d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOnDeath
+--- !u!82 &5101278262475909281
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222228886592840521}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 43f0048bf27b76849bbca560ea90c773, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.66
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &4462751028114133992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222228886592840521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08dd1a14829fbba4fad52f1fa0555f0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  deathEffectPrefab: {fileID: 4041104917397541054, guid: c60cb341d6f63f44fa232d93a8728222, type: 3}
+  effectLifetime: 3
+--- !u!114 &7398835964702863806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222228886592840521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0345cb63495ba5f4da35ba03587055a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlashSketchy
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashStrength: 0.5
+  flashDuration: 0.15
 --- !u!1 &3999725551810977689
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,6 +902,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5261799018987657183}
   m_SourcePrefab: {fileID: 100100000, guid: 756b810d683ffc14eb27120aa90120f7, type: 3}
+--- !u!95 &4027550233364782824 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1011401949985638940, guid: 756b810d683ffc14eb27120aa90120f7, type: 3}
+  m_PrefabInstance: {fileID: 4174136663984297204}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6990878881435747474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6406674362618204262, guid: 756b810d683ffc14eb27120aa90120f7, type: 3}
