@@ -3,15 +3,14 @@ using UnityEngine;
 /// <summary>
 /// Example implementation of a tarot card.
 /// </summary>
-[CreateAssetMenu(fileName = "TheFool", menuName = "Tarot/The Fool")]
+[CreateAssetMenu(fileName = "TheExampleCard", menuName = "Tarot/The Example Card")]
 public class ExampleTarotCard : TarotCard
 {
     public override string CardName
     {
         get
         {
-            Debug.Log("The Fool");
-            return "The Fool";
+            return "The Example";
         }
     }
 
@@ -19,7 +18,6 @@ public class ExampleTarotCard : TarotCard
     {
         get
         {
-            Debug.Log("A new beginning. Affects the game objects it is applied to.");
             return "A new beginning. Affects the game objects it is applied to.";
         }
     }
@@ -28,7 +26,6 @@ public class ExampleTarotCard : TarotCard
     {
         get
         {
-            Debug.Log(CardRarity.Common);
             return CardRarity.Common;
         }
     }

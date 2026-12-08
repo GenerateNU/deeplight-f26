@@ -189,4 +189,22 @@ public class RoomSpawner : MonoBehaviour
         }
     }
 
+    // FOR TESTING PURPOSES CAN BE DELETED LATER
+    [ContextMenu("Debug: Kill All Enemies")]
+    private void DebugKillAll()
+    {
+        foreach (GameObject obj in spawnedObjects)
+        {
+            if (obj == null)
+            {
+                continue;
+            }
+
+            HealthComponent hp = obj.GetComponent<HealthComponent>();
+            if (hp != null)
+            {
+                hp.Damage(hp.GetCurrentHealth());
+            }
+        }
+    }
 }

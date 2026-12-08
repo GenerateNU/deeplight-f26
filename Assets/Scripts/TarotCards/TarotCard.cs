@@ -12,6 +12,14 @@ using UnityEngine;
 /// </summary>
 public abstract class TarotCard : ScriptableObject, IEquatable<TarotCard>
 {
+    [SerializeField] private Sprite cardArt;
+
+    /// <summary>
+    /// The 2D artwork displayed for this card (e.g. on the card reward screen).
+    /// Assigned per card asset in the Inspector.
+    /// </summary>
+    public Sprite CardArt => cardArt;
+
     public abstract String CardName { get; }
     public abstract String CardDescription { get; }
     public abstract CardRarity Rarity { get; }
