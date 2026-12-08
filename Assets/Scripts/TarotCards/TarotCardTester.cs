@@ -45,6 +45,7 @@ public class TarotCardTester : MonoBehaviour
         {
             _splitShotCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _splitShotCard.CardName);
+        }
 
         if (_homingProjectilesCard != null)
         {
