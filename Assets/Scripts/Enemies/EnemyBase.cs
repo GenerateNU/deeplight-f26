@@ -91,6 +91,10 @@ public abstract class EnemyBase : MonoBehaviour
     [Tooltip("Body animator. If empty, the first Animator found in children is used.")]
     [SerializeField] protected Animator animator;
 
+    [Header("Audio")]
+    [Tooltip("Played every time this enemy begins an attack.")]
+    [SerializeField] protected AudioSource attackAudio;
+
     /// <summary>
     /// Update enemy state machine
     /// </summary>
@@ -357,6 +361,12 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void PlayAttackAnimation() { }   // new hook
 
+    protected virtual void PlayAttackSound()
+    {
+        if (attackAudio != null)
+            attackAudio.Play();
+    }
+
     /// <summary>
     /// Starts one cycle of the attack pattern.
     /// </summary>
@@ -373,6 +383,7 @@ public abstract class EnemyBase : MonoBehaviour
         attackInProgress = true;
         attackRepeatTimer = 0f;
         PlayAttackAnimation();
+        PlayAttackSound();   // <<< NEW
     }
 
     /// <summary>
