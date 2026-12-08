@@ -42,6 +42,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float musicClipVolume = 0.5f;
     [Tooltip("Seconds to fade from one music track to the next. 0 cuts instantly.")]
     [SerializeField, Min(0f)] private float musicCrossfadeSeconds = 1.5f;
+    [Tooltip("Seconds the music takes to fade out when the player dies. 0 cuts instantly.")]
+    [SerializeField, Min(0f)] private float deathMusicFadeSeconds = 0.75f;
     [Tooltip("Chance (0-1) that entering a new room switches to a different track. 1 = every room, 0 = never.")]
     [SerializeField, Range(0f, 1f)] private float musicChangeChance = 0.35f;
 
@@ -394,6 +396,12 @@ public class AudioManager : MonoBehaviour
     public void StopMusic() => _music?.Stop();
     public void StopAmbience() => _ambience?.Stop();
 
+    /// <summary>
+    /// Fades the current music track out to silence, e.g. on player death. SFX are untouched, so
+    /// the game-over sound still plays. The next scene load starts music again as usual.
+    /// </summary>
+    public void FadeOutMusic() => _music?.FadeOut(deathMusicFadeSeconds);
+
     // ------------------------------------- Settings -------------------------------------------//
 
     public float SFXVolume => _sfxVolume;
@@ -581,6 +589,30 @@ public class AudioManager : MonoBehaviour
                 Active.volume = volume;
             else
                 _outStartVolume = Mathf.Min(_outStartVolume, volume);
+        }
+
+        /// <summary>
+        /// Fades whatever is playing down to silence over <paramref name="fadeSeconds"/>. The
+        /// current source becomes the outgoing one, so Tick fades it out; the other source is left
+        /// stopped, so Clip reads null afterwards and the next Play starts a track normally.
+        /// </summary>
+        public void FadeOut(float fadeSeconds)
+        {
+            if (!Active.isPlaying)
+                return;
+
+            if (fadeSeconds <= 0f)
+            {
+                Stop();
+                return;
+            }
+
+            _outStartVolume = Active.volume;
+            _active = 1 - _active;
+            Active.Stop();
+            Active.volume = 0f;
+            _fadeDuration = fadeSeconds;
+            _fadeProgress = 0f;
         }
 
         /// <summary>Stops both sources immediately.</summary>
