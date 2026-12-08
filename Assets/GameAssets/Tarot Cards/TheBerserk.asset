@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a32e9b3b8926349fe991b543179638c2, type: 3}
   m_Name: TheBerserk
   m_EditorClassIdentifier: Assembly-CSharp::TheBerserk
+  cardArt: {fileID: 21300000, guid: e5101197db165457ab71087f86e12482, type: 3}
   _damageBoostPercent: 1.5
   _healthThreshold: 10

@@ -83,17 +83,46 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
-    /// Runs when every enemy in the room is dead. Unlocks each door that faces a connected side.
-    /// Each door also unlocks its partner in the neighboring room
+    /// Runs when every enemy in the room is dead. If the room was fought through, the doors stay
+    /// locked until the player picks (or skips) a tarot card. Rooms that spawned empty, or scenes
+    /// with no reward screen, unlock right away
     /// </summary>
     private void HandleRoomCleared()
     {
+        if (spawner.HadEnemies && GameManager.RequestRoomReward(UnlockConnectedDoors))
+        {
+            return;
+        }
+
+        UnlockConnectedDoors();
+    }
+
+    /// <summary>
+    /// Unlocks each door that faces a connected side. Each door also unlocks its partner in the
+    /// neighboring room. Plays the unlock sound if the room was fought through and a door actually
+    /// opened (a room that spawns empty unlocks silently the moment it's entered). Does nothing if
+    /// this room was destroyed while a reward was pending
+    /// </summary>
+    private void UnlockConnectedDoors()
+    {
+        if (this == null)
+        {
+            return;
+        }
+
+        bool unlockedAny = false;
         foreach (Door door in doors)
         {
             if (connectedDirections.Contains(door.GetSide()))
             {
+                unlockedAny |= door.IsLocked();
                 door.Unlock();
             }
+        }
+
+        if (unlockedAny && spawner.HadEnemies)
+        {
+            AudioManager.Instance?.PlayRoomUnlock();
         }
     }
 
