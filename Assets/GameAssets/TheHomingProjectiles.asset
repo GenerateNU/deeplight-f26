@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807ba5db389fbb04c88bbcd1f34e2495, type: 3}
   m_Name: TheHomingProjectiles
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectilesTarotCard
+  cardArt: {fileID: 21300000, guid: 2fe7c2f5f5a6d4dabbb9dc6317baa715, type: 3}
   homingProjectilePrefab: {fileID: 8931730060002203270, guid: ecf77c8a6f76e3a4aa3590a8efcaaeab, type: 3}

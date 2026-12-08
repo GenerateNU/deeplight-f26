@@ -283,6 +283,9 @@ public class PlayerShootProjectile : MonoBehaviour
             projectile.transform.SetPositionAndRotation(spawnPos, Quaternion.LookRotation(direction));
             OnPlayerShoot?.Invoke();
             projectile.SetActive(true);
+
+            // After SetActive, so this shot has already read its stats (e.g. Riposte's boost).
+            BaseProjectileBehavior.NotifyPlayerProjectileFired();
         }
     }
 

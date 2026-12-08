@@ -239,6 +239,20 @@ public class StateManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Sets the game to the card reward state: gameplay freezes and the cursor is freed so the
+    /// player can pick a card. Audio keeps playing so the reward jingle and music are heard.
+    /// Player input is already off here, since it only runs in inPlay/tutorial.
+    /// </summary>
+    private void CardRewardState()
+    {
+        Time.timeScale = 0f;
+        AudioListener.pause = false;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    /// <summary>
     /// Sets the game to the win state.
     /// </summary>
     private void WinState()
@@ -341,6 +355,9 @@ public class StateManager : MonoBehaviour
             case GameState.death:
                 DeathState();
                 break;
+            case GameState.cardReward:
+                CardRewardState();
+                break;
         }
     }
 
@@ -356,6 +373,14 @@ public class StateManager : MonoBehaviour
         if (from == GameState.pause)
             return to == GameState.inPlay || to == GameState.tutorial
                 || to == GameState.mainMenu || to == GameState.loading;
+
+        // The reward screen only opens mid-run, and only closes back into the run (or out of it
+        // entirely, e.g. a restart). Pausing is already blocked by the rule above.
+        if (to == GameState.cardReward)
+            return from == GameState.inPlay;
+
+        if (from == GameState.cardReward)
+            return to == GameState.inPlay || to == GameState.mainMenu || to == GameState.loading;
 
         return true;
     }

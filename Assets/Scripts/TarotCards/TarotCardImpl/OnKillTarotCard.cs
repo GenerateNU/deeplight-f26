@@ -110,13 +110,11 @@ public class OnKillTarotCard : TarotCard
     {
         _buffActive = true;
         _context.StatsHandler.AddModifier(Stat.AttackDamage, Operation.Multiply, _damageBoostPercent, this);
-        Debug.Log("On Kill Tarot Card Applied");
 
         yield return new WaitForSeconds(_boostDuration);
 
         _context.StatsHandler.RemoveModifier(this);
         _buffActive = false;
         _cooldownEndTime = Time.time + _cooldownDuration;
-        Debug.Log("On Kill Tarot Card not applied (cooling down)");
     }
 }
