@@ -26,6 +26,11 @@ public class StateManager : MonoBehaviour
              "is instead a canvas on the persistent bootstrap object.")]
     [SerializeField] private string loadingSceneName = "Loading";
 
+    [Tooltip("Shortest time the loading screen stays up, in seconds. The bar fills over this time " +
+             "even when the scene loads faster. 0 shows it only for as long as the real load takes.")]
+    [Min(0f)]
+    [SerializeField] private float minimumLoadTime = 1.5f;
+
     private GameState state = GameState.mainMenu;
     private bool hasEnteredAState;
     private Coroutine loadRoutine;
@@ -208,14 +213,27 @@ public class StateManager : MonoBehaviour
             yield break;
         }
 
-        // Unity caps progress at 0.9 until activation, so rescale it for the progress bar.
-        while (!op.isDone)
+        // Hold activation so the loading screen stays up for at least minimumLoadTime. The bar
+        // follows whichever is slower: the real load or the timer, so it fills smoothly even when
+        // the scene loads in a frame, and never runs ahead of the real load.
+        op.allowSceneActivation = false;
+        float elapsed = 0f;
+
+        // Unity caps progress at 0.9 until activation is allowed, so rescale it for the bar.
+        while (op.progress < 0.9f || elapsed < minimumLoadTime)
         {
-            LoadProgress = Mathf.Clamp01(op.progress / 0.9f);
+            elapsed += Time.unscaledDeltaTime;
+            float real = Mathf.Clamp01(op.progress / 0.9f);
+            float timed = minimumLoadTime > 0f ? Mathf.Clamp01(elapsed / minimumLoadTime) : 1f;
+            LoadProgress = Mathf.Min(real, timed);
             yield return null;
         }
 
         LoadProgress = 1f;
+        op.allowSceneActivation = true;
+        while (!op.isDone)
+            yield return null;
+
         loadRoutine = null;
         sceneToLoad = null;
 
