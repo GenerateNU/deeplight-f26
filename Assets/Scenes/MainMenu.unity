@@ -27867,7 +27867,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1014657617162424093, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_fontSize
-      value: 26.85
+      value: 26.75
       objectReference: {fileID: 0}
     - target: {fileID: 1370448501226346957, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Name

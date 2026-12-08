@@ -20,6 +20,9 @@ public class HealthComponent : MonoBehaviour
 
     private StatHandler _statHandler;
     private GameManager _gameManager;
+
+    // maxHealth before the MaxHealth stat is applied, so potions scale from the original value
+    private int _baseMaxHealth;
     /* needed for the last resort defence card which deals with reducing damage percentage wise
      When the damage is reduced or increased by 50%, the old version of Damage() always adds 
      0 damage because Mathf.RoundToInt() rounds to the nearest even int 
@@ -42,10 +45,17 @@ public class HealthComponent : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        _baseMaxHealth = maxHealth;
+
         if (CompareTag("Player"))
         {
             _statHandler = FindAnyObjectByType<StatHandler>();
             _gameManager = FindAnyObjectByType<GameManager>();
+            if (_statHandler != null)
+            {
+                _statHandler.OnStatChanged += HandleStatChanged;
+                maxHealth = Mathf.Max(1, Mathf.RoundToInt(_baseMaxHealth * _statHandler.GetStat(Stat.MaxHealth)));
+            }
         }
 
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
@@ -54,6 +64,40 @@ public class HealthComponent : MonoBehaviour
         if(_gameManager != null)
         {
             OnDeath += _gameManager.PlayerDied;
+        }
+    }
+
+    /// <summary>
+    /// Unsubscribes from the stat handler
+    /// </summary>
+    private void OnDestroy()
+    {
+        if (_statHandler != null)
+        {
+            _statHandler.OnStatChanged -= HandleStatChanged;
+        }
+    }
+
+    /// <summary>
+    /// When the MaxHealth stat changes, rescales max health from its base value. Any max health
+    /// gained is also healed, so a max health potion fills the new space instead of leaving it empty
+    /// </summary>
+    /// <param name="stat"> The stat that changed </param>
+    /// <param name="value"> The stat's new value (a multiplier on the base max health) </param>
+    private void HandleStatChanged(Stat stat, float value)
+    {
+        if (stat != Stat.MaxHealth)
+        {
+            return;
+        }
+
+        int newMaxHealth = Mathf.Max(1, Mathf.RoundToInt(_baseMaxHealth * value));
+        int gained = newMaxHealth - maxHealth;
+
+        SetMaxHealth(newMaxHealth);
+        if (gained > 0)
+        {
+            Heal(gained);
         }
     }
 
