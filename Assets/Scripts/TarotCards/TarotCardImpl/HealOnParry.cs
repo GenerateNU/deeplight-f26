@@ -35,7 +35,7 @@ public class HealOnParry : TarotCard
         }
     }
 
-    [SerializeField] private int _healthIncreaseAmount = 5;
+    [SerializeField] private int _healthIncreaseAmount = 50;
     [SerializeField] private float _cooldownDuration = 4f;
 
     private TarotContext _context;

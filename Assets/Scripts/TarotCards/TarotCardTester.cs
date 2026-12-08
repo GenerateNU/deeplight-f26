@@ -17,6 +17,8 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private HealOnDashTarotCard _healOnDashTarotCard;
     [SerializeField] private LastResortDefenceTarotCard _lastResortDefenceTarotCard;
     [SerializeField] private HomingProjectilesTarotCard _homingProjectilesCard;
+    [SerializeField] private RiposteTarotCard _riposteCard;
+    [SerializeField] private HealOnParry _healOnParryCard;
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
@@ -76,6 +78,18 @@ public class TarotCardTester : MonoBehaviour
         {
             _homingProjectilesCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _homingProjectilesCard.CardName);
+        }
+
+        if (_riposteCard != null)
+        {
+            _riposteCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _riposteCard.CardName);
+        }
+
+        if (_healOnParryCard != null)
+        {
+            _healOnParryCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _healOnParryCard.CardName);
         }
     }
 
