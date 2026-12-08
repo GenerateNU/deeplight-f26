@@ -21,9 +21,21 @@ public class RoomSpawner : MonoBehaviour
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
-    private RngStream Rng => rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen);
+    // Set by FloorBuilder so this room's contents don't depend on the order rooms are entered in
+    private bool hasSeed;
+    private int seed;
 
     private int enemyCount = 0;
+
+    /// <summary>
+    /// True once Spawn has run. Spawn does nothing while this is true
+    /// </summary>
+    public bool HasSpawned { get; private set; }
+
+    /// <summary>
+    /// True once every enemy spawned in this room is dead (or the room spawned with none)
+    /// </summary>
+    public bool IsCleared { get; private set; }
 
     /// <summary>
     /// Called when all enemies in the room die
@@ -57,40 +69,75 @@ public class RoomSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Checks if there is room data, an rng. Then Despawns any entities still in
-    /// the spawn pool, and spawns new entities of each respective category (Enemy, Item) at their randomly
-    /// selected spawn points.
+    /// Gives this room its own seed, so its contents are the same no matter when or in what order
+    /// the player enters rooms. Without a seed the room draws from the shared LevelGen stream
+    /// </summary>
+    /// <param name="roomSeed">The seed for this room's contents</param>
+    public void SetSeed(int roomSeed)
+    {
+        seed = roomSeed;
+        hasSeed = true;
+    }
+
+    /// <summary>
+    /// Spawns entities of each category (Enemy, Item) at randomly selected spawn points. Only
+    /// spawns once: later calls do nothing until Despawn resets the room
     /// </summary>
     public void Spawn()
     {
+        if (HasSpawned)
+        {
+            return;
+        }
+
         if (roomData == null)
         {
             Debug.LogWarning("No RoomData assigned.", this);
             return;
         }
 
-        if (rngConfig == null)
+        RngStream rng = GetRng();
+        if (rng == null)
         {
-            Debug.LogWarning("No RngStreamsConfig assigned.", this);
+            Debug.LogWarning("No seed set and no RngStreamsConfig assigned.", this);
             return;
         }
 
         Despawn();
+        HasSpawned = true;
 
         SpawnPoint[] points = GetComponentsInChildren<SpawnPoint>();
-        RngStream rng = Rng;
 
         SpawnCategory(points, SpawnType.Enemy, roomData.RollEnemyCount(rng), roomData.PickEnemyPrefab, rng);
         SpawnCategory(points, SpawnType.Item, roomData.RollItemCount(rng), roomData.PickItemPrefab, rng);
 
         if (enemyCount == 0)
         {
-            OnRoomCleared?.Invoke();
+            MarkCleared();
         }
     }
 
     /// <summary>
-    /// Despawns all enemies left in spawnedObjects.
+    /// Gets the stream to spawn from. A seeded room gets a fresh stream from its seed every
+    /// time, so a respawn rolls the same contents
+    /// </summary>
+    /// <returns>
+    /// (RngStream) this room's stream, the shared LevelGen stream, or null if neither is available
+    /// </returns>
+    private RngStream GetRng()
+    {
+        if (hasSeed)
+        {
+            RngStream stream = new RngStream();
+            stream.Init(seed);
+            return stream;
+        }
+
+        return rngConfig != null ? rngConfig.Get(RngStreamsConfig.RngStreamType.LevelGen) : null;
+    }
+
+    /// <summary>
+    /// Despawns all enemies left in spawnedObjects and resets the room so it can spawn again
     /// </summary>
     public void Despawn()
     {
@@ -103,6 +150,8 @@ public class RoomSpawner : MonoBehaviour
         }
         spawnedObjects.Clear();
         enemyCount = 0;
+        HasSpawned = false;
+        IsCleared = false;
     }
 
     /// <summary>
@@ -173,13 +222,29 @@ public class RoomSpawner : MonoBehaviour
         enemyCount--;
         if (enemyCount <= 0)
         {
-            OnRoomCleared?.Invoke();
-            roomClearSFX.Play();
-            Debug.Log("Room cleared");
+            MarkCleared();
+            if (roomClearSFX != null)
+            {
+                roomClearSFX.Play();
+            }
         }
     }
 
-    // FOR TESTING PURPOSES CAN BE DELETED LATER
+    /// <summary>
+    /// Marks the room cleared and raises OnRoomCleared, once per spawn
+    /// </summary>
+    private void MarkCleared()
+    {
+        if (IsCleared)
+        {
+            return;
+        }
+
+        IsCleared = true;
+        OnRoomCleared?.Invoke();
+    }
+
+#if UNITY_EDITOR
     [ContextMenu("Debug: Kill All Enemies")]
     private void DebugKillAll()
     {
@@ -197,4 +262,5 @@ public class RoomSpawner : MonoBehaviour
             }
         }
     }
+#endif
 }
