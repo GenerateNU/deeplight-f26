@@ -39,6 +39,7 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float animatorSpeed = 1.0f;
     public Animator playerAnimator;
+    [SerializeField] private GameObject parryIcon;
 
     [Header("Dashing")]
     [SerializeField] private float dashPower = 20;
@@ -179,6 +180,10 @@ public class ThirdPersonController : MonoBehaviour
         }
         else
         {
+            if (parryIcon != null)
+            {
+                parryIcon.SetActive(false);
+            }
             parrying = false;
         }
     }
@@ -694,6 +699,11 @@ public class ThirdPersonController : MonoBehaviour
             if (parryAudio != null)
             {
                 parryAudio.Play();
+            }
+
+            if (parryIcon != null)
+            {
+                parryIcon.SetActive(true);
             }
 
             invincibilityFramesRemaining = CurrentParryFrames();

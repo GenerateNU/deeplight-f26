@@ -777,6 +777,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8089984745553858171, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8464517839119185545, guid: d75da59553cb5458698b1f09ff4e8e08, type: 3}
       propertyPath: m_WarningMessage
       value: 

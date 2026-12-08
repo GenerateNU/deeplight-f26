@@ -3972,7 +3972,7 @@ Transform:
   m_GameObject: {fileID: 1736808978293205058}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.3, y: -1.25, z: 19.99}
+  m_LocalPosition: {x: 12.1, y: -1.25, z: 20.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6153,7 +6153,6 @@ MonoBehaviour:
   blocker: {fileID: 6859950749808636278}
   doorRenderer: {fileID: 2682086969716267517}
   lockedColor: {r: 0, g: 0, b: 0, a: 1}
-  unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &2923184104252442856
 GameObject:
   m_ObjectHideFlags: 0
@@ -8893,7 +8892,6 @@ MonoBehaviour:
   blocker: {fileID: 5990517448836003447}
   doorRenderer: {fileID: 9100398792228606688}
   lockedColor: {r: 0, g: 0, b: 0, a: 1}
-  unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &3505388082810197296
 GameObject:
   m_ObjectHideFlags: 0
@@ -14596,6 +14594,8 @@ MonoBehaviour:
   roomData: {fileID: 11400000, guid: 473a4b186eef4e65b97ae1bf7b7bd2f7, type: 2}
   rngConfig: {fileID: 11400000, guid: e1e8d3b28ceb04550ab30b6cfed98d58, type: 2}
   spawnOnStart: 1
+  enemiesAppearWithDust: 1
+  fallbackEnemyDustSize: {x: 1, y: 2, z: 1}
 --- !u!114 &5226387612064379437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14608,7 +14608,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a094c55b093d74401a631dfd3d98ad81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomDoors
-  lockSFX: {fileID: -7997893448097921813, guid: 35a8a5e392fa60744bf40093a3380832, type: 3}
 --- !u!1 &5495205425603111013
 GameObject:
   m_ObjectHideFlags: 0
@@ -16569,7 +16568,6 @@ MonoBehaviour:
   blocker: {fileID: 3704645778044894196}
   doorRenderer: {fileID: 7339119796975555527}
   lockedColor: {r: 0, g: 0, b: 0, a: 1}
-  unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &6316460354388450769
 GameObject:
   m_ObjectHideFlags: 0
@@ -24659,7 +24657,7 @@ Transform:
   m_GameObject: {fileID: 7904893999231668789}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.58, y: -1.1606901, z: 5.78}
+  m_LocalPosition: {x: 7.98, y: -1.1606901, z: 6.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25610,6 +25608,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &713416976083832317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8028863738977616974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 1
 --- !u!1 &8210275505044497537
 GameObject:
   m_ObjectHideFlags: 0
@@ -25983,7 +25994,6 @@ MonoBehaviour:
   blocker: {fileID: 1650289255879107610}
   doorRenderer: {fileID: 8696503587942602349}
   lockedColor: {r: 0, g: 0, b: 0, a: 1}
-  unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &8362583016236602349
 GameObject:
   m_ObjectHideFlags: 0
@@ -29037,6 +29047,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &4874513855272697041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9096649454857142106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 1
 --- !u!1001 &1148069378454722768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29900,29 +29923,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 93ac2289973e10a4b96c614e6112858f, type: 3}
   m_PrefabInstance: {fileID: 9163336267978105656}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &713416976083832317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8028863738977616974}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnType: 1
---- !u!114 &4874513855272697041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9096649454857142106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnType: 1

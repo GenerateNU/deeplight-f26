@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ThePierceEffectTarot
   m_EditorClassIdentifier: Assembly-CSharp::PierceEffectTarotCard
   cardArt: {fileID: 21300000, guid: 46153e30d359f4295b7450a0e8ac37c7, type: 3}
-  _pierceCount: 99
+  _pierceCount: 3

@@ -14988,6 +14988,7 @@ MonoBehaviour:
   rb: {fileID: 1282925315}
   animatorSpeed: 1
   playerAnimator: {fileID: 1406359261}
+  parryIcon: {fileID: 0}
   dashPower: 20
   dashUpwardPower: 0
   dashDuration: 0.3
