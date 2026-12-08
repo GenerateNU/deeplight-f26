@@ -48,6 +48,10 @@ public class AudioManager : MonoBehaviour
     [Header("PROJECTILE SFX")]
     [SerializeField] private AudioClip[] projectileImpactSFX;
 
+    [Header("ROOM SFX")]
+    [Tooltip("Plays when the player walks into an uncleared room and its doors lock")]
+    [SerializeField] private AudioClip roomLockSFX;
+
     // per-category settings volumes (0-1), multiplied with each clip's own volume
     private float _sfxVolume = 1f;
     private float _musicVolume = 1f;
@@ -144,6 +148,9 @@ public class AudioManager : MonoBehaviour
 
     // projectiles
     public void PlayProjectileImpact(Vector3 position) => PlayRandomSFXAt(projectileImpactSFX, position);
+
+    // rooms
+    public void PlayRoomLock() => PlaySFX(roomLockSFX);
 
     // ------------------------------------- SFX -------------------------------------------//
 
