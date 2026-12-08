@@ -15002,7 +15002,6 @@ MonoBehaviour:
   cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   readyColor: {r: 0, g: 1, b: 1, a: 1}
   dashAudio: {fileID: 0}
-  walkAudio: {fileID: 0}
   jumpAudio: {fileID: 0}
   parryAudio: {fileID: 0}
   mouseSensitivity: 2
@@ -27989,11 +27988,55 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1014657617162424093, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_fontSize
-      value: 26.75
+      value: 40.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1014657617162424093, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_margin.z
+      value: 0.0048675537
       objectReference: {fileID: 0}
     - target: {fileID: 1370448501226346957, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Name
       value: MenuCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 244.99988
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 106
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00024519
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748578686363410147, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 5768952272614253331, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Pivot.x
@@ -28075,6 +28118,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6914577300563377854, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 7104005792779099215, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Camera
       value: 
@@ -28084,7 +28131,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 51849133}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2944568270954723289, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
