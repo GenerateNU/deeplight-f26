@@ -62,10 +62,17 @@ MonoBehaviour:
   ambienceClipVolume: 0.12
   shootSFX:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
+  playerHurtSFX:
+  - {fileID: 8300000, guid: 1ea2bfdef068a4cbdb9f1352480fab5a, type: 3}
+  landSFX: {fileID: 8300000, guid: 2fa1ec1c86de74c70876dff540f79213, type: 3}
   projectileImpactSFX:
   - {fileID: 8300000, guid: 2af8490b5f8c8b64a9b012960ed26bad, type: 3}
   roomLockSFX: {fileID: 8300000, guid: 951af227431a2cb4c9e7a46d22898c06, type: 3}
   roomUnlockSFX: {fileID: 8300000, guid: e06e8cba00024f11805a1f8d2ca49968, type: 3}
   healthPickupSFX: {fileID: 8300000, guid: 0c9e6feecc753484a90dbfb430cf9016, type: 3}
   potionPickupSFX: {fileID: 8300000, guid: 0c9e6feecc753484a90dbfb430cf9016, type: 3}
+  gameOverSFX: {fileID: 8300000, guid: b13db4e2174354c9899f7c68ac3c6ab6, type: 3}
+  startUpSFX: {fileID: 8300000, guid: df6ccc277c81d4d9686f305e151e2cdb, type: 3}
+  uiClickSFX: {fileID: 8300000, guid: dfb82b17c9a6d4a7aad32788ae0cae70, type: 3}
+  uiHoverSFX: {fileID: 8300000, guid: 00d7a034d14db4947b55af59eb7231c7, type: 3}
   cardRewardSFX: {fileID: 8300000, guid: 7fda78169d344c4fb61acb73eb6dc413, type: 3}

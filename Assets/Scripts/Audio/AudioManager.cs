@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Central place for every sound in the game. Gameplay code never holds AudioClips or AudioSources;
@@ -54,6 +56,12 @@ public class AudioManager : MonoBehaviour
 
     [Header("PLAYER SFX")]
     [SerializeField] private AudioClip[] shootSFX;
+    [Tooltip("Variants picked at random when the player takes damage (but survives)")]
+    [SerializeField] private AudioClip[] playerHurtSFX;
+    [Tooltip("Minimum seconds between hurt sounds, so rapid hits don't stack into noise")]
+    [SerializeField, Min(0f)] private float playerHurtCooldown = 0.1f;
+    [Tooltip("Plays when the player lands after being in the air")]
+    [SerializeField] private AudioClip landSFX;
 
     [Header("PROJECTILE SFX")]
     [SerializeField] private AudioClip[] projectileImpactSFX;
@@ -70,6 +78,18 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Plays when the player picks up a potion")]
     [SerializeField] private AudioClip potionPickupSFX;
 
+    [Header("GAME SFX")]
+    [Tooltip("Plays when the player's health reaches 0")]
+    [SerializeField] private AudioClip gameOverSFX;
+    [Tooltip("Plays once, the first time the main menu opens. Menu music waits for it to finish.")]
+    [SerializeField] private AudioClip startUpSFX;
+
+    [Header("UI SFX")]
+    [Tooltip("Plays when any UI button is clicked. Hooked up automatically on every scene load.")]
+    [SerializeField] private AudioClip uiClickSFX;
+    [Tooltip("Plays when the mouse moves onto an interactable UI button")]
+    [SerializeField] private AudioClip uiHoverSFX;
+
     [Header("TAROT SFX")]
     [Tooltip("Jingle that plays when the tarot card reward screen opens after clearing a room")]
     [SerializeField] private AudioClip cardRewardSFX;
@@ -83,6 +103,13 @@ public class AudioManager : MonoBehaviour
     private LoopChannel _ambience;
     private AudioSource[] _sfxVoices;
     private int _nextVoice;
+
+    // UI sounds get their own source that ignores AudioListener.pause, so buttons still click
+    // in the pause menu
+    private AudioSource _uiSource;
+    private float _lastHurtTime = float.NegativeInfinity;
+    private bool _playedStartUp;
+    private Coroutine _delayedMenuMusic;
 
     // ------------------------------------- Lifecycle -------------------------------------------//
 
@@ -124,6 +151,10 @@ public class AudioManager : MonoBehaviour
             _sfxVoices[i] = CreateSource($"SFX Voice {i}");
         }
 
+        _uiSource = CreateSource("UI");
+        _uiSource.spatialBlend = 0f;
+        _uiSource.ignoreListenerPause = true;
+
         SceneManager.sceneLoaded += HandleSceneLoaded;
         GameManager.OnRoomEntered += HandleRoomEntered;
     }
@@ -156,19 +187,61 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        AttachUISounds();
+
         // additive scenes (e.g. extra rooms) load on top of the current one; keep its music
         if (mode == LoadSceneMode.Additive)
             return;
 
+        if (_delayedMenuMusic != null)
+        {
+            StopCoroutine(_delayedMenuMusic);
+            _delayedMenuMusic = null;
+        }
+
         if (scene.name == menuSceneName)
         {
-            PlayMenuMusic();
             StopAmbience();
+            if (!_playedStartUp && startUpSFX != null)
+            {
+                // first time on the menu: play the start-up sound, then bring the menu music in
+                // as it ends
+                _playedStartUp = true;
+                StopMusic();
+                PlaySFX(startUpSFX, 1f, false);
+                float delay = Mathf.Max(0f, startUpSFX.length - musicCrossfadeSeconds);
+                _delayedMenuMusic = StartCoroutine(PlayMenuMusicAfter(delay));
+            }
+            else
+            {
+                PlayMenuMusic();
+            }
         }
         else
         {
             PlayGameplayMusic();
             PlayGameplayAmbience();
+        }
+    }
+
+    private IEnumerator PlayMenuMusicAfter(float seconds)
+    {
+        yield return new WaitForSecondsRealtime(seconds);
+        _delayedMenuMusic = null;
+        PlayMenuMusic();
+    }
+
+    /// <summary>
+    /// Gives every Button in the loaded scenes (including inactive ones, e.g. the pause menu)
+    /// click and hover sounds. Buttons that already have them are skipped, so this is safe to run
+    /// on every scene load. Buttons instantiated later at runtime need a UIButtonSound added by hand.
+    /// </summary>
+    private static void AttachUISounds()
+    {
+        foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (button.GetComponent<UIButtonSound>() == null)
+                button.gameObject.AddComponent<UIButtonSound>();
         }
     }
 
@@ -202,6 +275,16 @@ public class AudioManager : MonoBehaviour
 
     // player
     public void PlayShoot() => PlayRandomSFX(shootSFX);
+    public void PlayLand() => PlaySFX(landSFX);
+
+    /// <summary>Plays a random hurt sound, at most once per playerHurtCooldown.</summary>
+    public void PlayPlayerHurt()
+    {
+        if (Time.unscaledTime - _lastHurtTime < playerHurtCooldown)
+            return;
+        _lastHurtTime = Time.unscaledTime;
+        PlayRandomSFX(playerHurtSFX);
+    }
 
     // projectiles
     public void PlayProjectileImpact(Vector3 position) => PlayRandomSFXAt(projectileImpactSFX, position);
@@ -216,6 +299,19 @@ public class AudioManager : MonoBehaviour
 
     // tarot (no pitch variation: it's a melody, and detuning it sounds wrong)
     public void PlayCardReward() => PlaySFX(cardRewardSFX, 1f, false);
+
+    // game
+    public void PlayGameOver() => PlaySFX(gameOverSFX, 1f, false);
+
+    // UI (plays even while the game is paused)
+    public void PlayUIClick() => PlayUI(uiClickSFX);
+    public void PlayUIHover() => PlayUI(uiHoverSFX);
+
+    private void PlayUI(AudioClip clip)
+    {
+        if (clip != null && _uiSource != null)
+            _uiSource.PlayOneShot(clip, _sfxVolume);
+    }
 
     // ------------------------------------- SFX -------------------------------------------//
 
