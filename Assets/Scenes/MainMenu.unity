@@ -14831,7 +14831,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d89ca2acb3e36f4d9064b56bcaf7d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
-  stathandler: {fileID: 0}
   moveSpeed: 8
   jumpHeight: 5
   jumpCooldown: 0.1
