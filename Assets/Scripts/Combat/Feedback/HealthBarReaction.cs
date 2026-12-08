@@ -40,6 +40,12 @@ public class HealthBarReaction : MonoBehaviour
 
     private void OnEnable()
     {
+        if (!playerHealth)
+        {
+            Debug.LogError("HealthBarReaction is missing a playerHealth HealthComponent", this);
+            return;
+        }
+
         playerHealth.OnHealthChanged += TriggerFeedback;
         currentHealth = playerHealth.GetCurrentHealth();
         currentScale = restScale;
