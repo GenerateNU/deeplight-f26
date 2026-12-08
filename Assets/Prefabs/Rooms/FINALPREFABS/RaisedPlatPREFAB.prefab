@@ -21023,8 +21023,16 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21073,6 +21081,10 @@ PrefabInstance:
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_Name
       value: ShrineLantern2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21228,8 +21240,16 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21278,6 +21298,10 @@ PrefabInstance:
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_Name
       value: ShrineLantern2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21343,8 +21367,16 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21393,6 +21425,10 @@ PrefabInstance:
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_Name
       value: ShrineLantern2 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21890,8 +21926,16 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1616184434425174928, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2319260278719599137, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21940,6 +21984,10 @@ PrefabInstance:
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_Name
       value: ShrineLantern2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4050610113653933491, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
       propertyPath: m_StaticEditorFlags

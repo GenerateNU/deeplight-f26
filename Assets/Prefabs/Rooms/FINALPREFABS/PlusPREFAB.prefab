@@ -12023,7 +12023,7 @@ GameObject:
   - component: {fileID: 4319925207655230743}
   - component: {fileID: 7260874566499365591}
   - component: {fileID: 7973471266218417673}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HazardPlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21353,6 +21353,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -3526649180916357042, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3526649180916357042, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -21361,12 +21365,24 @@ PrefabInstance:
       value: Console_Cauldron (1)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1097614376047357891, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1097614376047357891, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963923263310995090, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6963923263310995090, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -21505,6 +21521,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -3526649180916357042, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3526649180916357042, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -21513,12 +21533,24 @@ PrefabInstance:
       value: Console_Cauldron
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1097614376047357891, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1097614376047357891, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963923263310995090, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6963923263310995090, guid: 90245d4ebbab50d4fa952a73dde8da0f, type: 3}
       propertyPath: m_StaticEditorFlags
