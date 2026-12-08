@@ -105,6 +105,13 @@ public class BaseProjectileBehavior : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
+        if (!_scaleCached)
+        {
+            _originalScale = transform.localScale;
+            _scaleCached = true;
+        }
+        transform.localScale = _originalScale;
+
         if (TryGetComponent<TrailRenderer>(out TrailRenderer trail))
         {
             trail.Clear();
@@ -148,6 +155,17 @@ public class BaseProjectileBehavior : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
             rb.AddForce(transform.forward * _currentProjectileSpeed, ForceMode.VelocityChange);
         }
+    }
+
+    private Vector3 _originalScale;
+    private bool _scaleCached;
+    /// <Summary>
+    /// Shrinks the projectile to a smaller size and lowers its damage to the split piece values    
+    /// </Summary>
+    public void MakeSplitShard(float damageMultiplier, float scaleMultiplier)
+    {
+        _currentProjectileDamage *= damageMultiplier;
+        transform.localScale = _originalScale * scaleMultiplier;
     }
 
     // --------------------------------------- Collision Behavior -----------------------------------------------//

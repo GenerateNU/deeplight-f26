@@ -31,6 +31,12 @@ public class PlayerShootProjectile : MonoBehaviour
     /// </summary>
     public event Action OnPlayerShoot;
 
+    /// <summary>
+    /// event that raises after the player's projectile has been activated. Passes the projectile that was fired,
+    /// so listeners (like the Split Shot tarot card) can spawn or modify projectiles based on it.
+    /// </summary>
+    public event Action<GameObject> OnProjectileFired;
+
     private readonly RaycastHit[] aimHits = new RaycastHit[16];
 
     private void Awake()
@@ -117,6 +123,13 @@ public class PlayerShootProjectile : MonoBehaviour
             projectile.transform.SetPositionAndRotation(spawnPos, Quaternion.LookRotation(direction));
             OnPlayerShoot?.Invoke();
             projectile.SetActive(true);
+            OnProjectileFired?.Invoke(projectile);
         }
     }
+
+    /// <summary>
+    /// Returns the projectile prefab the player is currently firing, so other systems (like tarot cards)
+    /// can spawn the same kind of projectile.
+    /// </summary>
+    public GameObject GetPlayerProjectile() => projectilePrefab;
 }
