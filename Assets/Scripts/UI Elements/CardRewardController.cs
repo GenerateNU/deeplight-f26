@@ -9,6 +9,9 @@ public class CardRewardController : MonoBehaviour
     [SerializeField] private Canvas cardRewardScreen;
     [SerializeField] private PlayerDeck playerDeck;
     [SerializeField] private GameObject[] cardSlots;
+    [SerializeField] private GameObject tooltipPanel;
+    [SerializeField] private TMP_Text tooltipText;
+
     private List<TarotCard> currentSelection;
     private bool isEnabled = false;
 
@@ -46,6 +49,9 @@ public class CardRewardController : MonoBehaviour
         cardRewardScreen.enabled = true;
         isEnabled = true;
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         // select cards
         PopulateCards();
     }
@@ -58,7 +64,34 @@ public class CardRewardController : MonoBehaviour
         cardRewardScreen.enabled = false;
         isEnabled = false;
 
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         currentSelection.Clear();
+        HideTooltip();
+    }
+
+    /// <summary>
+    /// Shows the tooltip for the card in the given slot.
+    /// </summary>
+    /// <param name="slotIndex"></param>
+    public void ShowTooltip(int slotIndex)
+    {
+        if (slotIndex >= currentSelection.Count)
+        {
+            return;
+        }
+
+        tooltipText.SetText(currentSelection[slotIndex].CardDescription);
+        tooltipPanel.SetActive(true);
+    }
+
+    /// <summary>
+    /// Hides the card tooltip.
+    /// </summary>
+    public void HideTooltip()
+    {
+        tooltipPanel.SetActive(false);
     }
 
     /// <summary>
