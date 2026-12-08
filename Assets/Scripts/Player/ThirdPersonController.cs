@@ -62,7 +62,6 @@ public class ThirdPersonController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource dashAudio;
-    [SerializeField] private AudioSource walkAudio;
     [SerializeField] private AudioSource jumpAudio;
     [SerializeField] private AudioSource parryAudio;
 
@@ -141,11 +140,6 @@ public class ThirdPersonController : MonoBehaviour
             dashTrail.emitting = false;
 
         SetDashBar(1f);
-
-        if (walkAudio != null)
-        {
-            walkAudio.loop = true;
-        }
     }
 
     /// <summary>
@@ -174,7 +168,6 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
-        UpdateWalkAudio();
 
         if (invincibilityFramesRemaining > 0)
         {
@@ -369,29 +362,6 @@ public class ThirdPersonController : MonoBehaviour
         // Direction relative to the player's facing (-1 to 1). Damped so blends are smooth.
         playerAnimator.SetFloat("moveX", move.x, 0.1f, Time.fixedDeltaTime);
         playerAnimator.SetFloat("moveY", move.y, 0.1f, Time.fixedDeltaTime);
-    }
-
-    /// <summary>
-    /// Plays the looping walk sound only while the player is grounded, moving, and not mid-dash.
-    /// </summary>
-    private void UpdateWalkAudio()
-    {
-        if (walkAudio == null)
-        {
-            return;
-        }
-
-        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        bool shouldPlay = isGrounded && !MovementLocked && flatVelocity.magnitude > 0.1f;
-
-        if (shouldPlay && !walkAudio.isPlaying)
-        {
-            walkAudio.Play();
-        }
-        else if (!shouldPlay && walkAudio.isPlaying)
-        {
-            walkAudio.Stop();
-        }
     }
 
     /// <summary>
