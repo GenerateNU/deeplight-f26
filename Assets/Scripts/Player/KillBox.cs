@@ -3,7 +3,7 @@ using System.Collections.Generic;
 //using System.Runtime.CompilerServices;
 
 /// <summary>
-/// Kills the player when they collide with this 
+/// Kills the player when they collide with this
 /// </summary>
 public class KillBox : MonoBehaviour
 {
