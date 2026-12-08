@@ -60,6 +60,12 @@ public class ThirdPersonController : MonoBehaviour
     [SerializeField] private Color cooldownColor = new Color(0.6f, 0.6f, 0.6f);
     [SerializeField] private Color readyColor = Color.cyan;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource dashAudio;
+    [SerializeField] private AudioSource walkAudio;
+    [SerializeField] private AudioSource jumpAudio;
+    [SerializeField] private AudioSource parryAudio;
+
     [Header("Sensitivity")]
     [Tooltip("Multiplier on raw mouse delta. Overwritten by the player's setting at runtime.")]
     [SerializeField] private float mouseSensitivity = 2f;
@@ -135,6 +141,11 @@ public class ThirdPersonController : MonoBehaviour
             dashTrail.emitting = false;
 
         SetDashBar(1f);
+
+        if (walkAudio != null)
+        {
+            walkAudio.loop = true;
+        }
     }
 
     /// <summary>
@@ -163,6 +174,7 @@ public class ThirdPersonController : MonoBehaviour
     {
         Move();
         ApplyJumpGravity();
+        UpdateWalkAudio();
 
         if (invincibilityFramesRemaining > 0)
         {
@@ -222,6 +234,11 @@ public class ThirdPersonController : MonoBehaviour
         }
 
         rb.AddForce(Vector3.up * jumpHeight, ForceMode.Impulse);
+
+        if (jumpAudio != null)
+        {
+            jumpAudio.Play();
+        }
 
         //PLACEHOLDER - USED FOR ANIMATOR
         //playerAnimator.SetBool("isJumping", true);
@@ -355,6 +372,29 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     /// <summary>
+    /// Plays the looping walk sound only while the player is grounded, moving, and not mid-dash.
+    /// </summary>
+    private void UpdateWalkAudio()
+    {
+        if (walkAudio == null)
+        {
+            return;
+        }
+
+        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        bool shouldPlay = isGrounded && !MovementLocked && flatVelocity.magnitude > 0.1f;
+
+        if (shouldPlay && !walkAudio.isPlaying)
+        {
+            walkAudio.Play();
+        }
+        else if (!shouldPlay && walkAudio.isPlaying)
+        {
+            walkAudio.Stop();
+        }
+    }
+
+    /// <summary>
     /// Rotates the camera around the player based on the displacement of the mouse's position and the lookSensitivity.
     /// </summary>
     private void Look()
@@ -396,6 +436,10 @@ public class ThirdPersonController : MonoBehaviour
         }
 
         OnDashStarted?.Invoke(transform.position, transform.rotation);
+        if (dashAudio != null)
+        {
+            dashAudio.Play();
+        }
 
         rb.linearDamping = 0;
 
@@ -638,6 +682,11 @@ public class ThirdPersonController : MonoBehaviour
 
         if (inputValue.isPressed && canParry)
         {
+            if (parryAudio != null)
+            {
+                parryAudio.Play();
+            }
+
             invincibilityFramesRemaining = parryInvincibilityFrames;
             parrying = true;
             canParry = false;

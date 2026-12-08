@@ -7,6 +7,8 @@ public class HealthPickup : MonoBehaviour
 {
     [SerializeField] private int healAmount = 20;
 
+    [SerializeField] private AudioSource pickupAudio;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -15,6 +17,7 @@ public class HealthPickup : MonoBehaviour
             {
                 if (hc.Heal(healAmount) > 0)
                 {
+                    pickupAudio.Play();
                     Destroy(gameObject);
                 }
             }
