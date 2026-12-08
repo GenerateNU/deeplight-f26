@@ -76,11 +76,6 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            TogglePause();
-        }
     }
 
     // ---------------------------------------- Methods called by other scripts ------------------------------------------ //
