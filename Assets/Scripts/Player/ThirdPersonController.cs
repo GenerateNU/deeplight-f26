@@ -88,6 +88,9 @@ public class ThirdPersonController : MonoBehaviour
     // Event for when the dash has just started. The inputs are the position and rotation of the player.
     public static event Action<Vector3, Quaternion> OnDashStarted;
 
+    // Event for when a parry is successful
+    public static event Action OnParrySuccess;
+
     ////////////////////////////////// GENERIC METHODS //////////////////////////////////////
 
     /// <summary>
@@ -491,6 +494,15 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     ///////////////////////// PARRY-RELATED METHODS /////////////////////////
+
+    /// <summary>
+    /// invokes the OnParrySuccess event so that other classes, especially
+    /// BaseProjectileBehavior can call this instead
+    /// </summary>
+    public void NotifyParrySuccess()
+    {
+        OnParrySuccess?.Invoke();
+    }
 
     private IEnumerator ParryCooldown()
     {

@@ -192,6 +192,7 @@ public class BaseProjectileBehavior : MonoBehaviour
             if (hc.gameObject.CompareTag("Player") && PlayerIsParrying())
             {
                 ReflectProjectile();
+                _playerController.NotifyParrySuccess();
                 return;
             }
 
