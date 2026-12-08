@@ -13,6 +13,8 @@ public class RoomDoors : MonoBehaviour
     private Door[] doors = new Door[0];
     private bool isCleared;
 
+    [SerializeField] private AudioSource lockSFX;
+
     /// <summary>
     /// Remembers which sides lead somewhere, finds this room's doors, and subscribes to the room's
     /// cleared event. Must be called before spawner.Spawn(), because a room with no enemies is
@@ -112,6 +114,7 @@ public class RoomDoors : MonoBehaviour
         foreach (Door door in doors)
         {
             door.Lock();
+            lockSFX.Play();
         }
     }
 }
