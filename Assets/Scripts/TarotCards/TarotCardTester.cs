@@ -12,6 +12,7 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
     [SerializeField] private SplitShotTarotCard _splitShotCard; 
+    [SerializeField] private HomingProjectilesTarotCard _homingProjectilesCard;
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
@@ -44,6 +45,11 @@ public class TarotCardTester : MonoBehaviour
         {
             _splitShotCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _splitShotCard.CardName);
+
+        if (_homingProjectilesCard != null)
+        {
+            _homingProjectilesCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _homingProjectilesCard.CardName);
         }
     }
 
