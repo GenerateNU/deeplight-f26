@@ -58,9 +58,8 @@ MonoBehaviour:
   musicClipVolume: 0.5
   ambiencePool:
   - {fileID: 8300000, guid: 85194eca2124d4c758f4df2ccc71d0f1, type: 3}
-  - {fileID: 8300000, guid: f4d623f30a9004175b64d9095976647f, type: 3}
   - {fileID: 8300000, guid: a6fbb223e02a54d659046fdfdfeb0185, type: 3}
-  ambienceClipVolume: 0.4
+  ambienceClipVolume: 0.12
   shootSFX:
   - {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
   projectileImpactSFX:
