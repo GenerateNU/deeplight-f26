@@ -102,7 +102,8 @@ public class RoomDoors : MonoBehaviour
     }
 
     /// <summary>
-    /// Locks every door in this room, unless the room is already cleared
+    /// Locks every door in this room, unless the room is already cleared. Plays the lock sound
+    /// once, and only if at least one door was open
     /// </summary>
     public void LockAll()
     {
@@ -111,9 +112,18 @@ public class RoomDoors : MonoBehaviour
             return;
         }
 
+        bool lockedAny = false;
         foreach (Door door in doors)
         {
-            door.Lock();
+            if (!door.IsLocked())
+            {
+                door.Lock();
+                lockedAny = true;
+            }
+        }
+
+        if (lockedAny && lockSFX != null)
+        {
             lockSFX.Play();
         }
     }
