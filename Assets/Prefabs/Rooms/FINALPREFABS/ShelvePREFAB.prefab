@@ -599,7 +599,7 @@ MonoBehaviour:
   side: 2
   blocker: {fileID: 3740635796948546843}
   doorRenderer: {fileID: 209415161164266554}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &697499498120275450
 GameObject:
@@ -1547,6 +1547,7 @@ GameObject:
   - component: {fileID: 5540864058442956517}
   - component: {fileID: 2357645884786302994}
   - component: {fileID: 4074728633127016056}
+  - component: {fileID: 8477642392026981592}
   m_Layer: 0
   m_Name: ItemSpawnPlaceholder (4)
   m_TagString: Untagged
@@ -1957,7 +1958,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191503673227340880}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -2024,7 +2025,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -17574,6 +17575,7 @@ GameObject:
   - component: {fileID: 3929208495015370314}
   - component: {fileID: 7519787096960889757}
   - component: {fileID: 6967650697472108534}
+  - component: {fileID: 8731891859481219375}
   m_Layer: 0
   m_Name: ItemSpawnPlaceholder (2)
   m_TagString: Untagged
@@ -17984,7 +17986,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3362468059364908309}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -18051,7 +18053,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -24473,6 +24475,7 @@ GameObject:
   - component: {fileID: 2442542345242150645}
   - component: {fileID: 6434538363412518606}
   - component: {fileID: 5188259134545388650}
+  - component: {fileID: 3717181945706344319}
   m_Layer: 0
   m_Name: ItemSpawnPlaceholder (3)
   m_TagString: Untagged
@@ -24883,7 +24886,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4408316182355202673}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -24950,7 +24953,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -26862,7 +26865,7 @@ MonoBehaviour:
   side: 1
   blocker: {fileID: 4790659169468908859}
   doorRenderer: {fileID: 6069299650539808491}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &5078489884914165752
 GameObject:
@@ -29394,7 +29397,7 @@ MonoBehaviour:
   side: 3
   blocker: {fileID: 2869949783796123363}
   doorRenderer: {fileID: 4345482452358295393}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &5897362036517883130
 GameObject:
@@ -31546,7 +31549,7 @@ MonoBehaviour:
   side: 0
   blocker: {fileID: 2296504701103537858}
   doorRenderer: {fileID: 3915057331673105120}
-  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  lockedColor: {r: 0, g: 0, b: 0, a: 1}
   unlockedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &6788953617579179008
 GameObject:
@@ -44363,3 +44366,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4246616114617530964, guid: 21d50c979f3d21940b6936763ce21194, type: 3}
   m_PrefabInstance: {fileID: 8567796816775469265}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8477642392026981592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191503673227340880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 1
+--- !u!114 &8731891859481219375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3362468059364908309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 1
+--- !u!114 &3717181945706344319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4408316182355202673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebc78a74eb5b6f4899a7652608bc3ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  spawnType: 1

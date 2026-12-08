@@ -33,6 +33,10 @@ MonoBehaviour:
     weight: 2
   - prefab: {fileID: 2222228886592840521, guid: b9bbd41b6303a2941b1c5e851e545679, type: 3}
     weight: 1
-  minItemCount: 0
-  maxItemCount: 0
-  itemSpawnTable: []
+  minItemCount: 1
+  maxItemCount: 2
+  itemSpawnTable:
+  - prefab: {fileID: 4015165674042564001, guid: 71e691229bcc44576b60a901c37e215b, type: 3}
+    weight: 2
+  - prefab: {fileID: 2054193216787664618, guid: 32c3b10db4a5c425d8e9c662b6bf2fdb, type: 3}
+    weight: 1
