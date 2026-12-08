@@ -11,6 +11,7 @@ public class TarotCardTester : MonoBehaviour
     [SerializeField] private OnKillTarotCard _onKillCard;
     [SerializeField] private PierceEffectTarotCard _pierceCard;
     [SerializeField] private DecoyDashTarotCard _decoyDashCard;
+    [SerializeField] private SplitShotTarotCard _splitShotCard; 
 
     [Header("References")]
     [SerializeField] private StatHandler _statHandler;  // drag the Stat Handler object here
@@ -38,6 +39,11 @@ public class TarotCardTester : MonoBehaviour
         {
             _decoyDashCard.ApplyTarotCard(_context);
             Debug.Log("Applied " + _decoyDashCard.CardName);
+        }
+        if (_splitShotCard != null)
+        {
+            _splitShotCard.ApplyTarotCard(_context);
+            Debug.Log("Applied " + _splitShotCard.CardName);
         }
     }
 
@@ -83,6 +89,10 @@ public class TarotCardTester : MonoBehaviour
         if (_decoyDashCard != null)
         {
             _decoyDashCard.RemoveTarotCard();
+        }
+        if (_splitShotCard != null)
+        {
+            _splitShotCard.RemoveTarotCard();
         }
     }
 }

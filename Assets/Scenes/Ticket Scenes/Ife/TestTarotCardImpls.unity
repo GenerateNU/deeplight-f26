@@ -5927,13 +5927,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d89ca2acb3e36f4d9064b56bcaf7d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
+  stathandler: {fileID: 0}
   moveSpeed: 6
   jumpHeight: 5.2
   jumpCooldown: 0.1
-  sprintMultiplier: 2
   fallGravityMultiplier: 2
   lowJumpGravityMultiplier: 2.5
   dragForce: 3
+  parryInvincibilityFrames: 15
+  parryCooldown: 3
   groundCheckPoint: {fileID: 917406007}
   groundCheckRadius: 0.1
   groundLayer:
@@ -5946,8 +5948,7 @@ MonoBehaviour:
   wallCheckDistance: 0.1
   maxWalkableNormalY: 0.7
   rb: {fileID: 501705140}
-  animatorRunningSpeed: 2
-  animatorWalkingSpeed: 1
+  animatorSpeed: 1
   playerAnimator: {fileID: 2136781744}
   dashPower: 20
   dashUpwardPower: 0
@@ -5955,9 +5956,13 @@ MonoBehaviour:
   dashCooldown: 0.5
   dashSpeedIncrease: 10
   orientation: {fileID: 2055630122}
+  dashTrail: {fileID: 0}
   allowAllDirections: 1
   disableGravity: 0
   resetVel: 1
+  dashCooldownBar: {fileID: 0}
+  cooldownColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  readyColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &501705139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6125,11 +6130,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796b2e13b9f631649bd766d8519cd603, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  projectileSpeed: 20
-  projectileRange: 20
   projectilePrefab: {fileID: 2279860737726650598, guid: 64908677f16344255b6c02467a0d44fa, type: 3}
   aimCamera: {fileID: 780596569}
   spawnDistance: 2
+  firePoint: {fileID: 0}
+  maxAimDistance: 100
   playerAnimator: {fileID: 2136781744}
   shootSFX: {fileID: 8300000, guid: d90997041d15da54d88130c1bd12360c, type: 3}
 --- !u!82 &501705146
@@ -19137,7 +19142,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TarotCardTester
   _onKillCard: {fileID: 0}
   _pierceCard: {fileID: 0}
-  _decoyDashCard: {fileID: 11400000, guid: 7b83fa52e99ea4b8b84eb2cb30f1eee6, type: 2}
+  _decoyDashCard: {fileID: 0}
+  _splitShotCard: {fileID: 11400000, guid: b624290ce6f766b4a87a4a591a56d7fa, type: 2}
   _statHandler: {fileID: 2121935942}
   _player: {fileID: 501705135}
 --- !u!4 &1261973624
@@ -38114,6 +38120,9 @@ MonoBehaviour:
     baseValue: 1
     currentValue: 0
   - stat: 8
+    baseValue: 1
+    currentValue: 0
+  - stat: 9
     baseValue: 1
     currentValue: 0
   _potionsAcquired: []
