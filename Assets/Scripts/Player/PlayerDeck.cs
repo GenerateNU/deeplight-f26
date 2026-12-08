@@ -4,8 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// The player's tarot cards for the current run. Builds the TarotContext the cards need, applies
-/// each card as it's added, and removes every card's effect when the player is destroyed (death,
-/// win, restart, or returning to the main menu all unload the gameplay scene).
+/// each card as it's added, and removes every card's effect as soon as the run ends (death, win,
+/// restart, or returning to the main menu), before the gameplay scene unloads.
 ///
 /// Lives on the root of the Player prefab, next to StatHandler and PlayerShootProjectile.
 /// Cards placed in the list in the Inspector are applied on Start, which is handy for testing.
@@ -52,13 +52,45 @@ public class PlayerDeck : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        StateManager.OnStateChanged += HandleStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        StateManager.OnStateChanged -= HandleStateChanged;
+    }
+
     /// <summary>
-    /// Removes every card's effect. Cards are ScriptableObjects subscribed to static events, so
-    /// without this they would keep firing in the next run with this run's (destroyed) player.
+    /// Fallback for scenes with no StateManager (e.g. test scenes): removes the cards when the
+    /// player is destroyed. In a real run they are already gone by then (see HandleStateChanged),
+    /// so this does nothing
     /// </summary>
     private void OnDestroy()
     {
         RemoveAllCards();
+    }
+
+    /// <summary>
+    /// Removes every card's effect as soon as the run ends: on death, win, returning to the main
+    /// menu, or restarting (which goes through loading). This runs before the scene unloads, while
+    /// the player, its StatHandler and the cards' coroutines are all still alive. Cards are
+    /// ScriptableObjects subscribed to static events, so without this they would keep firing in
+    /// the next run with this run's player.
+    /// </summary>
+    /// <param name="state">The state the game just entered</param>
+    private void HandleStateChanged(GameState state)
+    {
+        switch (state)
+        {
+            case GameState.death:
+            case GameState.win:
+            case GameState.mainMenu:
+            case GameState.loading:
+                RemoveAllCards();
+                break;
+        }
     }
 
     // ---------------------------------------- DECK ----------------------------------------//
@@ -113,7 +145,6 @@ public class PlayerDeck : MonoBehaviour
         }
 
         card.ApplyTarotCard(context);
-        Debug.Log("Applied tarot card " + card.CardName, this);
     }
 
     /// <summary>
