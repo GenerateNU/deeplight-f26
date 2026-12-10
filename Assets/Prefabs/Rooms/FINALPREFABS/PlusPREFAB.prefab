@@ -16660,7 +16660,7 @@ GameObject:
   - component: {fileID: 4337018912493465324}
   - component: {fileID: 5425589287940866207}
   - component: {fileID: 5965529044586451410}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17015,7 +17015,7 @@ GameObject:
   - component: {fileID: 1460550009070800611}
   - component: {fileID: 751930516255777668}
   - component: {fileID: 1504781623362371009}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

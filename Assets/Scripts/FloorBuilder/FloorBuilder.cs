@@ -30,7 +30,7 @@ public class FloorBuilder : MonoBehaviour
     [Tooltip("Layers the floor is on. The spawn ray only hits these, so props and enemies are ignored.")]
     [SerializeField] private LayerMask floorMask;
     [Tooltip("How far above the floor the player is placed.")]
-    [SerializeField] private float spawnHeightAboveFloor = 3f;
+    [SerializeField] private float spawnHeightAboveFloor = 1.5f;
     [Tooltip("How far above the spawn point the floor ray starts. Must be above the floor but below any ceiling.")]
     [SerializeField] private float spawnRayStartHeight = 10f;
 

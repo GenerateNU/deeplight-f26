@@ -3796,11 +3796,15 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 908619295}
+    m_TransformParent: {fileID: 596090445}
     m_Modifications:
     - target: {fileID: 3571937225034825789, guid: 9dc99df3ae4a849f698546232ed6d4d6, type: 3}
       propertyPath: m_Name
       value: Death Screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571937225034825789, guid: 9dc99df3ae4a849f698546232ed6d4d6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8523427245712136130, guid: 9dc99df3ae4a849f698546232ed6d4d6, type: 3}
       propertyPath: m_Pivot.x
@@ -13321,11 +13325,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c78628eb6ba85df4f8ccec567daba58e, type: 3}
---- !u!4 &908619295 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7607661523547948126, guid: 20b9c1a0fbfc6dd4daf6f49bece14686, type: 3}
-  m_PrefabInstance: {fileID: 3936690611088876880}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &915648717
 Mesh:
   m_ObjectHideFlags: 0
@@ -27887,6 +27886,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5678495394935158962, guid: ceace73cf3183e74ea78c2d1a7f9bf89, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5678495394935158962, guid: ceace73cf3183e74ea78c2d1a7f9bf89, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5678495394935158962, guid: ceace73cf3183e74ea78c2d1a7f9bf89, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 5678495394935158962, guid: ceace73cf3183e74ea78c2d1a7f9bf89, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
     - target: {fileID: 6179705206735207760, guid: ceace73cf3183e74ea78c2d1a7f9bf89, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -28039,6 +28054,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 400
       objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.17254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.17254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.7137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 0.50377357
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 0.50377357
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892501985511134898, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5768952272614253331, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -28120,13 +28159,41 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6914577300563377854, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914577300563377854, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 250
+      value: 215
       objectReference: {fileID: 0}
     - target: {fileID: 7104005792779099215, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 401157041}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.17090063
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.17090063
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.7132075
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 0.5019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 0.5019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8196966412104024528, guid: 05087a560775c004cb95bbf8aeafe07a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
