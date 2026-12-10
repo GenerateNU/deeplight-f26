@@ -141,4 +141,10 @@ public class DeathScreen : MonoBehaviour
         { GameManager.Instance.RestartRun(); }
     }
 
+    public void OnMainMenuPressed()
+    {
+        if (GameManager.Instance != null)
+        { GameManager.Instance.ReturnToMainMenu(); }
+    }
+
 }
