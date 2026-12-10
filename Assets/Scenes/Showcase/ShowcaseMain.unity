@@ -458,7 +458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorBuilder
   layoutParams:
-    roomCount: 5
+    roomCount: 7
   roomPrefabs:
   - {fileID: 7954491678671433940, guid: b8c7d046065083d49b8646e4d61810d5, type: 3}
   - {fileID: 4247654143421403667, guid: 11dcbcfd5994a5d46a8fad9d3ff4bedd, type: 3}
